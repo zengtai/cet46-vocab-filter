@@ -831,6 +831,69 @@
       margin-bottom: 14px;
     }
 
+    /* 当前已启用筛选汇总与重置条 */
+    .active-filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      font-size: calc(12px * var(--font-scale, 1));
+    }
+
+    .active-filters-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .active-filters-label {
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: 2px;
+    }
+
+    .active-filters-empty {
+      color: var(--muted);
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-size: calc(12px * var(--font-scale, 1));
+      font-weight: 600;
+    }
+
+    .filter-pill-remove {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: calc(13px * var(--font-scale, 1));
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .filter-pill-remove:hover {
+      color: var(--danger-text);
+    }
+
     .stats {
       font-size: calc(14px * var(--font-scale, 1));
       color: var(--muted);
@@ -1384,6 +1447,15 @@
           <span>全部转小写（免按 Shift）</span>
         </label>
       </div>
+    </div>
+
+    <!-- 当前已启用筛选说明与一键重置 -->
+    <div class="active-filters-bar" id="activeFiltersBar" aria-live="polite">
+      <div class="active-filters-list" id="activeFiltersList">
+        <span class="active-filters-label">当前筛选：</span>
+        <span class="active-filters-empty">默认全量（未启用过滤条件）</span>
+      </div>
+      <button type="button" class="btn btn-sm" id="resetFiltersBtn" disabled>🔄 重置全部筛选</button>
     </div>
 
     <div class="action-bar">
@@ -2018,6 +2090,191 @@
         .map((i) => filteredWords[i]);
     }
 
+    function resetAllFilters() {
+      selectedLetter = "ALL";
+      document.querySelectorAll(".alpha-btn").forEach((b) => {
+        b.classList.toggle("active", b.textContent === "全部");
+      });
+      document.getElementById("levelFilter").value = "ALL";
+      document.getElementById("headwordFilter").value = "ALL";
+      document.getElementById("symbolFilter").value = "keep";
+      document.getElementById("spellingFilter").value = "ALL";
+      document.getElementById("posFilter").value = "ALL";
+      document.getElementById("topicFilter").value = "ALL";
+      document.getElementById("minLen").value = "1";
+      document.getElementById("maxLen").value = "22";
+      searchInput.value = "";
+      syncAffixActiveState();
+      document.getElementById("exportMode").value = "all";
+      document.getElementById("batchSize").value = "100";
+      document.getElementById("lowercaseToggle").checked = false;
+      applyFilters();
+    }
+
+    function renderActiveFilters() {
+      const listEl = document.getElementById("activeFiltersList");
+      const resetBtn = document.getElementById("resetFiltersBtn");
+      const activeItems = [];
+
+      if (selectedLetter !== "ALL") {
+        activeItems.push({
+          label: `首字母: ${selectedLetter}`,
+          clear: () => {
+            selectedLetter = "ALL";
+            document.querySelectorAll(".alpha-btn").forEach((b) => {
+              b.classList.toggle("active", b.textContent === "全部");
+            });
+          },
+        });
+      }
+
+      const lvl = document.getElementById("levelFilter").value;
+      if (lvl !== "ALL") {
+        const lvlNames = { "CET-4": "仅四级", "CET-6": "仅六级增量" };
+        activeItems.push({
+          label: `级别: ${lvlNames[lvl] || lvl}`,
+          clear: () => { document.getElementById("levelFilter").value = "ALL"; },
+        });
+      }
+
+      const head = document.getElementById("headwordFilter").value;
+      if (head !== "ALL") {
+        activeItems.push({
+          label: "词条类型: 仅主词头",
+          clear: () => { document.getElementById("headwordFilter").value = "ALL"; },
+        });
+      }
+
+      const sym = document.getElementById("symbolFilter").value;
+      if (sym !== "keep") {
+        const symNames = {
+          only: "仅显示含符号词",
+          exclude: "过滤含符号词",
+          strip: "剥离符号转纯字母",
+        };
+        activeItems.push({
+          label: `特殊符号: ${symNames[sym] || sym}`,
+          clear: () => { document.getElementById("symbolFilter").value = "keep"; },
+        });
+      }
+
+      const sp = document.getElementById("spellingFilter").value;
+      if (sp !== "ALL") {
+        const spNames = {
+          ONLY_US: "偏好美式",
+          ONLY_UK: "偏好英式",
+          US_UK: "仅看英美差异词",
+          US_UK_SPELLING: "仅纯拼写变体",
+          US_UK_GRAMMAR: "仅词性语法区分",
+          US_UK_SEMANTIC: "仅语义语境分化",
+          US_UK_STYLE: "仅风格习惯变体",
+          NORMAL: "排除英美差异词",
+        };
+        activeItems.push({
+          label: `英美拼写: ${spNames[sp] || sp}`,
+          clear: () => { document.getElementById("spellingFilter").value = "ALL"; },
+        });
+      }
+
+      const pos = document.getElementById("posFilter").value;
+      if (pos !== "ALL") {
+        activeItems.push({
+          label: `词性: ${pos}`,
+          clear: () => { document.getElementById("posFilter").value = "ALL"; },
+        });
+      }
+
+      const topic = document.getElementById("topicFilter").value;
+      if (topic !== "ALL") {
+        activeItems.push({
+          label: `主题: ${topic}`,
+          clear: () => { document.getElementById("topicFilter").value = "ALL"; },
+        });
+      }
+
+      const minL = parseInt(document.getElementById("minLen").value, 10) || 1;
+      const maxL = parseInt(document.getElementById("maxLen").value, 10) || 22;
+      if (minL !== 1 || maxL !== 22) {
+        activeItems.push({
+          label: `词长: ${minL} ~ ${maxL}`,
+          clear: () => {
+            document.getElementById("minLen").value = "1";
+            document.getElementById("maxLen").value = "22";
+          },
+        });
+      }
+
+      const kw = searchInput.value.trim();
+      if (kw) {
+        const matchedChip = document.querySelector(`.affix-chip[data-pattern="${CSS.escape(kw)}"]`);
+        const kwDisplay = matchedChip ? matchedChip.childNodes[0].textContent : kw;
+        activeItems.push({
+          label: `匹配: ${kwDisplay}`,
+          clear: () => {
+            searchInput.value = "";
+            syncAffixActiveState();
+          },
+        });
+      }
+
+      const expMode = document.getElementById("exportMode").value;
+      if (expMode !== "all") {
+        const size = parseInt(document.getElementById("batchSize").value, 10) || 100;
+        const expLabel = expMode === "batch" ? `按组分页 (${size}词/组)` : `随机抽取 (${size}词)`;
+        activeItems.push({
+          label: `导出: ${expLabel}`,
+          clear: () => {
+            document.getElementById("exportMode").value = "all";
+            document.getElementById("batchSize").value = "100";
+          },
+        });
+      }
+
+      if (document.getElementById("lowercaseToggle").checked) {
+        activeItems.push({
+          label: "全部转小写",
+          clear: () => { document.getElementById("lowercaseToggle").checked = false; },
+        });
+      }
+
+      const frag = document.createDocumentFragment();
+      const labelSpan = document.createElement("span");
+      labelSpan.className = "active-filters-label";
+      labelSpan.textContent = activeItems.length ? `已启用 ${activeItems.length} 项筛选：` : "当前筛选：";
+      frag.appendChild(labelSpan);
+
+      if (!activeItems.length) {
+        const emptySpan = document.createElement("span");
+        emptySpan.className = "active-filters-empty";
+        emptySpan.textContent = "默认全量（未启用过滤条件）";
+        frag.appendChild(emptySpan);
+      } else {
+        activeItems.forEach((item) => {
+          const pill = document.createElement("span");
+          pill.className = "filter-pill";
+          pill.appendChild(document.createTextNode(item.label));
+
+          const rmBtn = document.createElement("button");
+          rmBtn.type = "button";
+          rmBtn.className = "filter-pill-remove";
+          rmBtn.title = `取消「${item.label}」`;
+          rmBtn.setAttribute("aria-label", `取消 ${item.label}`);
+          rmBtn.textContent = "×";
+          rmBtn.onclick = () => {
+            item.clear();
+            applyFilters();
+          };
+          pill.appendChild(rmBtn);
+          frag.appendChild(pill);
+        });
+      }
+
+      listEl.replaceChildren(frag);
+      resetBtn.disabled = activeItems.length === 0;
+    }
+
+    document.getElementById("resetFiltersBtn").onclick = resetAllFilters;
+
     function applyFilters() {
       const pool = getSymbolProcessedPool();
       document.getElementById("totalCount").textContent = pool.length;
@@ -2026,6 +2283,7 @@
       currentBatch = 1;
       currentSampleIndices = null;
       buildExportSlice(true);
+      renderActiveFilters();
       renderOutput();
     }
 
@@ -2131,6 +2389,7 @@
       currentBatch = 1;
       currentSampleIndices = null;
       buildExportSlice(true);
+      renderActiveFilters();
       renderOutput();
     });
 
@@ -2138,6 +2397,7 @@
       currentBatch = 1;
       currentSampleIndices = null;
       buildExportSlice(true);
+      renderActiveFilters();
       renderOutput();
     });
 
