@@ -1381,7 +1381,7 @@
       </div>
 
       <div class="field">
-        <label for="topicFilter">主题域 (WordNet Topic)</label>
+        <label for="topicFilter">场景主题 (Scene Topic)</label>
         <select id="topicFilter">
           <option value="ALL">全部主题</option>
         </select>
@@ -1878,20 +1878,67 @@
       }
     });
 
-    // 4. 初始化主题下拉选项
+    // 4. 初始化主题下拉选项（中英分组 + 兼容旧 JSON）
+    const TOPIC_LABELS = {
+      nature_bio: "🌿 自然与生物",
+      emotion_mind: "💭 情感与心理",
+      politics_law: "⚖️ 政治、法律与军事",
+      time_quantity: "⏱️ 时间与度量",
+      health: "🏥 医疗与身体",
+      transport_geo: "✈️ 交通、出行与地理",
+      science_tech: "💻 科技、数理与器械",
+      food_dining: "🍽️ 饮食与烹饪",
+      business_finance: "💼 经济、金融与商业",
+      home_building: "🏠 建筑与居家",
+      education_academic: "🎓 教育、语言与学术",
+      arts_media: "🎨 艺术、文学与传媒",
+      society_people: "👥 人物、家庭与社会",
+      sports_leisure: "⚽ 运动与竞赛",
+      clothing_appearance: "👕 服装与穿戴",
+      general: "📘 通用高频 / 抽象词",
+    };
+
+    const TOPIC_ORDER = [
+      "nature_bio", "emotion_mind", "politics_law", "time_quantity", "health",
+      "transport_geo", "science_tech", "food_dining", "business_finance",
+      "home_building", "education_academic", "arts_media", "society_people",
+      "sports_leisure", "clothing_appearance",
+    ];
+
+    function getTopicLabel(key) {
+      return TOPIC_LABELS[key] || key;
+    }
+
     function populateTopics() {
       const topicSet = new Set();
       allWords.forEach((w) => (w.topics || []).forEach((t) => topicSet.add(t)));
       const sel = document.getElementById("topicFilter");
       sel.innerHTML = '<option value="ALL">全部主题</option>';
-      Array.from(topicSet)
-        .sort()
-        .forEach((t) => {
+
+      const sceneKeys = TOPIC_ORDER.filter((k) => topicSet.has(k));
+      const extraKeys = Array.from(topicSet).filter((k) => k !== "general" && !TOPIC_ORDER.includes(k)).sort();
+
+      if (sceneKeys.length || extraKeys.length) {
+        const sceneGroup = document.createElement("optgroup");
+        sceneGroup.label = "具体场景主题（高精度）";
+        [...sceneKeys, ...extraKeys].forEach((t) => {
           const opt = document.createElement("option");
           opt.value = t;
-          opt.textContent = t;
-          sel.appendChild(opt);
+          opt.textContent = getTopicLabel(t);
+          sceneGroup.appendChild(opt);
         });
+        sel.appendChild(sceneGroup);
+      }
+
+      if (topicSet.has("general")) {
+        const genGroup = document.createElement("optgroup");
+        genGroup.label = "通用词条";
+        const opt = document.createElement("option");
+        opt.value = "general";
+        opt.textContent = getTopicLabel("general");
+        genGroup.appendChild(opt);
+        sel.appendChild(genGroup);
+      }
     }
 
     // 特殊符号处理辅助函数：将重音、连字符、撇号、空格剥离为纯 ASCII 字母
@@ -2040,7 +2087,7 @@
           opt.textContent = `全部主题 (${topicBase.length})`;
         } else {
           const count = topicCounts[opt.value] || 0;
-          opt.textContent = `${opt.value} (${count})`;
+          opt.textContent = `${getTopicLabel(opt.value)} (${count})`;
         }
       });
     }
@@ -2187,7 +2234,7 @@
       const topic = document.getElementById("topicFilter").value;
       if (topic !== "ALL") {
         activeItems.push({
-          label: `主题: ${topic}`,
+          label: `主题: ${getTopicLabel(topic)}`,
           clear: () => { document.getElementById("topicFilter").value = "ALL"; },
         });
       }

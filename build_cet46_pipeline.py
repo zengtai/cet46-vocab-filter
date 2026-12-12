@@ -201,6 +201,146 @@ POS_MAP = {
     wn.ADV: "adv.",
 }
 
+# 高精度场景主题映射（WordNet topic_domains + 上位词树 + 高内聚具体 lexname）
+DOMAIN_TO_TOPIC = {
+    "medicine": "health", "pathology": "health", "anatomy": "health",
+    "pharmacology": "health", "physiology": "health", "surgery": "health",
+    "dentistry": "health", "psychiatry": "health", "immunology": "health",
+    "law": "politics_law", "jurisprudence": "politics_law", "politics": "politics_law",
+    "government": "politics_law", "military": "politics_law", "armed_forces": "politics_law",
+    "diplomacy": "politics_law", "crime": "politics_law",
+    "economics": "business_finance", "finance": "business_finance",
+    "commerce": "business_finance", "business": "business_finance",
+    "accounting": "business_finance", "banking": "business_finance",
+    "stock_market": "business_finance", "taxation": "business_finance",
+    "computer_science": "science_tech", "technology": "science_tech",
+    "electronics": "science_tech", "engineering": "science_tech",
+    "physics": "science_tech", "chemistry": "science_tech",
+    "mathematics": "science_tech", "geometry": "science_tech",
+    "algebra": "science_tech", "statistics": "science_tech",
+    "astronomy": "science_tech", "electricity": "science_tech",
+    "mechanics": "science_tech", "optics": "science_tech",
+    "telecommunication": "science_tech",
+    "education": "education_academic", "academia": "education_academic",
+    "linguistics": "education_academic", "grammar": "education_academic",
+    "philosophy": "education_academic", "logic": "education_academic",
+    "history": "education_academic", "archaeology": "education_academic",
+    "music": "arts_media", "art": "arts_media", "fine_arts": "arts_media",
+    "literature": "arts_media", "theater": "arts_media", "theatre": "arts_media",
+    "cinema": "arts_media", "film": "arts_media", "painting": "arts_media",
+    "sculpture": "arts_media", "photography": "arts_media", "dance": "arts_media",
+    "journalism": "arts_media", "broadcasting": "arts_media", "television": "arts_media",
+    "sport": "sports_leisure", "sports": "sports_leisure", "game": "sports_leisure",
+    "athletics": "sports_leisure", "football": "sports_leisure", "baseball": "sports_leisure",
+    "basketball": "sports_leisure", "tennis": "sports_leisure", "golf": "sports_leisure",
+    "boxing": "sports_leisure", "chess": "sports_leisure", "card_game": "sports_leisure",
+    "cricket": "sports_leisure", "hockey": "sports_leisure", "swimming": "sports_leisure",
+    "cooking": "food_dining", "gastronomy": "food_dining",
+    "clothing": "clothing_appearance", "fashion": "clothing_appearance",
+    "sewing": "clothing_appearance", "textile": "clothing_appearance",
+    "architecture": "home_building", "carpentry": "home_building", "plumbing": "home_building",
+    "nautical": "transport_geo", "aviation": "transport_geo", "aeronautics": "transport_geo",
+    "railroad": "transport_geo", "automotive": "transport_geo", "geography": "transport_geo",
+    "geology": "nature_bio", "meteorology": "nature_bio", "biology": "nature_bio",
+    "botany": "nature_bio", "zoology": "nature_bio", "ecology": "nature_bio",
+    "agriculture": "nature_bio", "forestry": "nature_bio",
+    "psychology": "emotion_mind", "psychoanalysis": "emotion_mind",
+    "sociology": "society_people", "anthropology": "society_people",
+    "religion": "society_people", "christianity": "society_people",
+    "theology": "society_people", "mythology": "society_people",
+}
+
+HYPERNYM_TO_TOPIC = {
+    "clothing.n.01": "clothing_appearance", "garment.n.01": "clothing_appearance",
+    "footwear.n.02": "clothing_appearance", "fabric.n.01": "clothing_appearance",
+    "jewelry.n.01": "clothing_appearance", "cosmetic.n.01": "clothing_appearance",
+    "headgear.n.01": "clothing_appearance",
+    "vehicle.n.01": "transport_geo", "conveyance.n.03": "transport_geo",
+    "road.n.01": "transport_geo", "geographical_area.n.01": "transport_geo",
+    "body_of_water.n.01": "transport_geo", "geological_formation.n.01": "transport_geo",
+    "travel.n.01": "transport_geo", "journey.n.01": "transport_geo",
+    "vessel.n.02": "transport_geo", "aircraft.n.01": "transport_geo",
+    "building.n.01": "home_building", "housing.n.01": "home_building",
+    "room.n.01": "home_building", "furniture.n.01": "home_building",
+    "furnishing.n.02": "home_building", "home_appliance.n.01": "home_building",
+    "kitchenware.n.01": "home_building", "tableware.n.01": "home_building",
+    "building_material.n.01": "home_building",
+    "machine.n.01": "science_tech", "tool.n.01": "science_tech",
+    "electronic_equipment.n.01": "science_tech", "computer.n.01": "science_tech",
+    "software.n.01": "science_tech", "scientific_instrument.n.01": "science_tech",
+    "measuring_instrument.n.01": "science_tech", "chemical_element.n.01": "science_tech",
+    "chemical_compound.n.01": "science_tech", "metal.n.01": "science_tech",
+    "mineral.n.01": "science_tech", "scientific_discipline.n.01": "science_tech",
+    "food.n.01": "food_dining", "food.n.02": "food_dining",
+    "beverage.n.01": "food_dining", "dish.n.02": "food_dining",
+    "fruit.n.01": "food_dining", "vegetable.n.01": "food_dining",
+    "meal.n.01": "food_dining", "meat.n.01": "food_dining", "grain.n.02": "food_dining",
+    "disease.n.01": "health", "illness.n.01": "health", "symptom.n.01": "health",
+    "injury.n.01": "health", "medicine.n.02": "health", "drug.n.01": "health",
+    "medical_care.n.01": "health", "body_part.n.01": "health",
+    "organ.n.01": "health", "anatomical_structure.n.01": "health",
+    "health_professional.n.01": "health",
+    "animal.n.01": "nature_bio", "plant.n.02": "nature_bio",
+    "atmospheric_phenomenon.n.01": "nature_bio", "weather.n.01": "nature_bio",
+    "celestial_body.n.01": "nature_bio", "natural_phenomenon.n.01": "nature_bio",
+    "soil.n.02": "nature_bio", "rock.n.01": "nature_bio",
+    "money.n.01": "business_finance", "currency.n.01": "business_finance",
+    "commerce.n.01": "business_finance", "enterprise.n.02": "business_finance",
+    "business_activity.n.01": "business_finance", "financial_institution.n.01": "business_finance",
+    "tax.n.01": "business_finance", "income.n.01": "business_finance",
+    "trade.n.01": "business_finance", "payment.n.01": "business_finance",
+    "debt.n.01": "business_finance", "commodity.n.01": "business_finance",
+    "law.n.01": "politics_law", "legal_document.n.01": "politics_law",
+    "crime.n.01": "politics_law", "court.n.01": "politics_law",
+    "government.n.01": "politics_law", "polity.n.02": "politics_law",
+    "politics.n.01": "politics_law", "weapon.n.01": "politics_law",
+    "military_unit.n.01": "politics_law", "military_personnel.n.01": "politics_law",
+    "war.n.01": "politics_law", "politician.n.02": "politics_law",
+    "punishment.n.01": "politics_law",
+    "educational_institution.n.01": "education_academic", "school.n.01": "education_academic",
+    "academic_degree.n.01": "education_academic", "humanistic_discipline.n.01": "education_academic",
+    "language.n.01": "education_academic", "book.n.01": "education_academic",
+    "examination.n.02": "education_academic", "educator.n.01": "education_academic",
+    "student.n.01": "education_academic",
+    "art.n.01": "arts_media", "musical_instrument.n.01": "arts_media",
+    "music.n.01": "arts_media", "literature.n.02": "arts_media",
+    "work_of_art.n.01": "arts_media", "entertainment.n.01": "arts_media",
+    "publication.n.01": "arts_media", "broadcast.n.02": "arts_media",
+    "artist.n.01": "arts_media", "performer.n.01": "arts_media",
+    "sport.n.01": "sports_leisure", "game.n.01": "sports_leisure",
+    "contest.n.01": "sports_leisure", "athlete.n.01": "sports_leisure",
+    "plaything.n.01": "sports_leisure",
+    "feeling.n.01": "emotion_mind", "emotion.n.01": "emotion_mind",
+    "mental_state.n.01": "emotion_mind",
+    "relative.n.01": "society_people", "family.n.01": "society_people",
+    "community.n.01": "society_people", "social_relation.n.01": "society_people",
+    "religion.n.01": "society_people", "ceremony.n.01": "society_people",
+    "time_period.n.01": "time_quantity", "time_unit.n.01": "time_quantity",
+    "calendar_month.n.01": "time_quantity", "day_of_the_week.n.01": "time_quantity",
+    "unit_of_measurement.n.01": "time_quantity", "number.n.02": "time_quantity",
+}
+
+CONCRETE_LEX_TO_TOPIC = {
+    "noun.food": "food_dining",
+    "noun.animal": "nature_bio",
+    "noun.plant": "nature_bio",
+    "verb.weather": "nature_bio",
+    "noun.body": "health",
+    "noun.feeling": "emotion_mind",
+    "verb.emotion": "emotion_mind",
+    "noun.time": "time_quantity",
+}
+
+FUNCTION_WORDS = {
+    "a", "an", "the", "as", "at", "by", "for", "from", "in", "into", "of", "off", "on", "onto",
+    "out", "over", "per", "to", "under", "up", "upon", "via", "with", "within", "without",
+    "and", "but", "or", "nor", "so", "yet", "if", "than", "that", "though", "although", "while",
+    "i", "me", "my", "we", "us", "you", "he", "him", "she", "her", "it", "they", "them",
+    "be", "is", "are", "was", "were", "do", "does", "did", "have", "has", "had",
+    "can", "could", "may", "might", "must", "shall", "should", "will", "would",
+    "no", "not", "yes", "all", "any", "each", "every", "some", "such", "own", "same", "other",
+}
+
 
 def to_halfwidth(s: str, fix_tracker: dict | None = None) -> str:
     if "\U001001b3" in s and fix_tracker is not None:
@@ -468,6 +608,29 @@ def extract_page_rows(page: pymupdf.Page, fix_tracker: dict) -> list[dict]:
     return results
 
 
+def _synset_scene_hits(syn) -> list[tuple[str, float]]:
+    hits = []
+    for dom in syn.topic_domains():
+        dom_name = dom.name().split(".")[0]
+        if dom_name in DOMAIN_TO_TOPIC:
+            hits.append((DOMAIN_TO_TOPIC[dom_name], 2.5))
+    ancestors = {syn.name()}
+    for anc in syn.closure(lambda s: s.hypernyms()):
+        ancestors.add(anc.name())
+    for anc_name in ancestors:
+        if anc_name in HYPERNYM_TO_TOPIC:
+            hits.append((HYPERNYM_TO_TOPIC[anc_name], 1.6))
+    if not hits:
+        lex = syn.lexname()
+        if lex in CONCRETE_LEX_TO_TOPIC:
+            hits.append((CONCRETE_LEX_TO_TOPIC[lex], 1.0))
+    return hits
+
+
+def _lemma_freq(syn, cand: str) -> int:
+    return sum(l.count() for l in syn.lemmas() if l.name().lower() == cand)
+
+
 def lookup_pos_and_topics(word: str) -> tuple[list[str], list[str]]:
     w_lower = word.lower()
     ascii_lower = unicodedata.normalize("NFKD", w_lower).encode("ascii", "ignore").decode("ascii")
@@ -485,7 +648,8 @@ def lookup_pos_and_topics(word: str) -> tuple[list[str], list[str]]:
         candidates.append(w_lower.split("'")[0])
 
     pos_set = set()
-    topic_counter = Counter()
+    primary_synsets = []
+    matched_cand = w_lower
 
     for cand in candidates:
         synsets = wn.synsets(cand)
@@ -496,13 +660,38 @@ def lookup_pos_and_topics(word: str) -> tuple[list[str], list[str]]:
         for syn in synsets:
             if syn.pos() in POS_MAP:
                 pos_set.add(POS_MAP[syn.pos()])
-            lex = syn.lexname().split(".")[-1]
-            if lex not in ("Tops", "all", "pert"):
-                topic_counter[lex] += 1
+        if synsets and not primary_synsets and cand in (w_lower, ascii_lower, w_lower.replace("-", "_"), w_lower.replace(" ", "_"), ascii_lower.replace(" ", "_")):
+            primary_synsets = synsets
+            matched_cand = cand
         if pos_set and cand in (w_lower, ascii_lower, w_lower.replace("-", "_"), w_lower.replace(" ", "_"), ascii_lower.replace(" ", "_")):
             break
 
-    return (sorted(pos_set) if pos_set else ["other"]), ([t for t, _ in topic_counter.most_common(3)] or ["general"])
+    pos_out = sorted(pos_set) if pos_set else ["other"]
+
+    if w_lower in FUNCTION_WORDS or not primary_synsets:
+        return pos_out, ["general"]
+
+    # 按 SemCor 词频排序，仅允许核心高频义项决定场景主题，杜绝生僻义项污染
+    ranked = sorted(primary_synsets, key=lambda s: _lemma_freq(s, matched_cand), reverse=True)
+    top_freq = _lemma_freq(ranked[0], matched_cand)
+    primary_hits = _synset_scene_hits(ranked[0])
+    if not primary_hits and top_freq >= 2:
+        return pos_out, ["general"]
+
+    scores = Counter()
+    for idx, syn in enumerate(ranked[:2]):
+        f = _lemma_freq(syn, matched_cand)
+        if idx == 1 and top_freq >= 3 and f < top_freq * 0.25:
+            continue
+        w = 1.0 if idx == 0 else 0.45
+        for t, s_val in _synset_scene_hits(syn):
+            scores[t] += w * s_val
+
+    if not scores:
+        return pos_out, ["general"]
+
+    best_topic, best_score = scores.most_common(1)[0]
+    return pos_out, ([best_topic] if best_score >= 0.9 else ["general"])
 
 
 def unique_keep_order(seq: list[str]) -> list[str]:
