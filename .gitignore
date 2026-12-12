@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Intermediate / backup data
+*.bak.json
+.DS_Store
+*:Zone.Identifier
+
+# Source PDFs (copyrighted / large)
+*.pdf
