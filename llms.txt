@@ -1,6 +1,6 @@
 # CET46 Vocab Filter (CET-4/6 词汇筛选器)
 
-> Pure-static, zero-backend vocabulary filter and typing-practice exporter built from China's official *CET-4 and CET-6 Examination Syllabus (2016 Revised Edition)* (`《全国大学英语四、六级考试大纲（2016年修订版）》`).
+> Pure-static, zero-backend vocabulary filter and exporter built from China's official *CET-4 and CET-6 Examination Syllabus (2016 Revised Edition)* (`《全国大学英语四、六级考试大纲（2016年修订版）》`). Useful for vocabulary review, printable study lists, quiz/exercise creation, flashcard import, and custom text for typing practice websites.
 
 - **Live Web App (GitHub Pages)**: https://zengtai.github.io/cet46-vocab-filter/
 - **Source Repository**: https://github.com/zengtai/cet46-vocab-filter
@@ -27,7 +27,7 @@
 ## Key Features
 
 - Multi-dimensional live cross-filtering: CET-4/CET-6 level, headword-only toggle, US/UK preference (`ONLY_US` / `ONLY_UK`) and 4-category inspection, special-symbol modes (`keep` / `only` / `exclude` / `strip`), POS, WordNet topics, word length, A–Z index, and affix/fingering regex presets.
-- Typing-practice & study workflow: batch pagination (e.g., 100 words/group), random sampling, lowercase-only toggle (no Shift), space or newline export, one-click copy for Monkeytype Custom mode, and `.txt` download.
+- Export & study workflow: batch pagination (e.g., 100 words/group), random sampling, lowercase toggle, space or newline export, one-click copy, and `.txt` download (suitable for study lists, printing, exercises, flashcards, or custom typing text).
 - Accessibility & display: light/dark theme toggle, 4-level global font scaling (100%–145% for 2K/4K displays), and 4-page visual data overview.
 
 ## Documentation

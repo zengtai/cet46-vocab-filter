@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CET-4/6 词汇筛选器 (CET46 Vocab Filter) · 四六级 8,006 词筛选与 Monkeytype 盲打导出</title>
-  <meta name="description" content="基于《全国大学英语四、六级考试大纲（2016年修订版）》整理的 8,006 词在线多维筛选工具（CET-4 6,290 词 + CET-6 增量 1,716 词），支持英美拼写与语法分层、WordNet 词性/主题、词缀、分组复习及特殊符号处理，一键导出 Monkeytype 自定义盲打词库。" />
-  <meta name="keywords" content="CET-4,CET-6,四六级词汇表,大学英语四六级考试大纲,2016修订版,Monkeytype自定义词库,英语盲打词库,英美拼写差异,词缀筛选,cet46-vocab-filter" />
+  <title>CET-4/6 词汇筛选器 (CET46 Vocab Filter) · 大学英语四六级 8,006 词多维筛选与导出工具</title>
+  <meta name="description" content="基于《全国大学英语四、六级考试大纲（2016年修订版）》整理的 8,006 词在线多维筛选与导出工具（CET-4 6,290 词 + CET-6 增量 1,716 词），支持首字母/词性/词缀多选、英美拼写与语法分层、场景主题与分组导出，可用于背词复习、打印词表、制作练习题及打字练习自定义文本等。" />
+  <meta name="keywords" content="CET-4,CET-6,四六级词汇表,大学英语四六级考试大纲,2016修订版,英语词汇筛选,四六级词库导出,英美拼写差异,词缀筛选,打印词表,打字练习自定义文本,cet46-vocab-filter" />
   <meta name="author" content="zengtai" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://zengtai.github.io/cet46-vocab-filter/" />
@@ -16,14 +16,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:site_name" content="CET46 Vocab Filter" />
-  <meta property="og:title" content="CET-4/6 词汇筛选器 · 四六级 8,006 词筛选与 Monkeytype 盲打导出" />
-  <meta property="og:description" content="纯静态、零后端的大学英语四六级考试大纲（2016修订版）词库筛选工具：支持英美拼写/语法分层、WordNet 词性与主题、分组分页复习、字号缩放与一键导出 Monkeytype 盲打文本。" />
+  <meta property="og:title" content="CET-4/6 词汇筛选器 · 大学英语四六级 8,006 词多维筛选与导出工具" />
+  <meta property="og:description" content="纯静态、零后端的大学英语四六级考试大纲（2016修订版）词汇筛选工具：支持首字母/词性/词缀多选、英美拼写与语法分层、场景主题、分组导出，满足背词、打印、出题及自定义文本练习等多种需求。" />
   <meta property="og:url" content="https://zengtai.github.io/cet46-vocab-filter/" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="CET46 Vocab Filter · 四六级 8,006 词筛选与盲打导出工具" />
-  <meta name="twitter:description" content="基于 2016 版四六级大纲整理 8,006 词，支持英美拼写偏好、词性/主题/词缀筛选、分组复习与 Monkeytype 一键导出。" />
+  <meta name="twitter:title" content="CET46 Vocab Filter · 大学英语四六级 8,006 词多维筛选工具" />
+  <meta name="twitter:description" content="基于 2016 版四六级大纲整理 8,006 词，支持英美拼写偏好、词性/主题/词缀多选筛选与多格式导出，适合复习、打印、出题及打字练习等场景。" />
 
   <!-- 结构化数据（SEO & GEO：面向搜索引擎与 AI 检索优化） -->
   <script type="application/ld+json">
@@ -33,7 +33,7 @@
         {
           "@type": "WebApplication",
           "name": "CET-4/6 词汇筛选器 (CET46 Vocab Filter)",
-          "alternateName": ["CET46 Vocab Filter", "四六级词库筛选器", "Monkeytype 四六级词库导出工具"],
+          "alternateName": ["CET46 Vocab Filter", "四六级词库筛选器", "大学英语四六级大纲词汇筛选工具"],
           "url": "https://zengtai.github.io/cet46-vocab-filter/",
           "applicationCategory": "EducationalApplication",
           "operatingSystem": "Web",
@@ -41,13 +41,14 @@
           "isAccessibleForFree": true,
           "softwareVersion": "1.2.0",
           "codeRepository": "https://github.com/zengtai/cet46-vocab-filter",
-          "description": "基于《全国大学英语四、六级考试大纲（2016年修订版）》词汇表提取的 8,006 词结构化词库与多维筛选导出工具，支持一键生成 Monkeytype 等打字网站的自定义盲打练习文本。",
+          "description": "基于《全国大学英语四、六级考试大纲（2016年修订版）》词汇表提取的 8,006 词结构化词库与多维筛选导出工具，支持空格/换行复制与 .txt 下载，适用于单词复习、制作打印词表、编写练习题及导入打字练习网站作为自定义文本等多种学习场景。",
           "featureList": [
             "CET-4 (6,290 词) 与 CET-6 新增增量 (1,716 词) 精准切换",
+            "首字母、词性、词缀标签支持多选组合筛选",
             "英美拼写与语法四层分类（纯拼写/词性语法/语义分化/风格习惯）及偏好美式/英式一键过滤",
-            "WordNet 词性与主题域实时交叉筛选",
+            "WordNet 词性与高精度场景主题实时交叉筛选",
             "特殊符号与重音词保留/仅显示/过滤/剥离转纯字母",
-            "按组分页复习、随机定量抽样、全部转小写与 Monkeytype 空格分隔导出",
+            "按组分页、随机定量抽样、全部转小写及空格/换行文本导出与 .txt 下载",
             "深浅色主题与 4 档全局字号缩放（适配 2K 高分屏）"
           ]
         },
@@ -81,10 +82,10 @@
             },
             {
               "@type": "Question",
-              "name": "如何将筛选出的四六级单词导入 Monkeytype 练习盲打？",
+              "name": "筛选出来的四六级单词可以导出用于哪些场景？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "在页面中筛选目标词汇（可使用“按组分页复习”每组 100 词或“随机抽取定量词”），点击「复制 Monkeytype 文本」，随后打开 Monkeytype 切换到 Custom 模式并粘贴即可开始盲打练习。"
+                "text": "支持一键复制空格或换行分隔文本及下载 .txt 文件，可直接用于整理打印背诵词表、制作词汇听写或练习题、导入记忆卡片工具，或粘贴到支持自定义文本的打字练习网站进行拼写练习。"
               }
             },
             {
@@ -650,6 +651,49 @@
       font-weight: 700;
     }
 
+    /* 词性多选胶囊组 */
+    .pos-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pos-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: calc(12px * var(--font-scale, 1));
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: 0.15s;
+    }
+
+    .pos-pill .cnt {
+      font-size: calc(11px * var(--font-scale, 1));
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .pos-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .pos-pill.active {
+      background: var(--accent-btn);
+      color: #111111;
+      border-color: var(--accent-btn);
+      font-weight: 700;
+    }
+
+    .pos-pill.active .cnt {
+      color: #222222;
+    }
+
     /* 前后缀快捷筛选面板 */
     .affix-panel {
       background: var(--panel);
@@ -1178,7 +1222,7 @@
     <header>
       <h1>
         CET-4/6 词汇筛选器
-        <span class="badge">Monkeytype Exporter</span>
+        <span class="badge">2016 大纲 · 8,006 词</span>
       </h1>
       <div class="header-actions">
         <div class="font-size-control" role="group" aria-label="字号大小">
@@ -1369,15 +1413,8 @@
       </div>
 
       <div class="field">
-        <label for="posFilter">词性 (Part of Speech)</label>
-        <select id="posFilter">
-          <option value="ALL">全部词性</option>
-          <option value="n.">名词 (n.)</option>
-          <option value="v.">动词 (v.)</option>
-          <option value="adj.">形容词 (adj.)</option>
-          <option value="adv.">副词 (adv.)</option>
-          <option value="other">其他 (other)</option>
-        </select>
+        <label>词性 (Part of Speech · 支持多选)</label>
+        <div class="pos-pills" id="posFilterGroup" role="group" aria-label="词性多选"></div>
       </div>
 
       <div class="field">
@@ -1397,15 +1434,15 @@
       </div>
 
       <div class="field">
-        <label for="searchFilter">关键词 / 前后缀匹配 (支持正则)</label>
-        <input type="text" id="searchFilter" placeholder="点击下方词缀标签，或输入如 tion$" />
+        <label for="searchFilter">自定义关键词 / 正则 (可与下方词缀叠加)</label>
+        <input type="text" id="searchFilter" placeholder="输入自定义关键词或正则，如 ^re.*tion$" />
       </div>
     </div>
 
     <!-- 分类整理的前后缀快捷选择面板 -->
     <div class="affix-panel" id="affixPanel">
       <div class="affix-header">
-        <span>⚡ 常用前后缀 &amp; 指法模式快捷筛选（按拼写正则匹配，点击即用；可配合词性/词长精筛）</span>
+        <span>⚡ 常用前后缀 &amp; 指法模式快捷筛选（支持多选，按并集 OR 匹配；可与上方自定义正则叠加）</span>
         <div class="affix-header-actions">
           <button type="button" class="link-btn" id="clearAffixBtn">清空匹配</button>
           <button type="button" class="link-btn" id="toggleAffixMoreBtn">展开更多词缀 ▾</button>
@@ -1442,9 +1479,9 @@
       </div>
 
       <div class="export-controls">
-        <label class="checkbox-label" title="将 TV、BBQ、I、Celsius 等词转为纯小写，适配无 Shift 盲打">
+        <label class="checkbox-label" title="将 TV、BBQ、I、Celsius 等含大写词条转为纯小写">
           <input type="checkbox" id="lowercaseToggle" />
-          <span>全部转小写（免按 Shift）</span>
+          <span>全部转小写</span>
         </label>
       </div>
     </div>
@@ -1465,7 +1502,7 @@
       <div class="btn-group">
         <button type="button" class="btn" id="shuffleBtn">🔀 打乱当前导出顺序</button>
         <button type="button" class="btn" id="sepToggleBtn">分隔符：空格</button>
-        <button type="button" class="btn btn-primary" id="copyBtn">📋 复制 Monkeytype 文本</button>
+        <button type="button" class="btn btn-primary" id="copyBtn">📋 复制文本</button>
         <button type="button" class="btn" id="downloadBtn">💾 下载 .txt</button>
       </div>
     </div>
@@ -1484,7 +1521,7 @@
     </noscript>
 
     <footer class="site-footer">
-      <div>CET46 Vocab Filter v1.2.0 · 数据基准：《全国大学英语四、六级考试大纲（2016年修订版）》 · 仅供学习与盲打练习</div>
+      <div>CET46 Vocab Filter v1.2.0 · 数据基准：《全国大学英语四、六级考试大纲（2016年修订版）》 · 仅供学习与教学参考</div>
       <div class="footer-links">
         <a href="https://github.com/zengtai/cet46-vocab-filter" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
         <a href="https://github.com/zengtai/cet46-vocab-filter/issues" target="_blank" rel="noopener noreferrer">反馈与纠错 (Issues)</a>
@@ -1532,7 +1569,10 @@
     let allWords = [];
     let filteredWords = [];
     let exportedWords = [];
-    let selectedLetter = "ALL";
+    const selectedLetters = new Set();
+    const selectedPos = new Set();
+    const selectedAffixPatterns = new Set();
+    const affixLabelByPattern = new Map();
     let useNewline = false;
     let currentBatch = 1;
     let currentSampleIndices = null;
@@ -1638,10 +1678,12 @@
       chipsWrap.className = "affix-chips";
 
       group.items.forEach((item) => {
+        affixLabelByPattern.set(item.pattern, item.label);
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className = "affix-chip";
         chip.dataset.pattern = item.pattern;
+        chip.setAttribute("aria-pressed", "false");
 
         const labelText = document.createTextNode(item.label);
         const hintSpan = document.createElement("span");
@@ -1651,7 +1693,11 @@
         chip.appendChild(hintSpan);
 
         chip.onclick = () => {
-          searchInput.value = searchInput.value.trim() === item.pattern ? "" : item.pattern;
+          if (selectedAffixPatterns.has(item.pattern)) {
+            selectedAffixPatterns.delete(item.pattern);
+          } else {
+            selectedAffixPatterns.add(item.pattern);
+          }
           syncAffixActiveState();
           applyFilters();
         };
@@ -1664,13 +1710,15 @@
     });
 
     function syncAffixActiveState() {
-      const currentVal = searchInput.value.trim();
       document.querySelectorAll(".affix-chip").forEach((chip) => {
-        chip.classList.toggle("active", chip.dataset.pattern === currentVal);
+        const isActive = selectedAffixPatterns.has(chip.dataset.pattern);
+        chip.classList.toggle("active", isActive);
+        chip.setAttribute("aria-pressed", isActive ? "true" : "false");
       });
     }
 
     document.getElementById("clearAffixBtn").onclick = () => {
+      selectedAffixPatterns.clear();
       searchInput.value = "";
       syncAffixActiveState();
       applyFilters();
@@ -1792,21 +1840,80 @@
       setTheme(isDark ? "light" : "dark");
     };
 
-    // 2. 初始化首字母筛选栏
+    // 2. 初始化首字母多选栏（支持多选，点“全部”清空）
     const alphaBar = document.getElementById("alphaBar");
     const letters = ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
+    function syncAlphaActiveState() {
+      document.querySelectorAll(".alpha-btn").forEach((btn) => {
+        const ch = btn.dataset.letter;
+        const isActive = ch === "ALL" ? selectedLetters.size === 0 : selectedLetters.has(ch);
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+    }
     letters.forEach((ch) => {
       const btn = document.createElement("button");
       btn.type = "button";
+      btn.dataset.letter = ch;
       btn.className = "alpha-btn" + (ch === "ALL" ? " active" : "");
+      btn.setAttribute("aria-pressed", ch === "ALL" ? "true" : "false");
       btn.textContent = ch === "ALL" ? "全部" : ch;
+      btn.title = ch === "ALL" ? "清空首字母限制" : `点击多选/取消首字母 ${ch}`;
       btn.onclick = () => {
-        selectedLetter = ch;
-        document.querySelectorAll(".alpha-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+        if (ch === "ALL") {
+          selectedLetters.clear();
+        } else if (selectedLetters.has(ch)) {
+          selectedLetters.delete(ch);
+        } else {
+          selectedLetters.add(ch);
+        }
+        syncAlphaActiveState();
         applyFilters();
       };
       alphaBar.appendChild(btn);
+    });
+
+    // 2.5 初始化词性多选胶囊组
+    const POS_OPTIONS = [
+      { value: "ALL", label: "全部" },
+      { value: "n.", label: "n." },
+      { value: "v.", label: "v." },
+      { value: "adj.", label: "adj." },
+      { value: "adv.", label: "adv." },
+      { value: "other", label: "other" },
+    ];
+    const posFilterGroup = document.getElementById("posFilterGroup");
+    function syncPosActiveState() {
+      document.querySelectorAll(".pos-pill").forEach((btn) => {
+        const val = btn.dataset.pos;
+        const isActive = val === "ALL" ? selectedPos.size === 0 : selectedPos.has(val);
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+    }
+    POS_OPTIONS.forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.dataset.pos = opt.value;
+      btn.className = "pos-pill" + (opt.value === "ALL" ? " active" : "");
+      btn.setAttribute("aria-pressed", opt.value === "ALL" ? "true" : "false");
+      btn.appendChild(document.createTextNode(opt.label));
+      const cntSpan = document.createElement("span");
+      cntSpan.className = "cnt";
+      cntSpan.textContent = "0";
+      btn.appendChild(cntSpan);
+      btn.onclick = () => {
+        if (opt.value === "ALL") {
+          selectedPos.clear();
+        } else if (selectedPos.has(opt.value)) {
+          selectedPos.delete(opt.value);
+        } else {
+          selectedPos.add(opt.value);
+        }
+        syncPosActiveState();
+        applyFilters();
+      };
+      posFilterGroup.appendChild(btn);
     });
 
     // 规范化词条对象（兼容新旧 JSON 字段结构）
@@ -2000,24 +2107,34 @@
       return true;
     }
 
-    // 5. 筛选逻辑
+    // 5. 筛选逻辑（同维度多选为 OR，跨维度为 AND）
     function matchWord(item, ignoreKey = "") {
       const lvl = document.getElementById("levelFilter").value;
       const head = document.getElementById("headwordFilter").value;
       const spelling = document.getElementById("spellingFilter").value;
-      const pos = document.getElementById("posFilter").value;
       const topic = document.getElementById("topicFilter").value;
       const minL = parseInt(document.getElementById("minLen").value, 10) || 1;
       const maxL = parseInt(document.getElementById("maxLen").value, 10) || 99;
       const kw = searchInput.value.trim();
 
-      if (selectedLetter !== "ALL" && item.first !== selectedLetter) return false;
+      if (selectedLetters.size > 0 && !selectedLetters.has(item.first)) return false;
       if (lvl !== "ALL" && item.level !== lvl) return false;
       if (head === "HEAD" && !item.is_headword) return false;
       if (ignoreKey !== "spelling" && !matchesSpellingRule(item, spelling)) return false;
-      if (ignoreKey !== "pos" && pos !== "ALL" && !(item.pos || []).includes(pos)) return false;
+      if (ignoreKey !== "pos" && selectedPos.size > 0 && !(item.pos || []).some((p) => selectedPos.has(p))) return false;
       if (ignoreKey !== "topic" && topic !== "ALL" && !(item.topics || []).includes(topic)) return false;
       if (item.length < minL || item.length > maxL) return false;
+
+      if (selectedAffixPatterns.size > 0) {
+        let hitAffix = false;
+        for (const pat of selectedAffixPatterns) {
+          if (new RegExp(pat, "i").test(item.word)) {
+            hitAffix = true;
+            break;
+          }
+        }
+        if (!hitAffix) return false;
+      }
 
       if (kw) {
         try {
@@ -2059,18 +2176,9 @@
         });
       });
 
-      const posLabels = {
-        ALL: "全部词性",
-        "n.": "名词 (n.)",
-        "v.": "动词 (v.)",
-        "adj.": "形容词 (adj.)",
-        "adv.": "副词 (adv.)",
-        other: "其他 (other)",
-      };
-      const posSel = document.getElementById("posFilter");
-      Array.from(posSel.options).forEach((opt) => {
-        const count = posCounts[opt.value] ?? 0;
-        opt.textContent = `${posLabels[opt.value] || opt.value} (${count})`;
+      document.querySelectorAll(".pos-pill").forEach((btn) => {
+        const cntEl = btn.querySelector(".cnt");
+        if (cntEl) cntEl.textContent = posCounts[btn.dataset.pos] ?? 0;
       });
 
       const topicBase = basePool.filter((w) => matchWord(w, "topic"));
@@ -2138,20 +2246,20 @@
     }
 
     function resetAllFilters() {
-      selectedLetter = "ALL";
-      document.querySelectorAll(".alpha-btn").forEach((b) => {
-        b.classList.toggle("active", b.textContent === "全部");
-      });
+      selectedLetters.clear();
+      syncAlphaActiveState();
+      selectedPos.clear();
+      syncPosActiveState();
+      selectedAffixPatterns.clear();
+      syncAffixActiveState();
       document.getElementById("levelFilter").value = "ALL";
       document.getElementById("headwordFilter").value = "ALL";
       document.getElementById("symbolFilter").value = "keep";
       document.getElementById("spellingFilter").value = "ALL";
-      document.getElementById("posFilter").value = "ALL";
       document.getElementById("topicFilter").value = "ALL";
       document.getElementById("minLen").value = "1";
       document.getElementById("maxLen").value = "22";
       searchInput.value = "";
-      syncAffixActiveState();
       document.getElementById("exportMode").value = "all";
       document.getElementById("batchSize").value = "100";
       document.getElementById("lowercaseToggle").checked = false;
@@ -2163,14 +2271,13 @@
       const resetBtn = document.getElementById("resetFiltersBtn");
       const activeItems = [];
 
-      if (selectedLetter !== "ALL") {
+      if (selectedLetters.size > 0) {
+        const sorted = Array.from(selectedLetters).sort();
         activeItems.push({
-          label: `首字母: ${selectedLetter}`,
+          label: `首字母: ${sorted.join(", ")}`,
           clear: () => {
-            selectedLetter = "ALL";
-            document.querySelectorAll(".alpha-btn").forEach((b) => {
-              b.classList.toggle("active", b.textContent === "全部");
-            });
+            selectedLetters.clear();
+            syncAlphaActiveState();
           },
         });
       }
@@ -2223,11 +2330,15 @@
         });
       }
 
-      const pos = document.getElementById("posFilter").value;
-      if (pos !== "ALL") {
+      if (selectedPos.size > 0) {
+        const posOrder = ["n.", "v.", "adj.", "adv.", "other"];
+        const chosen = posOrder.filter((p) => selectedPos.has(p));
         activeItems.push({
-          label: `词性: ${pos}`,
-          clear: () => { document.getElementById("posFilter").value = "ALL"; },
+          label: `词性: ${chosen.join(" / ")}`,
+          clear: () => {
+            selectedPos.clear();
+            syncPosActiveState();
+          },
         });
       }
 
@@ -2251,15 +2362,23 @@
         });
       }
 
+      if (selectedAffixPatterns.size > 0) {
+        const labels = Array.from(selectedAffixPatterns).map((p) => affixLabelByPattern.get(p) || p);
+        activeItems.push({
+          label: `词缀: ${labels.join(" / ")}`,
+          clear: () => {
+            selectedAffixPatterns.clear();
+            syncAffixActiveState();
+          },
+        });
+      }
+
       const kw = searchInput.value.trim();
       if (kw) {
-        const matchedChip = document.querySelector(`.affix-chip[data-pattern="${CSS.escape(kw)}"]`);
-        const kwDisplay = matchedChip ? matchedChip.childNodes[0].textContent : kw;
         activeItems.push({
-          label: `匹配: ${kwDisplay}`,
+          label: `自定义匹配: ${kw}`,
           clear: () => {
             searchInput.value = "";
-            syncAffixActiveState();
           },
         });
       }
@@ -2419,7 +2538,7 @@
       grid.replaceChildren(frag);
     }
 
-    ["levelFilter", "headwordFilter", "symbolFilter", "spellingFilter", "posFilter", "topicFilter"].forEach((id) =>
+    ["levelFilter", "headwordFilter", "symbolFilter", "spellingFilter", "topicFilter"].forEach((id) =>
       document.getElementById(id).addEventListener("change", applyFilters)
     );
     ["minLen", "maxLen"].forEach((id) =>
@@ -2428,7 +2547,6 @@
     document.getElementById("lowercaseToggle").addEventListener("change", applyFilters);
 
     searchInput.addEventListener("input", () => {
-      syncAffixActiveState();
       applyFilters();
     });
 
@@ -2505,7 +2623,7 @@
       a.href = url;
       const mode = document.getElementById("exportMode").value;
       const suffix = mode === "batch" ? `_batch${currentBatch}` : mode === "sample" ? "_sample" : "";
-      a.download = `monkeytype_cet_${exportedWords.length}w${suffix}.txt`;
+      a.download = `cet46_words_${exportedWords.length}w${suffix}.txt`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
@@ -2528,8 +2646,8 @@
         `- 词条类型：${document.getElementById("headwordFilter").value}`,
         `- 特殊符号：${document.getElementById("symbolFilter").value}`,
         `- 英美拼写：${document.getElementById("spellingFilter").value}`,
-        `- 词性 / 主题：${document.getElementById("posFilter").value} / ${document.getElementById("topicFilter").value}`,
-        `- 首字母 / 关键词：${selectedLetter} / ${searchInput.value.trim() || "(无)"}`,
+        `- 词性 / 主题：${selectedPos.size ? Array.from(selectedPos).join(",") : "ALL"} / ${document.getElementById("topicFilter").value}`,
+        `- 首字母 / 词缀 / 关键词：${selectedLetters.size ? Array.from(selectedLetters).sort().join(",") : "ALL"} / ${selectedAffixPatterns.size ? Array.from(selectedAffixPatterns).map((p) => affixLabelByPattern.get(p) || p).join(",") : "(无)"} / ${searchInput.value.trim() || "(无)"}`,
         `- 当前命中 / 导出：${filteredWords.length} / ${exportedWords.length}`,
       ].join("\n");
 
