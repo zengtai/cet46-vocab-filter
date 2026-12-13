@@ -259,6 +259,10 @@
       opacity: 0.9;
     }
 
+    .file-upload-btn[hidden] {
+      display: none;
+    }
+
     /* 状态提示条 */
     .status-banner {
       display: none;
@@ -272,7 +276,11 @@
     }
 
     .status-banner.visible {
-      display: block;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .status-banner.error {
@@ -1265,13 +1273,15 @@
         </div>
         <button type="button" class="btn" id="themeToggleBtn" title="切换浅色/深色主题">🌙 深色模式</button>
         <button type="button" class="btn" id="feedbackOpenBtn" title="反馈词条错误或功能建议">🐛 反馈/报错</button>
-        <label for="fileInput" class="file-upload-btn">📂 加载 JSON 词库</label>
         <input type="file" id="fileInput" accept=".json" />
       </div>
     </header>
 
     <main>
-    <div class="status-banner" id="statusBanner" role="status" aria-live="polite"></div>
+    <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
+      <span id="statusText"></span>
+      <label for="fileInput" class="file-upload-btn" id="fallbackUploadBtn" hidden>📂 手动选择 cet46_enriched.json</label>
+    </div>
 
     <!-- 词库与官方大纲差异说明（分页 + 数据可视化图表） -->
     <details class="notice-box" id="noticeBox">
@@ -1704,14 +1714,18 @@
     ];
 
     const statusBanner = document.getElementById("statusBanner");
-    function setStatus(message, isError = false) {
+    const statusText = document.getElementById("statusText");
+    const fallbackUploadBtn = document.getElementById("fallbackUploadBtn");
+    function setStatus(message, isError = false, showUpload = false) {
       if (!message) {
-        statusBanner.textContent = "";
+        statusText.textContent = "";
         statusBanner.className = "status-banner";
+        fallbackUploadBtn.hidden = true;
         return;
       }
-      statusBanner.textContent = message;
+      statusText.textContent = message;
       statusBanner.className = "status-banner visible" + (isError ? " error" : "");
+      fallbackUploadBtn.hidden = !showUpload;
     }
 
     // 渲染前后缀快捷标签
@@ -1996,7 +2010,7 @@
     // 3. 数据加载
     function loadVocabData(data) {
       if (!Array.isArray(data) || data.length === 0) {
-        setStatus("词库 JSON 格式无效或为空，请选择正确的 cet46_enriched.json 文件。", true);
+        setStatus("词库 JSON 格式无效或为空，请选择正确的 cet46_enriched.json 文件。", true, true);
         return;
       }
       allWords = data.map(normalizeWordRecord).filter((w) => w.word);
@@ -2014,7 +2028,7 @@
         try {
           loadVocabData(JSON.parse(ev.target.result));
         } catch (err) {
-          setStatus("解析所选 JSON 文件失败：" + err.message, true);
+          setStatus("解析所选 JSON 文件失败：" + err.message, true, true);
         }
       };
       reader.readAsText(file);
@@ -2031,11 +2045,12 @@
         const isFileProto = location.protocol === "file:";
         setStatus(
           isFileProto
-            ? "当前为本地 file:// 直接打开，浏览器安全策略限制自动读取 JSON。请点击右上角「加载 JSON 词库」选择 cet46_enriched.json，或用本地 HTTP 服务启动。"
-            : `未能自动加载 ./cet46_enriched.json（${err.message}），请点击右上角手动选择词库文件。`,
+            ? "当前为本地 file:// 直接打开，浏览器安全策略限制自动读取 JSON。可点击右侧按钮手动加载，或用本地 HTTP 服务打开。"
+            : `未能自动加载 ./cet46_enriched.json（${err.message}），可点击右侧按钮手动选择词库文件。`,
+          true,
           true
         );
-        document.getElementById("mtOutput").placeholder = "请先点击右上角「加载 JSON 词库」选择 cet46_enriched.json...";
+        document.getElementById("mtOutput").placeholder = "未能自动加载内置词库，请点击上方提示条中的按钮手动选择 cet46_enriched.json...";
       }
     });
 
