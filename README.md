@@ -1,10 +1,10 @@
-# CET46 Vocab Filter · 大学英语四六级词汇筛选器
+# English Vocab Filter · 英语词库多维筛选器
 
-基于《全国大学英语四、六级考试大纲（2016年修订版）》词汇表提取的 **8,006 词**结构化词库与纯静态多维筛选导出工具，零后端依赖、首屏秒开。筛选结果支持一键复制或下载 `.txt`，可按需用于单词复习、制作打印词表、编写练习题、导入记忆卡片工具，或作为打字练习网站的自定义练习文本。
+纯静态、零后端的多词库英语词汇筛选与导出工具，首屏秒开。目前已内置 **大学英语四、六级（CET-4/6 · 8,006 词）** 与 **牛津官方 Oxford 3000 & 5000（英式/美式各 4,952 词）**，并采用插件化词库架构方便随时扩展更多词表。筛选结果支持一键复制或下载 `.txt`，可按需用于单词复习、制作打印词表、编写练习题、导入记忆卡片工具，或作为打字练习网站的自定义练习文本。
 
-- **在线使用（GitHub Pages）**：https://zengtai.github.io/cet46-vocab-filter/
-- **项目仓库**：https://github.com/zengtai/cet46-vocab-filter
-- **词条纠错 / 问题反馈**：[提交 GitHub Issue](https://github.com/zengtai/cet46-vocab-filter/issues/new)
+- **在线使用（GitHub Pages）**：https://zengtai.github.io/english-vocab-filter/
+- **项目仓库**：https://github.com/zengtai/english-vocab-filter
+- **词条纠错 / 问题反馈**：[提交 GitHub Issue](https://github.com/zengtai/english-vocab-filter/issues/new)
 
 ---
 
@@ -31,20 +31,37 @@
 
 ---
 
+## 内置词库清单（`vocab/manifest.json`）
+
+| 词库名称 | ID / URL 参数 | 词数 | 分级与说明 |
+| :--- | :--- | :---: | :--- |
+| **大学英语四、六级 (CET-4 / CET-6)** | `?deck=cet46` | **8,006** | `CET-4` (6,290) + `CET-6 增量` (1,716)，支持仅看主词头 |
+| **Oxford 3000 & 5000 (英式 BrE)** | `?deck=oxford5000_uk` | **4,952** | `A1` (899) / `A2` (793) / `B1` (690) / `B2` (1,296) / `C1` (1,274)，支持一键切仅 Oxford 3000 (2,980 词) |
+| **American Oxford 3000 & 5000 (美式 AmE)** | `?deck=oxford5000_us` | **4,952** | `A1` (898) / `A2` (793) / `B1` (691) / `B2` (1,296) / `C1` (1,274)，支持一键切仅 American Oxford 3000 (2,979 词) |
+
+---
+
 ## 目录结构
 
 ```text
-cet46-vocab-filter/
-├── index.html                  # 纯静态多维筛选与导出网页（含 SEO/GEO 结构化数据）
-├── cet46_enriched.json         # 前端加载的增强词库（8,006 词）
-├── build_cet46_pipeline.py     # PDF 提取、纠偏与 WordNet 语义增强管线
-├── data/                       # 管线生成的辅助产物（full json / csv / txt）
-├── robots.txt                  # 搜索引擎抓取规则
-├── sitemap.xml                 # 站点地图
-├── llms.txt                    # 面向 AI 检索与大模型的站点摘要（GEO）
-├── requirements.txt            # Python 依赖（pymupdf<2, nltk）
-├── README.md                   # 项目说明与快速上手
-└── PROJECT_DOCS.md             # 完整工程架构、ADR 与审计记录
+english-vocab-filter/
+├── index.html                  # 纯静态多词库筛选与导出网页（按需加载 vocab/manifest.json）
+├── vocab/
+│   ├── manifest.json           # 词库插件注册清单（新增词库只需注册此处，零改前端）
+│   ├── cet46.json              # CET-4/6 增强词库（8,006 词）
+│   ├── oxford5000_uk.json      # Oxford 3000 & 5000 英式版（4,952 词）
+│   └── oxford5000_us.json      # American Oxford 3000 & 5000 美式版（4,952 词）
+├── pipeline/
+│   ├── enricher.py             # 词库无关的通用增强引擎（WordNet 词性/场景、wordfreq 词频、英美分层）
+│   ├── build_oxford.py         # Oxford 3000/5000 源 PDF 专用解析管线
+│   └── build_from_list.py      # 通用新词库一键构建脚本（支持 CSV / TSV / TXT）
+├── build_cet46_pipeline.py     # CET-4/6 源 PDF 专用解析管线
+├── data/                       # 辅助导出产物（一行一词 txt / full json / csv）
+├── DATA_AUDIT_REPORT.md        # 8,006 词全量清洗审计报告
+├── robots.txt / sitemap.xml / llms.txt  # SEO & GEO 配套文件
+├── requirements.txt            # Python 依赖（pymupdf<2, nltk, wordfreq）
+├── README.md                   # 项目说明与扩展指南
+└── PROJECT_DOCS.md             # 完整工程架构与 ADR
 ```
 
 > 注：原始 PDF 文件已在 `.gitignore` 中排除，不会上传至公开仓库。
@@ -59,7 +76,7 @@ cet46-vocab-filter/
 python3 -m http.server 8000
 ```
 
-浏览器打开 `http://localhost:8000/` 即可自动加载同目录的 `cet46_enriched.json`。
+浏览器打开 `http://localhost:8000/` 即可自动加载 `./vocab/manifest.json` 与内置词库。
 
 ### 2. 重新构建词库（如需调整提取或标注规则）
 
@@ -71,6 +88,23 @@ python3 -m venv .venv
 .venv/bin/python3 build_cet46_pipeline.py
 ```
 
+### 3. 扩展接入新词库（如 Oxford 3000/5000、TEM-4/8、IELTS、TOEFL）
+
+只需准备一份 `CSV` / `TSV` / `TXT` 词表（表头含 `word`、`level`），运行一条命令即可自动完成词频、词性、场景主题与英美拼写增强，并自动注册到 `vocab/manifest.json`（无需修改前端代码）：
+
+```bash
+.venv/bin/python3 pipeline/build_from_list.py \
+  --id oxford5000 \
+  --name "Oxford 3000 / 5000" \
+  --short-name "Oxford 5000" \
+  --badge "CEFR A1–C1" \
+  --source "Oxford University Press" \
+  --input raw_oxford5000.csv \
+  --levels A1,A2,B1,B2,C1
+```
+
+访问时支持通过 URL 参数直达指定词库，例如 `?deck=oxford5000`。
+
 ---
 
 ## 部署到 GitHub Pages
@@ -79,13 +113,13 @@ python3 -m venv .venv
    ```bash
    git init
    git add .
-   git commit -m "feat: initial release v1.2.0 of CET46 Vocab Filter"
+   git commit -m "feat: release v1.3.0 of English Vocab Filter"
    git branch -M main
-   git remote add origin https://github.com/zengtai/cet46-vocab-filter.git
+   git remote add origin https://github.com/zengtai/english-vocab-filter.git
    git push -u origin main
    ```
 2. 进入 GitHub 仓库的 **Settings → Pages**，在 **Build and deployment** 下选择 **Deploy from a branch** → `main` 分支 `/ (root)` → 保存。
-3. 等待约 1 分钟即可通过 `https://zengtai.github.io/cet46-vocab-filter/` 访问。
+3. 等待约 1 分钟即可通过 `https://zengtai.github.io/english-vocab-filter/` 访问。
 
 ---
 
@@ -93,4 +127,4 @@ python3 -m venv .venv
 
 - **数据来源**：《全国大学英语四、六级考试大纲（2016年修订版）》词表（正文实录 5,377 行主词头，展开派生词与变体并纠偏 7 处原表印刷/机械展开错拼后总计 **8,006 词**）。
 - **词性与主题**：由 NLTK WordNet 自动映射生成，部分虚词或一词多义词仅供参考。
-- **纠错反馈**：如发现任何词条拼写、分级或标注问题，欢迎点击页面右上角 **「🐛 反馈/报错」** 或直接提交 [GitHub Issue](https://github.com/zengtai/cet46-vocab-filter/issues/new)。
+- **纠错反馈**：如发现任何词条拼写、分级或标注问题，欢迎点击页面右上角 **「🐛 反馈/报错」** 或直接提交 [GitHub Issue](https://github.com/zengtai/english-vocab-filter/issues/new)。

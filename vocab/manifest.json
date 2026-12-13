@@ -1,0 +1,98 @@
+{
+  "defaultDeck": "cet46",
+  "decks": [
+    {
+      "id": "cet46",
+      "name": "大学英语四、六级 (CET-4 / CET-6)",
+      "shortName": "CET-4/6",
+      "badge": "2016 大纲",
+      "file": "./vocab/cet46.json",
+      "source": "《全国大学英语四、六级考试大纲（2016年修订版）》词汇表",
+      "description": "正文实录 5,377 主词头，展开派生词与英美变体，纠偏 7 处印刷错拼与 7 处空格粘连；六级严格按四级优先去重，仅保留增量词。",
+      "hasHeadwordFlag": true,
+      "levels": [
+        {
+          "value": "CET-4",
+          "label": "仅四级 (CET-4)"
+        },
+        {
+          "value": "CET-6",
+          "label": "仅六级增量 (CET-6 ★)"
+        }
+      ],
+      "meta": {
+        "rawHeadwords": 5377,
+        "rawCells": 7888,
+        "paperHeadwords": 5418
+      }
+    },
+    {
+      "id": "oxford5000_uk",
+      "name": "Oxford 3000 & 5000 (英式 BrE)",
+      "shortName": "Oxford 5000 (英式)",
+      "badge": "CEFR A1–C1",
+      "file": "./vocab/oxford5000_uk.json",
+      "source": "Oxford University Press (The Oxford 3000 & 5000 by CEFR level)",
+      "description": "合并牛津官方英式 3000 核心词（2980 词）与 5000 拓展词（+1972 词），按最早出现的 CEFR 级别去重，保留牛津官方词性。",
+      "hasHeadwordFlag": true,
+      "headwordAllLabel": "全部 (Oxford 5000)",
+      "headwordOnlyLabel": "仅 Oxford 3000 核心词",
+      "levels": [
+        {
+          "value": "A1",
+          "label": "A1（入门基础）"
+        },
+        {
+          "value": "A2",
+          "label": "A2（初级进阶）"
+        },
+        {
+          "value": "B1",
+          "label": "B1（中级核心）"
+        },
+        {
+          "value": "B2",
+          "label": "B2（中高级）"
+        },
+        {
+          "value": "C1",
+          "label": "C1（高级学术）"
+        }
+      ]
+    },
+    {
+      "id": "oxford5000_us",
+      "name": "American Oxford 3000 & 5000 (美式 AmE)",
+      "shortName": "Oxford 5000 (美式)",
+      "badge": "CEFR A1–C1",
+      "file": "./vocab/oxford5000_us.json",
+      "source": "Oxford University Press (American Oxford 3000 & 5000 by CEFR level)",
+      "description": "合并牛津官方美式 3000 核心词（2979 词）与 5000 拓展词（+1973 词），按最早出现的 CEFR 级别去重，保留牛津官方词性。",
+      "hasHeadwordFlag": true,
+      "headwordAllLabel": "全部 (American Oxford 5000)",
+      "headwordOnlyLabel": "仅 American Oxford 3000 核心词",
+      "levels": [
+        {
+          "value": "A1",
+          "label": "A1（入门基础）"
+        },
+        {
+          "value": "A2",
+          "label": "A2（初级进阶）"
+        },
+        {
+          "value": "B1",
+          "label": "B1（中级核心）"
+        },
+        {
+          "value": "B2",
+          "label": "B2（中高级）"
+        },
+        {
+          "value": "C1",
+          "label": "C1（高级学术）"
+        }
+      ]
+    }
+  ]
+}

@@ -1,41 +1,26 @@
-# CET46 Vocab Filter (CET-4/6 词汇筛选器)
+# English Vocab Filter (英语词库多维筛选器)
 
-> Pure-static, zero-backend vocabulary filter and exporter built from China's official *CET-4 and CET-6 Examination Syllabus (2016 Revised Edition)* (`《全国大学英语四、六级考试大纲（2016年修订版）》`). Useful for vocabulary review, printable study lists, quiz/exercise creation, flashcard import, and custom text for typing practice websites.
+> Pure-static, zero-backend multi-deck English vocabulary filter and exporter. Built-in decks include China's *CET-4 & CET-6 Syllabus (2016 Revised Edition)* (8,006 words), *The Oxford 3000 & 5000 (British English)* (4,952 words, CEFR A1–C1), and *American Oxford 3000 & 5000 (American English)* (4,952 words, CEFR A1–C1). Useful for vocabulary review, printable study lists, quiz/exercise creation, flashcard import, and custom text for typing practice websites.
 
-- **Live Web App (GitHub Pages)**: https://zengtai.github.io/cet46-vocab-filter/
-- **Source Repository**: https://github.com/zengtai/cet46-vocab-filter
-- **Issue Tracker / Feedback**: https://github.com/zengtai/cet46-vocab-filter/issues
-- **Version**: v1.2.0
+- **Live Web App (GitHub Pages)**: https://zengtai.github.io/english-vocab-filter/
+- **Source Repository**: https://github.com/zengtai/english-vocab-filter
+- **Issue Tracker / Feedback**: https://github.com/zengtai/english-vocab-filter/issues
+- **Version**: v1.3.0
 
-## Dataset Summary (`cet46_enriched.json`)
+## Built-in Vocabulary Decks (`vocab/manifest.json`)
 
-- **Total valid words**: **8,006** (expanded from 5,377 syllabus headword rows / 7,888 raw cells, with 7 syllabus printing/expansion typos fixed)
-  - **CET-4**: 6,290 words (78.6%)
-  - **CET-6 (incremental only, deduplicated against CET-4)**: 1,716 words (21.4%)
-- **US / UK spelling & grammar taxonomy**: 329 tagged words across 4 linguistic categories:
-  - Pure spelling variants (269): e.g., `color / colour`, `center / centre`, `realize / realise`, `jewelry / jewellery`
-  - Stylistic / usage variants (42): e.g., `toward / towards`, `advisor / adviser`, `judgment / judgement`
-  - Semantic / contextual distinctions (14): e.g., `check / cheque`, `story / storey`, `meter / metre`, `program / programme`, `tire / tyre`, `curb`, `draft`, `disk / disc`
-  - Grammatical POS distinctions (4): `practice / practise`, `license / licence`
-- **Everyday usage frequency (`wordfreq` Zipf)**:
-  - Core high-frequency (`Zipf >= 5.0`): 840 words
-  - Everyday common (`4.0 <= Zipf < 5.0`): 3,106 words (combined practical set `>= 4.0`: 3,946 words)
-  - Medium / academic (`3.0 <= Zipf < 4.0`): 3,531 words
-  - Rare / low-frequency (`Zipf < 3.0`): 529 words
-- **Special-symbol & accented words**: 32 total
-  - Hyphenated compounds (22): e.g., `air-conditioning`, `know-how`, `well-known`, `up-to-date`, `x-ray`
-  - Space phrases (7): `according to`, `baby boom`, `baby boomer`, `coup d'état`, `jet lag`, `ought to`, `owing to`
-  - Accented loanwords (3): `cliché`, `coup d'état`, `résumé`
-  - Apostrophe words (2): `o'clock`, `coup d'état`
-- **POS & Scene Topics**: Automatically mapped via NLTK WordNet (`n.`, `v.`, `adj.`, `adv.`, `other`) plus 15 high-precision concrete scene topics (SemCor primary-sense gated) and `general`.
+1. **CET-4 / CET-6 (`?deck=cet46`)**: **8,006 words** (`CET-4`: 6,290 + `CET-6` incremental: 1,716; expanded from 5,377 syllabus headword rows with full typo/glued-phrase audit).
+2. **Oxford 3000 & 5000 — British English (`?deck=oxford5000_uk`)**: **4,952 words** (`A1`: 899, `A2`: 793, `B1`: 690, `B2`: 1,296, `C1`: 1,274; Oxford 3000 core: 2,980 + Oxford 5000 extra: 1,972).
+3. **American Oxford 3000 & 5000 — American English (`?deck=oxford5000_us`)**: **4,952 words** (`A1`: 898, `A2`: 793, `B1`: 691, `B2`: 1,296, `C1`: 1,274; American Oxford 3000 core: 2,979 + 5000 extra: 1,973).
 
 ## Key Features
 
-- Multi-dimensional live cross-filtering & multi-select: CET-4/CET-6 level, headword-only toggle, everyday usage frequency tiers (`PRACTICAL`, `core`, `common`, `medium`, `rare`) with frequency/length sorting, US/UK preference (`ONLY_US` / `ONLY_UK`) and 4-category inspection, special-symbol modes (`keep` / `only` / `exclude` / `strip`), multi-select POS pills, 15 concrete scene topics, word length, multi-select A–Z index, and multi-select affix/fingering regex presets.
-- Export & study workflow: batch pagination (e.g., 100 words/group), random sampling, lowercase toggle, space or newline export, one-click copy, and `.txt` download (suitable for study lists, printing, exercises, flashcards, or custom typing text).
-- Accessibility & display: light/dark theme toggle, 4-level global font scaling (100%–145% for 2K/4K displays), and 4-page visual data overview.
+- Plugin-style multi-deck architecture (`vocab/manifest.json` + on-demand deck JSON loading with `?deck=` URL routing).
+- Multi-dimensional live cross-filtering & multi-select: dynamic deck levels, headword/core-set toggle, everyday usage frequency (`wordfreq` Zipf tiers: `core`, `common`, `medium`, `rare` + practical set & frequency/length sorting), US/UK preference (`ONLY_US` / `ONLY_UK`) and 4-category inspection (`spelling`, `grammar`, `semantic`, `style`), special-symbol modes (`keep` / `only` / `exclude` / `strip`), multi-select POS pills, 15 concrete WordNet scene topics, word length, multi-select A–Z index, and multi-select affix/pattern regex presets.
+- Export & UX: batch pagination, random sampling, lowercase toggle, space/newline copy & `.txt` download, active-filters summary pills with one-click reset, light/dark theme, 4-level global font scaling (100%–145%), and 4-page live visual data overview.
 
 ## Documentation
 
-- [README.md](https://github.com/zengtai/cet46-vocab-filter/blob/main/README.md): Quick start, Monkeytype guide, and deployment steps.
-- [PROJECT_DOCS.md](https://github.com/zengtai/cet46-vocab-filter/blob/main/PROJECT_DOCS.md): Full data pipeline architecture, ADR changelog, and audit logs.
+- [README.md](https://github.com/zengtai/english-vocab-filter/blob/main/README.md): Quick start, deck catalog, and how to add new decks.
+- [DATA_AUDIT_REPORT.md](https://github.com/zengtai/english-vocab-filter/blob/main/DATA_AUDIT_REPORT.md): Full cleaning and residual anomaly audit for CET-4/6 and Oxford 3000/5000.
+- [PROJECT_DOCS.md](https://github.com/zengtai/english-vocab-filter/blob/main/PROJECT_DOCS.md): Pipeline architecture and ADR history.

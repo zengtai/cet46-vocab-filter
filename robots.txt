@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zengtai.github.io/cet46-vocab-filter/sitemap.xml
+Sitemap: https://zengtai.github.io/english-vocab-filter/sitemap.xml

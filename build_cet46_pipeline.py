@@ -30,8 +30,9 @@ lemmatizer = WordNetLemmatizer()
 # 文件路径配置
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
+VOCAB_DIR = BASE_DIR / "vocab"
 PDF_PATH = BASE_DIR / "vocabulary_cet46_unlocked.pdf"
-OUT_ENRICHED_JSON = BASE_DIR / "cet46_enriched.json"
+OUT_ENRICHED_JSON = VOCAB_DIR / "cet46.json"
 OUT_FULL_JSON = DATA_DIR / "cet46_vocab_full.json"
 OUT_CSV = DATA_DIR / "cet46_vocab_full.csv"
 OUT_HEADWORDS_TXT = DATA_DIR / "cet46_headwords.txt"
@@ -716,6 +717,7 @@ def main():
         pdf_file = candidates[0]
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+    VOCAB_DIR.mkdir(parents=True, exist_ok=True)
     print(f"📄 正在从源 PDF 提取: {pdf_file.name}")
 
     if OUT_ENRICHED_JSON.exists():

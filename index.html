@@ -4,26 +4,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CET-4/6 词汇筛选器 (CET46 Vocab Filter) · 大学英语四六级 8,006 词多维筛选与导出工具</title>
-  <meta name="description" content="基于《全国大学英语四、六级考试大纲（2016年修订版）》整理的 8,006 词在线多维筛选与导出工具（CET-4 6,290 词 + CET-6 增量 1,716 词），支持首字母/词性/词缀多选、英美拼写与语法分层、场景主题与分组导出，可用于背词复习、打印词表、制作练习题及打字练习自定义文本等。" />
-  <meta name="keywords" content="CET-4,CET-6,四六级词汇表,大学英语四六级考试大纲,2016修订版,英语词汇筛选,四六级词库导出,英美拼写差异,词缀筛选,打印词表,打字练习自定义文本,cet46-vocab-filter" />
+  <title>英语词库筛选器 (English Vocab Filter) · CET-4/6、Oxford 3000/5000 多维筛选与导出</title>
+  <meta name="description" content="纯静态多词库英语词汇多维筛选与导出工具，内置大学英语四六级 (CET-4/6 · 8,006 词)、Oxford 3000 & 5000 (英式/美式各 4,952 词)，支持级别、日常使用频次、英美拼写与语法分层、WordNet 词性与场景主题、首字母/词性/词缀多选及分组导出。" />
+  <meta name="keywords" content="英语词库筛选,CET-4,CET-6,四六级词汇表,Oxford 3000,Oxford 5000,CEFR词表,英美拼写差异,日常词频筛选,词缀筛选,打印词表,打字练习自定义文本,english-vocab-filter" />
   <meta name="author" content="zengtai" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://zengtai.github.io/cet46-vocab-filter/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23181b23'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23eab308'%3ECET%3C/text%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://zengtai.github.io/english-vocab-filter/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23181b23'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23eab308'%3EVF%3C/text%3E%3C/svg%3E" />
 
   <!-- Open Graph / 社交分享元信息 -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_CN" />
-  <meta property="og:site_name" content="CET46 Vocab Filter" />
-  <meta property="og:title" content="CET-4/6 词汇筛选器 · 大学英语四六级 8,006 词多维筛选与导出工具" />
-  <meta property="og:description" content="纯静态、零后端的大学英语四六级考试大纲（2016修订版）词汇筛选工具：支持首字母/词性/词缀多选、英美拼写与语法分层、场景主题、分组导出，满足背词、打印、出题及自定义文本练习等多种需求。" />
-  <meta property="og:url" content="https://zengtai.github.io/cet46-vocab-filter/" />
+  <meta property="og:site_name" content="English Vocab Filter" />
+  <meta property="og:title" content="英语词库筛选器 (English Vocab Filter) · CET-4/6 & Oxford 3000/5000 多维筛选" />
+  <meta property="og:description" content="纯静态、零后端的多词库英语词汇筛选工具：内置 CET-4/6 与 Oxford 3000/5000（英美双版），支持日常词频、英美拼写与语法分层、场景主题、多选组合筛选与分组导出。" />
+  <meta property="og:url" content="https://zengtai.github.io/english-vocab-filter/" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="CET46 Vocab Filter · 大学英语四六级 8,006 词多维筛选工具" />
-  <meta name="twitter:description" content="基于 2016 版四六级大纲整理 8,006 词，支持英美拼写偏好、词性/主题/词缀多选筛选与多格式导出，适合复习、打印、出题及打字练习等场景。" />
+  <meta name="twitter:title" content="English Vocab Filter · 多词库英语词汇筛选与导出工具" />
+  <meta name="twitter:description" content="内置 CET-4/6 (8,006 词) 与 Oxford 3000/5000 英美双版 (各 4,952 词)，支持词频/词性/主题/词缀多选筛选与多格式导出。" />
 
   <!-- 结构化数据（SEO & GEO：面向搜索引擎与 AI 检索优化） -->
   <script type="application/ld+json">
@@ -32,18 +32,18 @@
       "@graph": [
         {
           "@type": "WebApplication",
-          "name": "CET-4/6 词汇筛选器 (CET46 Vocab Filter)",
-          "alternateName": ["CET46 Vocab Filter", "四六级词库筛选器", "大学英语四六级大纲词汇筛选工具"],
-          "url": "https://zengtai.github.io/cet46-vocab-filter/",
+          "name": "英语词库筛选器 (English Vocab Filter)",
+          "alternateName": ["English Vocab Filter", "CET46 Vocab Filter", "Oxford 3000/5000 词库筛选器"],
+          "url": "https://zengtai.github.io/english-vocab-filter/",
           "applicationCategory": "EducationalApplication",
           "operatingSystem": "Web",
           "inLanguage": ["zh-CN", "en"],
           "isAccessibleForFree": true,
-          "softwareVersion": "1.2.0",
-          "codeRepository": "https://github.com/zengtai/cet46-vocab-filter",
-          "description": "基于《全国大学英语四、六级考试大纲（2016年修订版）》词汇表提取的 8,006 词结构化词库与多维筛选导出工具，支持空格/换行复制与 .txt 下载，适用于单词复习、制作打印词表、编写练习题及导入打字练习网站作为自定义文本等多种学习场景。",
+          "softwareVersion": "1.3.0",
+          "codeRepository": "https://github.com/zengtai/english-vocab-filter",
+          "description": "纯静态多词库英语词汇多维筛选与导出工具，内置《全国大学英语四、六级考试大纲（2016年修订版）》8,006 词以及牛津官方 Oxford 3000 & 5000 英式/美式 CEFR A1–C1 词库（各 4,952 词），适用于背词复习、打印词表、出题组卷及打字练习自定义文本等多种学习场景。",
           "featureList": [
-            "CET-4 (6,290 词) 与 CET-6 新增增量 (1,716 词) 精准切换",
+            "多词库按需切换：CET-4/6 (8,006 词)、Oxford 3000 & 5000 英式版 (4,952 词)、American Oxford 3000 & 5000 美式版 (4,952 词)",
             "首字母、词性、词缀标签支持多选组合筛选",
             "英美拼写与语法四层分类（纯拼写/词性语法/语义分化/风格习惯）及偏好美式/英式一键过滤",
             "日常使用频次四档筛选（核心超高频/日常常用/中频进阶/低频生僻）及高频优先/词长排序",
@@ -55,10 +55,10 @@
         },
         {
           "@type": "Dataset",
-          "name": "CET-4 / CET-6 2016 考试大纲增强词库 (cet46_enriched.json)",
-          "description": "提取自《全国大学英语四、六级考试大纲（2016年修订版）》词汇表，实录 5,377 个主词头，展开派生词与英美拼写变体并纠偏 7 处原表印刷瑕疵后共 8,006 词（CET-4 6,290 词 + CET-6 增量 1,716 词），附 WordNet 词性、主题域、特殊符号及英美拼写语法分层标注。",
-          "url": "https://zengtai.github.io/cet46-vocab-filter/",
-          "version": "1.2.0",
+          "name": "English Vocab Filter 多词库结构化词表集 (CET-4/6 & Oxford 3000/5000)",
+          "description": "包含 CET-4/6 (2016修订版，8,006 词)、Oxford 3000 & 5000 英式版 (4,952 词) 与 American Oxford 3000 & 5000 美式版 (4,952 词)，统一增强了日常使用频次 (wordfreq Zipf)、词性、15 场景主题、特殊符号及英美拼写语法分层标注。",
+          "url": "https://zengtai.github.io/english-vocab-filter/",
+          "version": "1.3.0",
           "inLanguage": "en",
           "variableMeasured": ["word", "level", "is_headword", "pos", "topics", "has_symbol", "is_us_uk", "us_uk_type", "us_uk_region", "zipf", "freq_tier"]
         },
@@ -67,23 +67,23 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "为什么词库总词数是 8,006 词而不是大纲标称的 5,418 词？",
+              "name": "目前内置了哪些英语词库？如何切换？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "2016 版四六级大纲正文实录 5,377 行主词头（纸面标称 5,418），并在同行附带了常见派生词与括号/斜杠拼写变体。本工具将其完整展开并纠偏 7 处印刷错拼后共 8,006 词（CET-4 6,290 词 + CET-6 增量 1,716 词）。在页面「词条类型」中可一键切回仅看主词头。"
+                "text": "内置 3 套权威词库：大学英语四、六级 CET-4/6（8,006 词）、Oxford 3000 & 5000 英式版（4,952 词，CEFR A1–C1）与 American Oxford 3000 & 5000 美式版（4,952 词，CEFR A1–C1）。在页面顶栏「词库」下拉框即可一键按需切换，也支持 ?deck= 链接参数直达。"
               }
             },
             {
               "@type": "Question",
-              "name": "CET-6 筛选结果是否包含四级词汇？",
+              "name": "CET-4/6 词库为什么是 8,006 词，且 CET-6 是否包含四级词？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "不包含。本工具严格按四级优先去重，筛选 CET-6 时仅输出 1,716 个六级新增增量词汇，避免与四级词汇重复练习。"
+                "text": "2016 版四六级大纲正文实录 5,377 行主词头，展开派生词与变体并纠偏印刷瑕疵后共 8,006 词；严格按四级优先去重，CET-6 仅含 1,716 个六级新增增量词。在「词条类型」中可一键切回仅看主词头。"
               }
             },
             {
               "@type": "Question",
-              "name": "筛选出来的四六级单词可以导出用于哪些场景？",
+              "name": "筛选出来的单词可以导出用于哪些场景？",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "支持一键复制空格或换行分隔文本及下载 .txt 文件，可直接用于整理打印背诵词表、制作词汇听写或练习题、导入记忆卡片工具，或粘贴到支持自定义文本的打字练习网站进行拼写练习。"
@@ -91,10 +91,10 @@
             },
             {
               "@type": "Question",
-              "name": "如何处理连字符、重音字母以及英美双拼词条？",
+              "name": "如何区分常用词和生僻词，以及英美拼写差异？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "全库含特殊符号共 32 词（其中含空格短语 7 词：according to、baby boom、baby boomer、coup d'état、jet lag、ought to、owing to），可通过「特殊符号词条」选择保留、仅显示、过滤或剥离转纯字母；英美差异共 329 词，可通过「英美拼写与语法」一键切换偏好美式或偏好英式。"
+                "text": "所有词库均基于 wordfreq 多语料库标注了 Zipf 日常使用频次，支持按核心超高频、日常常用、中频进阶、低频生僻筛选与排序；英美差异词区分为纯拼写、词性语法、语义分化与风格习惯四类，支持一键偏好美式或偏好英式。"
               }
             }
           ]
@@ -200,6 +200,38 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
+    }
+
+    .header-brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .deck-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+    }
+
+    .deck-switcher label {
+      font-size: calc(12px * var(--font-scale, 1));
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .deck-switcher select {
+      border: none;
+      background: transparent;
+      padding: 3px 4px;
+      font-size: calc(13px * var(--font-scale, 1));
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .font-size-control {
@@ -1259,10 +1291,18 @@
 <body>
   <div class="container">
     <header>
-      <h1>
-        CET-4/6 词汇筛选器
-        <span class="badge">2016 大纲 · 8,006 词</span>
-      </h1>
+      <div class="header-brand">
+        <h1>
+          <span id="siteTitleText">CET-4/6 词汇筛选器</span>
+          <span class="badge" id="deckBadge">2016 大纲 · 8,006 词</span>
+        </h1>
+        <div class="deck-switcher" id="deckSwitcherWrap">
+          <label for="deckSelector">词库</label>
+          <select id="deckSelector" aria-label="切换词库">
+            <option value="cet46">大学英语四、六级 (CET-4 / CET-6)</option>
+          </select>
+        </div>
+      </div>
       <div class="header-actions">
         <div class="font-size-control" role="group" aria-label="字号大小">
           <span class="font-size-label">字号</span>
@@ -1280,7 +1320,7 @@
     <main>
     <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
       <span id="statusText"></span>
-      <label for="fileInput" class="file-upload-btn" id="fallbackUploadBtn" hidden>📂 手动选择 cet46_enriched.json</label>
+      <label for="fileInput" class="file-upload-btn" id="fallbackUploadBtn" hidden>📂 手动选择词库 JSON</label>
     </div>
 
     <!-- 词库与官方大纲差异说明（分页 + 数据可视化图表） -->
@@ -1304,95 +1344,19 @@
           </div>
         </div>
 
-        <!-- 第 1 页：词量与分级口径 -->
+        <!-- 第 1 页：词量与分级分布（动态渲染） -->
         <div class="notice-panel" role="tabpanel" data-notice-panel="0">
-          <div class="viz-grid">
-            <div class="viz-card">
-              <div class="viz-title">大纲词条展开对比 <span class="sub">源 PDF 实录 → 全量可用</span></div>
-              <div class="bar-row">
-                <div class="bar-label"><span>原始主词头（纸面标称 5,418）</span><span class="num">5,377</span></div>
-                <div class="bar-track"><div class="bar-fill muted" style="width: 67.1%;"></div></div>
-              </div>
-              <div class="bar-row">
-                <div class="bar-label"><span>含同行派生词（原始单元格）</span><span class="num">7,888</span></div>
-                <div class="bar-track"><div class="bar-fill blue" style="width: 98.5%;"></div></div>
-              </div>
-              <div class="bar-row">
-                <div class="bar-label"><span>展开括号/斜杠变体并纠偏错拼（最终词库）</span><span class="num">8,006</span></div>
-                <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
-              </div>
-            </div>
-
-            <div class="viz-card">
-              <div class="viz-title">四级 / 六级增量占比 <span class="sub">四级优先去重</span></div>
-              <div class="stacked-bar" aria-label="四级占比 78.6%，六级增量占比 21.4%">
-                <div class="stacked-seg-c4" style="width: 78.6%;" title="CET-4: 6,290 词 (78.6%)"></div>
-                <div class="stacked-seg-c6" style="width: 21.4%;" title="CET-6 增量: 1,716 词 (21.4%)"></div>
-              </div>
-              <div class="legend-row">
-                <span class="legend-item"><i class="legend-dot" style="background: var(--pos-color);"></i>CET-4：<strong>6,290</strong> 词 (78.6%)</span>
-                <span class="legend-item"><i class="legend-dot" style="background: var(--accent-btn);"></i>CET-6 增量：<strong>1,716</strong> 词 (21.4%)</span>
-              </div>
-              <div class="notice-takeaway">
-                <strong>说明：</strong>大纲按主词头统计，本库已展开派生词与变体并修正了 7 处原表印刷/展开错拼（如 <code>jewel(l)ery</code>→<code>jewelry/jewellery</code>、去除错拼 <code>honourary</code>/<code>instalation</code>）；<code>CET-6</code> 仅含六级新增词。
-              </div>
-            </div>
-          </div>
+          <div class="viz-grid" id="overviewTab1"></div>
         </div>
 
-        <!-- 第 2 页：英美拼写与语法分层 -->
+        <!-- 第 2 页：英美拼写与语法分层（动态渲染） -->
         <div class="notice-panel" role="tabpanel" data-notice-panel="1" hidden>
-          <div class="viz-card">
-            <div class="viz-title">英美拼写 / 语法 / 语义分层 <span class="sub">共 329 词（含 9 个大纲单侧收录词）</span></div>
-            <div class="bar-row">
-              <div class="bar-label"><span>纯拼写变体（同义同词性）· <code>color/colour</code> <code>center/centre</code> <code>realize/realise</code></span><span class="num">269 词</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width: 81.8%;"></div></div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-label"><span>风格/习惯变体 · <code>toward/towards</code> <code>advisor/adviser</code> <code>judgment/judgement</code></span><span class="num">42 词</span></div>
-              <div class="bar-track"><div class="bar-fill blue" style="width: 12.8%;"></div></div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-label"><span>语义语境分化 · <code>check/cheque</code> <code>story/storey</code> <code>meter/metre</code> <code>tire/tyre</code></span><span class="num">14 词</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width: 4.3%;"></div></div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-label"><span>词性语法区分（英式严分 n./v.）· <code>practice/practise</code> <code>license/licence</code></span><span class="num">4 词</span></div>
-              <div class="bar-track"><div class="bar-fill muted" style="width: 1.5%;"></div></div>
-            </div>
-            <div class="notice-takeaway">
-              <strong>用法：</strong>在下方「英美拼写与语法」中可一键切换<strong>偏好美式</strong>或<strong>偏好英式</strong>（避免双拼混练），也可按上述 4 类单独筛查对照。
-            </div>
-          </div>
+          <div class="viz-card" id="overviewTab2"></div>
         </div>
 
-        <!-- 第 3 页：特殊符号与重音词明细 -->
+        <!-- 第 3 页：特殊符号与重音词明细（动态渲染） -->
         <div class="notice-panel" role="tabpanel" data-notice-panel="2" hidden>
-          <div class="mini-kpi-grid">
-            <div class="mini-kpi">
-              <div class="kpi-num">22 词</div>
-              <div class="kpi-name">连字符复合词 (-)</div>
-              <div class="kpi-ex"><code>air-conditioning</code> <code>know-how</code> <code>well-known</code> <code>up-to-date</code> 等</div>
-            </div>
-            <div class="mini-kpi">
-              <div class="kpi-num">3 词</div>
-              <div class="kpi-name">重音外来词</div>
-              <div class="kpi-ex"><code>cliché</code>、<code>coup d'état</code>、<code>résumé</code></div>
-            </div>
-            <div class="mini-kpi">
-              <div class="kpi-num">2 词</div>
-              <div class="kpi-name">含撇号词 (')</div>
-              <div class="kpi-ex"><code>o'clock</code>、<code>coup d'état</code></div>
-            </div>
-            <div class="mini-kpi">
-              <div class="kpi-num">7 词</div>
-              <div class="kpi-name">含空格短语</div>
-              <div class="kpi-ex"><code>according to</code>、<code>baby boom</code>、<code>baby boomer</code>、<code>coup d'état</code>、<code>jet lag</code>、<code>ought to</code>、<code>owing to</code></div>
-            </div>
-          </div>
-          <div class="notice-takeaway">
-            <strong>去重总计 32 词</strong>（<code>coup d'état</code> 同时含空格、撇号与重音）。可在「特殊符号词条」选择<strong>保留 / 仅显示 / 过滤 / 剥离转纯字母</strong>。
-          </div>
+          <div id="overviewTab3"></div>
         </div>
 
         <!-- 第 4 页：词性标签来源与实时分布 -->
@@ -1411,16 +1375,14 @@
     <div class="alpha-bar" id="alphaBar" aria-label="首字母筛选"></div>
 
     <div class="controls-grid">
-      <div class="field">
+      <div class="field" id="levelField">
         <label for="levelFilter">级别 (Level)</label>
         <select id="levelFilter">
-          <option value="ALL">全部 (CET-4 + CET-6)</option>
-          <option value="CET-4">仅四级 (CET-4)</option>
-          <option value="CET-6">仅六级 (CET-6 ★ 增量)</option>
+          <option value="ALL">全部级别</option>
         </select>
       </div>
 
-      <div class="field">
+      <div class="field" id="headwordField">
         <label for="headwordFilter">词条类型 (Entry Type)</label>
         <select id="headwordFilter">
           <option value="ALL">全部 (含派生词与变体)</option>
@@ -1570,7 +1532,7 @@
     </div>
 
     <div class="output-box">
-      <textarea id="mtOutput" readonly placeholder="正在自动加载同目录 cet46_enriched.json..."></textarea>
+      <textarea id="mtOutput" readonly placeholder="正在自动加载词库清单 ./vocab/manifest.json..."></textarea>
       <div class="preview-meta" id="previewMeta"></div>
       <div class="word-cards" id="previewGrid"></div>
     </div>
@@ -1583,10 +1545,10 @@
     </noscript>
 
     <footer class="site-footer">
-      <div>CET46 Vocab Filter v1.2.0 · 数据基准：《全国大学英语四、六级考试大纲（2016年修订版）》 · 仅供学习与教学参考</div>
+      <div id="footerSourceText">English Vocab Filter v1.3.0 · 仅供学习与教学参考</div>
       <div class="footer-links">
-        <a href="https://github.com/zengtai/cet46-vocab-filter" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-        <a href="https://github.com/zengtai/cet46-vocab-filter/issues" target="_blank" rel="noopener noreferrer">反馈与纠错 (Issues)</a>
+        <a href="https://github.com/zengtai/english-vocab-filter" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        <a href="https://github.com/zengtai/english-vocab-filter/issues" target="_blank" rel="noopener noreferrer">反馈与纠错 (Issues)</a>
       </div>
     </footer>
   </div>
@@ -1625,9 +1587,12 @@
 
   <script>
     // GitHub 仓库地址（用于一键跳转提交反馈与报错 Issue）
-    const GITHUB_REPO_URL = "https://github.com/zengtai/cet46-vocab-filter";
-    const APP_VERSION = "v1.2.0";
+    const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
+    const APP_VERSION = "v1.3.0";
 
+    let deckManifest = null;
+    let currentDeck = null;
+    const deckCache = new Map();
     let allWords = [];
     let filteredWords = [];
     let exportedWords = [];
@@ -1876,6 +1841,177 @@
       container.replaceChildren(frag);
     }
 
+    function makeBarRow(labelText, numText, widthPct, fillCls = "") {
+      const row = document.createElement("div");
+      row.className = "bar-row";
+      const lbl = document.createElement("div");
+      lbl.className = "bar-label";
+      const nameSpan = document.createElement("span");
+      nameSpan.textContent = labelText;
+      const numSpan = document.createElement("span");
+      numSpan.className = "num";
+      numSpan.textContent = numText;
+      lbl.appendChild(nameSpan);
+      lbl.appendChild(numSpan);
+      const track = document.createElement("div");
+      track.className = "bar-track";
+      const fill = document.createElement("div");
+      fill.className = "bar-fill" + (fillCls ? " " + fillCls : "");
+      fill.style.width = `${Math.max(1.5, Math.min(100, widthPct)).toFixed(1)}%`;
+      track.appendChild(fill);
+      row.appendChild(lbl);
+      row.appendChild(track);
+      return row;
+    }
+
+    function renderDeckOverviewCharts() {
+      if (!allWords.length) return;
+      const deck = currentDeck || { name: "自定义词库", source: "手动加载 JSON", description: "", levels: [] };
+
+      // 第 1 页：词量与分级分布
+      const tab1 = document.getElementById("overviewTab1");
+      if (tab1) {
+        const frag1 = document.createDocumentFragment();
+        const cardLeft = document.createElement("div");
+        cardLeft.className = "viz-card";
+        const titleLeft = document.createElement("div");
+        titleLeft.className = "viz-title";
+        titleLeft.textContent = "词库构成概览";
+        const subLeft = document.createElement("span");
+        subLeft.className = "sub";
+        subLeft.textContent = deck.shortName || deck.name;
+        titleLeft.appendChild(subLeft);
+        cardLeft.appendChild(titleLeft);
+
+        if (deck.meta && deck.meta.rawHeadwords) {
+          const total = allWords.length;
+          cardLeft.appendChild(makeBarRow(
+            `原始主词头${deck.meta.paperHeadwords ? `（纸面标称 ${deck.meta.paperHeadwords.toLocaleString()}）` : ""}`,
+            deck.meta.rawHeadwords.toLocaleString(),
+            (deck.meta.rawHeadwords / total) * 100,
+            "muted"
+          ));
+          if (deck.meta.rawCells) {
+            cardLeft.appendChild(makeBarRow("含同行派生词（原始单元格）", deck.meta.rawCells.toLocaleString(), (deck.meta.rawCells / total) * 100, "blue"));
+          }
+          cardLeft.appendChild(makeBarRow("清洗展开后最终词库", total.toLocaleString(), 100, ""));
+        } else {
+          cardLeft.appendChild(makeBarRow("当前词库总词数", allWords.length.toLocaleString(), 100, ""));
+          const hwCount = allWords.filter((w) => w.is_headword).length;
+          if (hwCount && hwCount < allWords.length) {
+            cardLeft.appendChild(makeBarRow("主词头词数", hwCount.toLocaleString(), (hwCount / allWords.length) * 100, "blue"));
+          }
+        }
+        const srcNote = document.createElement("div");
+        srcNote.className = "notice-takeaway";
+        srcNote.textContent = `数据来源：${deck.source || deck.name}${deck.description ? " · " + deck.description : ""}`;
+        cardLeft.appendChild(srcNote);
+        frag1.appendChild(cardLeft);
+
+        const cardRight = document.createElement("div");
+        cardRight.className = "viz-card";
+        const titleRight = document.createElement("div");
+        titleRight.className = "viz-title";
+        titleRight.textContent = "分级词数分布";
+        const subRight = document.createElement("span");
+        subRight.className = "sub";
+        subRight.textContent = `共 ${allWords.length.toLocaleString()} 词`;
+        titleRight.appendChild(subRight);
+        cardRight.appendChild(titleRight);
+
+        const lvlCounts = {};
+        allWords.forEach((w) => {
+          lvlCounts[w.level] = (lvlCounts[w.level] || 0) + 1;
+        });
+        const lvlList = (deck.levels && deck.levels.length)
+          ? deck.levels
+          : Object.keys(lvlCounts).sort().map((v) => ({ value: v, label: v }));
+        const maxLvl = Math.max(1, ...lvlList.map((l) => lvlCounts[l.value] || 0));
+        lvlList.forEach((l, i) => {
+          const cnt = lvlCounts[l.value] || 0;
+          const pct = ((cnt / allWords.length) * 100).toFixed(1);
+          cardRight.appendChild(makeBarRow(l.label, `${cnt.toLocaleString()} (${pct}%)`, (cnt / maxLvl) * 100, i % 2 === 0 ? "blue" : ""));
+        });
+        frag1.appendChild(cardRight);
+        tab1.replaceChildren(frag1);
+      }
+
+      // 第 2 页：英美拼写与语法分层
+      const tab2 = document.getElementById("overviewTab2");
+      if (tab2) {
+        const usUkWords = allWords.filter((w) => w.is_us_uk);
+        const typeCounts = { spelling: 0, style: 0, semantic: 0, grammar: 0 };
+        usUkWords.forEach((w) => {
+          if (typeCounts[w.us_uk_type] !== undefined) typeCounts[w.us_uk_type]++;
+        });
+        const frag2 = document.createDocumentFragment();
+        const t2 = document.createElement("div");
+        t2.className = "viz-title";
+        t2.textContent = "英美拼写 / 语法 / 语义分层";
+        const s2 = document.createElement("span");
+        s2.className = "sub";
+        s2.textContent = `当前词库共 ${usUkWords.length} 词`;
+        t2.appendChild(s2);
+        frag2.appendChild(t2);
+
+        const base = Math.max(1, usUkWords.length);
+        frag2.appendChild(makeBarRow("纯拼写变体（同义同词性，如 color/colour, center/centre）", `${typeCounts.spelling} 词`, (typeCounts.spelling / base) * 100, ""));
+        frag2.appendChild(makeBarRow("风格/习惯变体（如 toward/towards, advisor/adviser）", `${typeCounts.style} 词`, (typeCounts.style / base) * 100, "blue"));
+        frag2.appendChild(makeBarRow("语义语境分化（如 check/cheque, story/storey, meter/metre）", `${typeCounts.semantic} 词`, (typeCounts.semantic / base) * 100, ""));
+        frag2.appendChild(makeBarRow("词性语法区分（英式严分 n./v.：practice/practise, license/licence）", `${typeCounts.grammar} 词`, (typeCounts.grammar / base) * 100, "muted"));
+
+        const tip2 = document.createElement("div");
+        tip2.className = "notice-takeaway";
+        tip2.textContent = "用法：在下方「英美拼写与语法」中可一键切换偏好美式或偏好英式，也可按上述 4 类单独筛查对照。";
+        frag2.appendChild(tip2);
+        tab2.replaceChildren(frag2);
+      }
+
+      // 第 3 页：特殊符号与重音词明细
+      const tab3 = document.getElementById("overviewTab3");
+      if (tab3) {
+        const syms = allWords.filter((w) => w.has_symbol).map((w) => w.word);
+        const hyphens = syms.filter((w) => w.includes("-"));
+        const accents = syms.filter((w) => /[^\x00-\x7F]/.test(w));
+        const apostrophes = syms.filter((w) => w.includes("'"));
+        const spaces = syms.filter((w) => w.includes(" "));
+
+        const kpis = [
+          { num: `${hyphens.length} 词`, name: "连字符复合词 (-)", ex: hyphens.slice(0, 5).join("、") + (hyphens.length > 5 ? " 等" : "") },
+          { num: `${accents.length} 词`, name: "重音外来词", ex: accents.join("、") || "无" },
+          { num: `${apostrophes.length} 词`, name: "含撇号词 (')", ex: apostrophes.join("、") || "无" },
+          { num: `${spaces.length} 词`, name: "含空格短语", ex: spaces.slice(0, 8).join("、") + (spaces.length > 8 ? " 等" : "") || "无" },
+        ];
+
+        const grid3 = document.createElement("div");
+        grid3.className = "mini-kpi-grid";
+        kpis.forEach((k) => {
+          const box = document.createElement("div");
+          box.className = "mini-kpi";
+          const n = document.createElement("div");
+          n.className = "kpi-num";
+          n.textContent = k.num;
+          const nm = document.createElement("div");
+          nm.className = "kpi-name";
+          nm.textContent = k.name;
+          const ex = document.createElement("div");
+          ex.className = "kpi-ex";
+          ex.textContent = k.ex;
+          box.appendChild(n);
+          box.appendChild(nm);
+          box.appendChild(ex);
+          grid3.appendChild(box);
+        });
+
+        const note3 = document.createElement("div");
+        note3.className = "notice-takeaway";
+        note3.textContent = `当前词库含特殊符号共 ${syms.length} 词（去重统计）。可在「特殊符号词条」中选择保留 / 仅显示 / 过滤 / 剥离转纯字母。`;
+        tab3.replaceChildren(grid3, note3);
+      }
+
+      renderPosOverviewChart();
+    }
+
     // 1. 主题与字号切换逻辑
     const fontBtns = Array.from(document.querySelectorAll(".font-btn"));
     function setFontScale(scale) {
@@ -2007,18 +2143,105 @@
       };
     }
 
-    // 3. 数据加载
-    function loadVocabData(data) {
+    // 3. 多词库加载与动态级别渲染
+    function populateLevelsForDeck(deckMeta) {
+      const sel = document.getElementById("levelFilter");
+      const levelField = document.getElementById("levelField");
+      const headwordField = document.getElementById("headwordField");
+
+      const discovered = Array.from(new Set(allWords.map((w) => w.level))).sort();
+      const levels = (deckMeta && Array.isArray(deckMeta.levels) && deckMeta.levels.length)
+        ? deckMeta.levels
+        : discovered.map((v) => ({ value: v, label: v }));
+
+      sel.innerHTML = '<option value="ALL">全部级别</option>';
+      levels.forEach((lv) => {
+        const opt = document.createElement("option");
+        opt.value = lv.value;
+        opt.textContent = lv.label;
+        sel.appendChild(opt);
+      });
+
+      levelField.hidden = levels.length <= 1;
+      const showHeadword = deckMeta ? Boolean(deckMeta.hasHeadwordFlag) : allWords.some((w) => w.is_headword === false);
+      headwordField.hidden = !showHeadword;
+      const hwSel = document.getElementById("headwordFilter");
+      if (hwSel && hwSel.options.length >= 2) {
+        hwSel.options[0].textContent = deckMeta?.headwordAllLabel || "全部 (含派生词与变体)";
+        hwSel.options[1].textContent = deckMeta?.headwordOnlyLabel || "仅主词头 (核心词)";
+      }
+      if (!showHeadword) {
+        hwSel.value = "ALL";
+      }
+    }
+
+    function updateDeckHeaderUI(deckMeta) {
+      const shortName = deckMeta?.shortName || "自定义词库";
+      const badgePrefix = deckMeta?.badge ? `${deckMeta.badge} · ` : "";
+      document.getElementById("siteTitleText").textContent = `${shortName} 词汇筛选器`;
+      document.getElementById("deckBadge").textContent = `${badgePrefix}${allWords.length.toLocaleString()} 词`;
+      const src = deckMeta?.source || deckMeta?.name || "自定义导入词库";
+      document.getElementById("footerSourceText").textContent = `English Vocab Filter ${APP_VERSION} · 数据基准：${src} · 仅供学习与教学参考`;
+    }
+
+    function loadVocabData(data, deckMeta = null) {
       if (!Array.isArray(data) || data.length === 0) {
-        setStatus("词库 JSON 格式无效或为空，请选择正确的 cet46_enriched.json 文件。", true, true);
+        setStatus("词库 JSON 格式无效或为空，请选择正确的词库 JSON 文件。", true, true);
         return;
       }
+      currentDeck = deckMeta || {
+        id: "custom",
+        name: "自定义词库",
+        shortName: "自定义",
+        badge: "本地导入",
+        source: "用户手动加载 JSON",
+        hasHeadwordFlag: false,
+        levels: [],
+      };
       allWords = data.map(normalizeWordRecord).filter((w) => w.word);
       setStatus("");
+      updateDeckHeaderUI(currentDeck);
+      populateLevelsForDeck(currentDeck);
       populateTopics();
-      renderPosOverviewChart();
-      applyFilters();
+      renderDeckOverviewCharts();
+      resetAllFilters();
     }
+
+    async function selectDeckById(deckId) {
+      if (!deckManifest || !Array.isArray(deckManifest.decks)) return;
+      const deckMeta = deckManifest.decks.find((d) => d.id === deckId) || deckManifest.decks[0];
+      if (!deckMeta) return;
+
+      const selector = document.getElementById("deckSelector");
+      selector.value = deckMeta.id;
+
+      // 同步 URL ?deck= 参数，便于分享直达
+      try {
+        const url = new URL(location.href);
+        url.searchParams.set("deck", deckMeta.id);
+        history.replaceState(null, "", url.toString());
+      } catch {}
+
+      if (deckCache.has(deckMeta.id)) {
+        loadVocabData(deckCache.get(deckMeta.id), deckMeta);
+        return;
+      }
+
+      setStatus(`正在加载词库「${deckMeta.name}」...`);
+      try {
+        const res = await fetch(deckMeta.file);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        deckCache.set(deckMeta.id, data);
+        loadVocabData(data, deckMeta);
+      } catch (err) {
+        setStatus(`加载词库「${deckMeta.name}」失败（${err.message}），可点击右侧按钮手动选择 JSON 文件。`, true, true);
+      }
+    }
+
+    document.getElementById("deckSelector").addEventListener("change", (e) => {
+      selectDeckById(e.target.value);
+    });
 
     document.getElementById("fileInput").addEventListener("change", (e) => {
       const file = e.target.files[0];
@@ -2026,7 +2249,7 @@
       const reader = new FileReader();
       reader.onload = (ev) => {
         try {
-          loadVocabData(JSON.parse(ev.target.result));
+          loadVocabData(JSON.parse(ev.target.result), null);
         } catch (err) {
           setStatus("解析所选 JSON 文件失败：" + err.message, true, true);
         }
@@ -2035,22 +2258,32 @@
     });
 
     window.addEventListener("DOMContentLoaded", async () => {
-      setStatus("正在加载同目录词库 ./cet46_enriched.json ...");
+      setStatus("正在加载词库清单 ./vocab/manifest.json ...");
       try {
-        const res = await fetch("./cet46_enriched.json");
+        const res = await fetch("./vocab/manifest.json");
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        loadVocabData(data);
+        deckManifest = await res.json();
+        const selector = document.getElementById("deckSelector");
+        selector.innerHTML = "";
+        (deckManifest.decks || []).forEach((d) => {
+          const opt = document.createElement("option");
+          opt.value = d.id;
+          opt.textContent = d.name;
+          selector.appendChild(opt);
+        });
+        const params = new URLSearchParams(location.search);
+        const requested = params.get("deck") || deckManifest.defaultDeck || (deckManifest.decks[0] && deckManifest.decks[0].id);
+        await selectDeckById(requested);
       } catch (err) {
         const isFileProto = location.protocol === "file:";
         setStatus(
           isFileProto
-            ? "当前为本地 file:// 直接打开，浏览器安全策略限制自动读取 JSON。可点击右侧按钮手动加载，或用本地 HTTP 服务打开。"
-            : `未能自动加载 ./cet46_enriched.json（${err.message}），可点击右侧按钮手动选择词库文件。`,
+            ? "当前为本地 file:// 直接打开，浏览器安全策略限制自动读取 JSON。可点击右侧按钮手动加载 vocab/cet46.json，或用本地 HTTP 服务打开。"
+            : `未能自动加载 ./vocab/manifest.json（${err.message}），可点击右侧按钮手动选择词库 JSON 文件。`,
           true,
           true
         );
-        document.getElementById("mtOutput").placeholder = "未能自动加载内置词库，请点击上方提示条中的按钮手动选择 cet46_enriched.json...";
+        document.getElementById("mtOutput").placeholder = "未能自动加载内置词库，请点击上方提示条中的按钮手动选择 vocab/cet46.json...";
       }
     });
 
@@ -2194,7 +2427,7 @@
       const kw = searchInput.value.trim();
 
       if (selectedLetters.size > 0 && !selectedLetters.has(item.first)) return false;
-      if (lvl !== "ALL" && item.level !== lvl) return false;
+      if (ignoreKey !== "level" && lvl !== "ALL" && item.level !== lvl) return false;
       if (head === "HEAD" && !item.is_headword) return false;
       if (ignoreKey !== "spelling" && !matchesSpellingRule(item, spelling)) return false;
       if (ignoreKey !== "freq" && !matchesFreqRule(item, freq)) return false;
@@ -2225,6 +2458,23 @@
 
     // 6. 动态下拉计数
     function updateDropdownCounts(basePool) {
+      const levelBase = basePool.filter((w) => matchWord(w, "level"));
+      const levelCounts = {};
+      levelBase.forEach((w) => {
+        levelCounts[w.level] = (levelCounts[w.level] || 0) + 1;
+      });
+      const levelLabelMap = {};
+      (currentDeck?.levels || []).forEach((l) => { levelLabelMap[l.value] = l.label; });
+      const levelSel = document.getElementById("levelFilter");
+      Array.from(levelSel.options).forEach((opt) => {
+        if (opt.value === "ALL") {
+          opt.textContent = `全部级别 (${levelBase.length})`;
+        } else {
+          const baseLbl = levelLabelMap[opt.value] || opt.value;
+          opt.textContent = `${baseLbl} (${levelCounts[opt.value] || 0})`;
+        }
+      });
+
       const spellingBase = basePool.filter((w) => matchWord(w, "spelling"));
       const spellingBaseLabels = {
         ALL: "全部词条（保留英美双拼）",
@@ -2380,9 +2630,9 @@
 
       const lvl = document.getElementById("levelFilter").value;
       if (lvl !== "ALL") {
-        const lvlNames = { "CET-4": "仅四级", "CET-6": "仅六级增量" };
+        const matchedLvl = (currentDeck?.levels || []).find((l) => l.value === lvl);
         activeItems.push({
-          label: `级别: ${lvlNames[lvl] || lvl}`,
+          label: `级别: ${matchedLvl ? matchedLvl.label : lvl}`,
           clear: () => { document.getElementById("levelFilter").value = "ALL"; },
         });
       }
@@ -2390,7 +2640,7 @@
       const head = document.getElementById("headwordFilter").value;
       if (head !== "ALL") {
         activeItems.push({
-          label: "词条类型: 仅主词头",
+          label: `词条类型: ${currentDeck?.headwordOnlyLabel || "仅主词头"}`,
           clear: () => { document.getElementById("headwordFilter").value = "ALL"; },
         });
       }
@@ -2766,7 +3016,8 @@
       a.href = url;
       const mode = document.getElementById("exportMode").value;
       const suffix = mode === "batch" ? `_batch${currentBatch}` : mode === "sample" ? "_sample" : "";
-      a.download = `cet46_words_${exportedWords.length}w${suffix}.txt`;
+      const deckSlug = currentDeck?.id || "vocab";
+      a.download = `${deckSlug}_words_${exportedWords.length}w${suffix}.txt`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
@@ -2784,7 +3035,7 @@
       const detail = fbDetail.value.trim();
       const title = `[${cat}] ${word ? word + " - " : ""}${(detail || "问题反馈").slice(0, 40)}`;
       const filterState = [
-        `- 版本：${APP_VERSION}（词库 ${allWords.length} 词）`,
+        `- 版本：${APP_VERSION}（词库：${currentDeck?.name || "自定义"} / ${allWords.length} 词）`,
         `- 级别：${document.getElementById("levelFilter").value}`,
         `- 词条类型：${document.getElementById("headwordFilter").value}`,
         `- 特殊符号：${document.getElementById("symbolFilter").value}`,

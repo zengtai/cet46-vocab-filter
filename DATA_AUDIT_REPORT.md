@@ -1,7 +1,8 @@
-# CET-4 / CET-6 词库数据清洗与全量审计报告
+# English Vocab Filter — 词库数据清洗与全量审计报告
 
-> **生成基准**：`vocabulary_cet46_unlocked.pdf`（《全国大学英语四、六级考试大纲（2016年修订版）》词汇表，共 130 页）  
-> **最终产物**：`cet46_enriched.json`（8,006 词）、`data/cet46_all.txt`（8,006 行，一行一词/短语）、`data/cet46_headwords.txt`（5,403 行）
+> **CET-4/6 数据基准**：`vocabulary_cet46_unlocked.pdf`（《全国大学英语四、六级考试大纲（2016年修订版）》词汇表，共 130 页）  
+> **CET-4/6 最终产物**：`vocab/cet46.json`（8,006 词）、`data/cet46_all.txt`（8,006 行，一行一词/短语）、`data/cet46_headwords.txt`（5,403 行）  
+> **Oxford 3000/5000 最终产物**：`vocab/oxford5000_uk.json`（4,952 词）、`vocab/oxford5000_us.json`（4,952 词）及对应 `data/oxford5000_*_all.txt` / `*_3000.txt`
 
 ---
 
@@ -114,3 +115,29 @@
 | 含大写字母词条（共 44 词） | `AIDS`, `April`, `August`, `BBQ`, `Bible`, `Biblical`, `Buddhism`, `Buddhist`, `Catholic`, `Celsius`, `Christ`, `Christian`, `Christianity`, `Christmas`, `Confucian`, `Confucianism`, `December`, `Easter`, `February`, `Friday`, `I`, `Internet`, `January`, `July`, `June`, `March`, `Marxism`, `Marxist`, `May`, `Medicare`, `Monday`, `November`, `October`, `Olympiad`, `Olympic`, `Olympics`, `Saturday`, `September`, `Sunday`, `TV`, `Thanksgiving`, `Thursday`, `Tuesday`, `Wednesday` | **PASS（专有名词/缩写）** |
 | 超长词（≥17 字母，共 1 词） | `telecommunications`(18) | **PASS（均为合法长词）** |
 | 非 WordNet 且低频（Zipf < 3.0）词条 | `compensatory`(2.89), `coup d'état`(2.57), `microwavable`(1.84), `reconciliatory`(1.53), `résumé`(2.83), `webcast`(2.97) | **PASS（均为合法正词）** |
+
+---
+
+## 四、Oxford 3000 & 5000（英式 BrE / 美式 AmE）全量审计报告
+
+> **数据基准**：牛津官方 4 份按 CEFR 分级 PDF（`The_Oxford_3000/5000_by_CEFR_level.pdf`、`American_Oxford_3000/5000_by_CEFR_level.pdf`）  
+> **构建脚本**：`pipeline/build_oxford.py`
+
+### 4.1 词数与 CEFR 分级统计
+
+| 词库 | 总去重词数 | Oxford 3000 核心 | Oxford 5000 拓展 | A1 | A2 | B1 | B2 | C1 | 丢弃词数 | 异常字符 | Zipf < 2.2 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Oxford 3000 & 5000 (英式 BrE)** | **4,952** | 2,980 | 1,972 | 899 | 793 | 690 | 1,296 | 1,274 | **0** | **0** | **0** |
+| **American Oxford 3000 & 5000 (美式 AmE)** | **4,952** | 2,979 | 1,973 | 898 | 793 | 691 | 1,296 | 1,274 | **0** | **0** | **0** |
+
+### 4.2 特殊排版与边界处理明细
+
+1. **特殊字符规范化（救回 2 词，丢弃数降为 0）**：
+   - `o’clock`（弯撇号）→ `o'clock`
+   - `Wi-Fi™`（商标符号）→ `Wi-Fi`
+   - `per\u202fcent`（窄不换行空格）→ `per cent`
+2. **牛津原表排版处理**：
+   - 兼容美式 PDF 中 1 处漏句点词性 `exit v`；
+   - 合并折行词性延续行（如 `light (from the sun/a lamp) n.,` 换行后的 `v.`）；
+   - 去除括号释义说明（如 `bank (money)`、`last1 (final)`）与同形序号（`can1`、`close2`、`minute2`），拆分 `a, an`；
+   - 同形跨级别词按 `A1 → A2 → B1 → B2 → C1` 最早级别去重，并保留牛津官方合并词性。
