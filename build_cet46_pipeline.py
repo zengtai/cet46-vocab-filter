@@ -17,6 +17,7 @@ if hasattr(nltk, "pathsec"):
 from nltk.corpus import wordnet as wn
 from nltk.stem import WordNetLemmatizer
 import pymupdf
+from wordfreq import zipf_frequency
 
 for pkg in ("wordnet", "omw-1.4"):
     try:
@@ -52,7 +53,7 @@ SLASH_SUFFIX_REPLACEMENTS = {
     "ice": ("ise", "ice"),                # practise/-ice -> practice
 }
 
-# 修正大纲 PDF 印刷瑕疵或机械展开会生成错拼的 7 处特殊词条
+# 修正大纲 PDF 印刷瑕疵、无空格粘连或机械展开会生成错拼的特殊词条
 EXACT_TOKEN_OVERRIDES = {
     "jewel(l)ery": ["jewelry", "jewellery"],  # 原括号展开会误生成错拼 jewelery
     "hono(u)rary": ["honorary"],              # 英美标准均为 honorary（无 honourary）
@@ -61,6 +62,10 @@ EXACT_TOKEN_OVERRIDES = {
     "instal(l)ation": ["installation"],       # 英美标准均为 installation（无 instalation）
     "sober/Gre": ["sober"],                   # 疑为大纲与 somber/sombre 混淆，标准均为 sober
     "Celsius/Gcius": ["Celsius"],             # 专有名词标准拼写为 Celsius（无 Celcius）
+    "babyboom": ["baby boom"],                # PDF 词间过紧导致的空格粘连
+    "babyboomer": ["baby boomer"],            # PDF 词间过紧导致的空格粘连
+    "oughtto": ["ought to"],                  # PDF 词间过紧导致的空格粘连
+    "owingto": ["owing to"],                  # PDF 词间过紧导致的空格粘连
 }
 
 # 大纲括号词中属于英美拼写/习惯差异的词条（标明类型与不含括号形对应的体系：US 或 UK）
@@ -825,6 +830,23 @@ def main():
             enriched_map[w_key]["us_uk_pair"] = meta["pair"]
             if meta["note"]:
                 enriched_map[w_key]["us_uk_note"] = meta["note"]
+
+    # 计算日常使用频次（wordfreq Zipf 词频，纯英美拼写变体取同义双拼较高频次以消除语料偏置）
+    for rec in enriched_map.values():
+        z = zipf_frequency(rec["word"], "en")
+        if rec.get("us_uk_type") == "spelling" and " / " in rec.get("us_uk_pair", ""):
+            p1, p2 = [p.strip() for p in rec["us_uk_pair"].split(" / ", 1)]
+            z = max(z, zipf_frequency(p1, "en"), zipf_frequency(p2, "en"))
+        z = round(z, 2)
+        rec["zipf"] = z
+        if z >= 5.0:
+            rec["freq_tier"] = "core"
+        elif z >= 4.0:
+            rec["freq_tier"] = "common"
+        elif z >= 3.0:
+            rec["freq_tier"] = "medium"
+        else:
+            rec["freq_tier"] = "rare"
 
     enriched_records = list(enriched_map.values())
     OUT_ENRICHED_JSON.write_text(json.dumps(enriched_records, ensure_ascii=False, indent=2), encoding="utf-8")

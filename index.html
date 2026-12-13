@@ -46,6 +46,7 @@
             "CET-4 (6,290 词) 与 CET-6 新增增量 (1,716 词) 精准切换",
             "首字母、词性、词缀标签支持多选组合筛选",
             "英美拼写与语法四层分类（纯拼写/词性语法/语义分化/风格习惯）及偏好美式/英式一键过滤",
+            "日常使用频次四档筛选（核心超高频/日常常用/中频进阶/低频生僻）及高频优先/词长排序",
             "WordNet 词性与高精度场景主题实时交叉筛选",
             "特殊符号与重音词保留/仅显示/过滤/剥离转纯字母",
             "按组分页、随机定量抽样、全部转小写及空格/换行文本导出与 .txt 下载",
@@ -59,7 +60,7 @@
           "url": "https://zengtai.github.io/cet46-vocab-filter/",
           "version": "1.2.0",
           "inLanguage": "en",
-          "variableMeasured": ["word", "level", "is_headword", "pos", "topics", "has_symbol", "is_us_uk", "us_uk_type", "us_uk_region"]
+          "variableMeasured": ["word", "level", "is_headword", "pos", "topics", "has_symbol", "is_us_uk", "us_uk_type", "us_uk_region", "zipf", "freq_tier"]
         },
         {
           "@type": "FAQPage",
@@ -93,7 +94,7 @@
               "name": "如何处理连字符、重音字母以及英美双拼词条？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "全库含特殊符号共 25 词（其中含空格仅 coup d'état 1 词），可通过「特殊符号词条」选择保留、仅显示、过滤或剥离转纯字母；英美差异共 329 词，可通过「英美拼写与语法」一键切换偏好美式或偏好英式。"
+                "text": "全库含特殊符号共 29 词（其中含空格短语 5 词：baby boom、baby boomer、coup d'état、ought to、owing to），可通过「特殊符号词条」选择保留、仅显示、过滤或剥离转纯字母；英美差异共 329 词，可通过「英美拼写与语法」一键切换偏好美式或偏好英式。"
               }
             }
           ]
@@ -1107,6 +1108,36 @@
       color: var(--muted);
     }
 
+    .word-chip .freq-tag {
+      font-size: calc(10px * var(--font-scale, 1));
+      padding: 0 4px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .word-chip .freq-tag.core {
+      background: rgba(22, 163, 74, 0.12);
+      border-color: rgba(22, 163, 74, 0.35);
+      color: #15803d;
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .word-chip .freq-tag.core {
+      color: #86efac;
+    }
+
+    .word-chip .freq-tag.rare {
+      background: rgba(147, 51, 234, 0.12);
+      border-color: rgba(147, 51, 234, 0.35);
+      color: #7e22ce;
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .word-chip .freq-tag.rare {
+      color: #d8b4fe;
+    }
+
     input[type="file"] {
       display: none;
     }
@@ -1344,13 +1375,13 @@
               <div class="kpi-ex"><code>o'clock</code>、<code>coup d'état</code></div>
             </div>
             <div class="mini-kpi">
-              <div class="kpi-num">1 词</div>
-              <div class="kpi-name">含空格短语（全库唯一）</div>
-              <div class="kpi-ex">仅 <code>coup d'état</code>（空格导出会拆词）</div>
+              <div class="kpi-num">5 词</div>
+              <div class="kpi-name">含空格短语</div>
+              <div class="kpi-ex"><code>baby boom</code>、<code>baby boomer</code>、<code>coup d'état</code>、<code>ought to</code>、<code>owing to</code></div>
             </div>
           </div>
           <div class="notice-takeaway">
-            <strong>去重总计 25 词</strong>（<code>coup d'état</code> 同时含空格、撇号与重音）。可在「特殊符号词条」选择<strong>保留 / 仅显示 / 过滤 / 剥离转纯字母</strong>。
+            <strong>去重总计 29 词</strong>（<code>coup d'état</code> 同时含空格、撇号与重音）。可在「特殊符号词条」选择<strong>保留 / 仅显示 / 过滤 / 剥离转纯字母</strong>。
           </div>
         </div>
 
@@ -1418,6 +1449,18 @@
       </div>
 
       <div class="field">
+        <label for="freqFilter">日常使用频次 (Usage Frequency)</label>
+        <select id="freqFilter">
+          <option value="ALL">全部频次</option>
+          <option value="PRACTICAL">⭐ 实用高频合集（核心 + 常用）</option>
+          <option value="core">↳ 核心超高频（Zipf ≥ 5.0）</option>
+          <option value="common">↳ 日常常用词（Zipf 4.0–5.0）</option>
+          <option value="medium">中频进阶词（Zipf 3.0–4.0）</option>
+          <option value="rare">低频 / 生僻词（Zipf &lt; 3.0）</option>
+        </select>
+      </div>
+
+      <div class="field">
         <label for="topicFilter">场景主题 (Scene Topic)</label>
         <select id="topicFilter">
           <option value="ALL">全部主题</option>
@@ -1479,6 +1522,15 @@
       </div>
 
       <div class="export-controls">
+        <label for="sortOrder"><strong>排序：</strong></label>
+        <select id="sortOrder">
+          <option value="default">默认字母序</option>
+          <option value="freq_desc">高频优先 ↓</option>
+          <option value="freq_asc">生僻优先 ↑</option>
+          <option value="len_asc">短词优先 ↑</option>
+          <option value="len_desc">长词优先 ↓</option>
+        </select>
+
         <label class="checkbox-label" title="将 TV、BBQ、I、Celsius 等含大写词条转为纯小写">
           <input type="checkbox" id="lowercaseToggle" />
           <span>全部转小写</span>
@@ -1932,6 +1984,8 @@
         us_uk_region: item.us_uk_region || "",
         us_uk_pair: item.us_uk_pair || "",
         us_uk_note: item.us_uk_note || "",
+        zipf: typeof item.zipf === "number" ? item.zipf : 0,
+        freq_tier: item.freq_tier || "medium",
         first: (item.first || word.charAt(0) || "").toUpperCase(),
         length: typeof item.length === "number" ? item.length : word.length,
         pos: posArr,
@@ -2107,11 +2161,18 @@
       return true;
     }
 
+    function matchesFreqRule(item, rule) {
+      if (rule === "ALL") return true;
+      if (rule === "PRACTICAL") return item.freq_tier === "core" || item.freq_tier === "common";
+      return item.freq_tier === rule;
+    }
+
     // 5. 筛选逻辑（同维度多选为 OR，跨维度为 AND）
     function matchWord(item, ignoreKey = "") {
       const lvl = document.getElementById("levelFilter").value;
       const head = document.getElementById("headwordFilter").value;
       const spelling = document.getElementById("spellingFilter").value;
+      const freq = document.getElementById("freqFilter").value;
       const topic = document.getElementById("topicFilter").value;
       const minL = parseInt(document.getElementById("minLen").value, 10) || 1;
       const maxL = parseInt(document.getElementById("maxLen").value, 10) || 99;
@@ -2121,6 +2182,7 @@
       if (lvl !== "ALL" && item.level !== lvl) return false;
       if (head === "HEAD" && !item.is_headword) return false;
       if (ignoreKey !== "spelling" && !matchesSpellingRule(item, spelling)) return false;
+      if (ignoreKey !== "freq" && !matchesFreqRule(item, freq)) return false;
       if (ignoreKey !== "pos" && selectedPos.size > 0 && !(item.pos || []).some((p) => selectedPos.has(p))) return false;
       if (ignoreKey !== "topic" && topic !== "ALL" && !(item.topics || []).includes(topic)) return false;
       if (item.length < minL || item.length > maxL) return false;
@@ -2165,6 +2227,23 @@
         const count = spellingBase.filter((w) => matchesSpellingRule(w, opt.value)).length;
         if (spellingBaseLabels[opt.value]) {
           opt.textContent = `${spellingBaseLabels[opt.value]} (${count})`;
+        }
+      });
+
+      const freqBase = basePool.filter((w) => matchWord(w, "freq"));
+      const freqBaseLabels = {
+        ALL: "全部频次",
+        PRACTICAL: "⭐ 实用高频合集（核心 + 常用）",
+        core: "↳ 核心超高频（Zipf ≥ 5.0）",
+        common: "↳ 日常常用词（Zipf 4.0–5.0）",
+        medium: "中频进阶词（Zipf 3.0–4.0）",
+        rare: "低频 / 生僻词（Zipf < 3.0）",
+      };
+      const freqSel = document.getElementById("freqFilter");
+      Array.from(freqSel.options).forEach((opt) => {
+        const count = freqBase.filter((w) => matchesFreqRule(w, opt.value)).length;
+        if (freqBaseLabels[opt.value]) {
+          opt.textContent = `${freqBaseLabels[opt.value]} (${count})`;
         }
       });
 
@@ -2256,12 +2335,14 @@
       document.getElementById("headwordFilter").value = "ALL";
       document.getElementById("symbolFilter").value = "keep";
       document.getElementById("spellingFilter").value = "ALL";
+      document.getElementById("freqFilter").value = "ALL";
       document.getElementById("topicFilter").value = "ALL";
       document.getElementById("minLen").value = "1";
       document.getElementById("maxLen").value = "22";
       searchInput.value = "";
       document.getElementById("exportMode").value = "all";
       document.getElementById("batchSize").value = "100";
+      document.getElementById("sortOrder").value = "default";
       document.getElementById("lowercaseToggle").checked = false;
       applyFilters();
     }
@@ -2327,6 +2408,21 @@
         activeItems.push({
           label: `英美拼写: ${spNames[sp] || sp}`,
           clear: () => { document.getElementById("spellingFilter").value = "ALL"; },
+        });
+      }
+
+      const freq = document.getElementById("freqFilter").value;
+      if (freq !== "ALL") {
+        const freqNames = {
+          PRACTICAL: "实用高频（核心+常用）",
+          core: "核心超高频",
+          common: "日常常用词",
+          medium: "中频进阶词",
+          rare: "低频/生僻词",
+        };
+        activeItems.push({
+          label: `频次: ${freqNames[freq] || freq}`,
+          clear: () => { document.getElementById("freqFilter").value = "ALL"; },
         });
       }
 
@@ -2396,6 +2492,20 @@
         });
       }
 
+      const sortVal = document.getElementById("sortOrder").value;
+      if (sortVal !== "default") {
+        const sortNames = {
+          freq_desc: "高频优先",
+          freq_asc: "生僻优先",
+          len_asc: "短词优先",
+          len_desc: "长词优先",
+        };
+        activeItems.push({
+          label: `排序: ${sortNames[sortVal] || sortVal}`,
+          clear: () => { document.getElementById("sortOrder").value = "default"; },
+        });
+      }
+
       if (document.getElementById("lowercaseToggle").checked) {
         activeItems.push({
           label: "全部转小写",
@@ -2445,6 +2555,16 @@
       const pool = getSymbolProcessedPool();
       document.getElementById("totalCount").textContent = pool.length;
       filteredWords = pool.filter((item) => matchWord(item));
+      const sortVal = document.getElementById("sortOrder").value;
+      if (sortVal === "freq_desc") {
+        filteredWords.sort((a, b) => b.zipf - a.zipf);
+      } else if (sortVal === "freq_asc") {
+        filteredWords.sort((a, b) => a.zipf - b.zipf);
+      } else if (sortVal === "len_asc") {
+        filteredWords.sort((a, b) => a.length - b.length || b.zipf - a.zipf);
+      } else if (sortVal === "len_desc") {
+        filteredWords.sort((a, b) => b.length - a.length || b.zipf - a.zipf);
+      }
       updateDropdownCounts(pool);
       currentBatch = 1;
       currentSampleIndices = null;
@@ -2528,6 +2648,14 @@
           chip.appendChild(symSpan);
         }
 
+        if (w.freq_tier === "core" || w.freq_tier === "rare") {
+          const freqSpan = document.createElement("span");
+          freqSpan.className = "freq-tag " + w.freq_tier;
+          freqSpan.title = `日常使用词频 Zipf: ${w.zipf.toFixed(2)}（wordfreq 语料统计）`;
+          freqSpan.textContent = w.freq_tier === "core" ? "高频" : "生僻";
+          chip.appendChild(freqSpan);
+        }
+
         const lvlSpan = document.createElement("span");
         lvlSpan.className = "lvl";
         lvlSpan.textContent = w.level;
@@ -2538,7 +2666,7 @@
       grid.replaceChildren(frag);
     }
 
-    ["levelFilter", "headwordFilter", "symbolFilter", "spellingFilter", "topicFilter"].forEach((id) =>
+    ["levelFilter", "headwordFilter", "symbolFilter", "spellingFilter", "freqFilter", "topicFilter", "sortOrder"].forEach((id) =>
       document.getElementById(id).addEventListener("change", applyFilters)
     );
     ["minLen", "maxLen"].forEach((id) =>
@@ -2645,7 +2773,7 @@
         `- 级别：${document.getElementById("levelFilter").value}`,
         `- 词条类型：${document.getElementById("headwordFilter").value}`,
         `- 特殊符号：${document.getElementById("symbolFilter").value}`,
-        `- 英美拼写：${document.getElementById("spellingFilter").value}`,
+        `- 英美拼写 / 频次：${document.getElementById("spellingFilter").value} / ${document.getElementById("freqFilter").value}`,
         `- 词性 / 主题：${selectedPos.size ? Array.from(selectedPos).join(",") : "ALL"} / ${document.getElementById("topicFilter").value}`,
         `- 首字母 / 词缀 / 关键词：${selectedLetters.size ? Array.from(selectedLetters).sort().join(",") : "ALL"} / ${selectedAffixPatterns.size ? Array.from(selectedAffixPatterns).map((p) => affixLabelByPattern.get(p) || p).join(",") : "(无)"} / ${searchInput.value.trim() || "(无)"}`,
         `- 当前命中 / 导出：${filteredWords.length} / ${exportedWords.length}`,
