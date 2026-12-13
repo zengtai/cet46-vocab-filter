@@ -64,6 +64,9 @@ EXACT_TOKEN_OVERRIDES = {
     "Celsius/Gcius": ["Celsius"],             # 专有名词标准拼写为 Celsius（无 Celcius）
     "babyboom": ["baby boom"],                # PDF 词间过紧导致的空格粘连
     "babyboomer": ["baby boomer"],            # PDF 词间过紧导致的空格粘连
+    "accordingto": ["according to"],          # PDF 词间过紧导致的空格粘连
+    "jetlag": ["jet lag"],                    # PDF 词间过紧导致的空格粘连
+    "knowhow": ["know-how"],                  # PDF 词间过紧导致的复合词粘连
     "oughtto": ["ought to"],                  # PDF 词间过紧导致的空格粘连
     "owingto": ["owing to"],                  # PDF 词间过紧导致的空格粘连
 }
@@ -767,8 +770,6 @@ def main():
         writer = csv.DictWriter(f, fieldnames=["word", "raw", "level", "is_headword", "source_page"])
         writer.writeheader()
         writer.writerows(final_list)
-    OUT_HEADWORDS_TXT.write_text("\n".join(x["word"] for x in headwords) + "\n", encoding="utf-8")
-    OUT_ALL_TXT.write_text("\n".join(x["word"] for x in final_list) + "\n", encoding="utf-8")
 
     us_uk_map: dict[str, dict] = {}
     for w1, w2, vtype, reg1, reg2, note1, note2 in US_UK_EXPLICIT_PAIRS:
@@ -850,6 +851,12 @@ def main():
 
     enriched_records = list(enriched_map.values())
     OUT_ENRICHED_JSON.write_text(json.dumps(enriched_records, ensure_ascii=False, indent=2), encoding="utf-8")
+    # 阶段二清洗展开后的纯文本词表（一行一词/一短语，无 a/an 或括号残片）
+    OUT_ALL_TXT.write_text("\n".join(r["word"] for r in enriched_records) + "\n", encoding="utf-8")
+    OUT_HEADWORDS_TXT.write_text(
+        "\n".join(r["word"] for r in enriched_records if r["is_headword"]) + "\n",
+        encoding="utf-8",
+    )
 
     bad_g = [r["word"] for r in enriched_records if re.search(r"[a-z]G[a-z]", r["word"])]
     bad_pua = [r["word"] for r in enriched_records if re.search(r"[\uE000-\uF8FF\U000F0000-\U0010FFFF]", r["word"])]

@@ -748,7 +748,7 @@
     "freq_tier": "common"
   },
   {
-    "word": "accordingto",
+    "word": "according to",
     "level": "CET-4",
     "is_headword": true,
     "pos": [
@@ -757,9 +757,9 @@
     "topics": [
       "general"
     ],
-    "has_symbol": false,
-    "zipf": 1.45,
-    "freq_tier": "rare"
+    "has_symbol": true,
+    "zipf": 5.28,
+    "freq_tier": "core"
   },
   {
     "word": "accordingly",
@@ -10994,7 +10994,7 @@
       "n."
     ],
     "topics": [
-      "arts_media"
+      "education_academic"
     ],
     "has_symbol": true,
     "zipf": 4.0,
@@ -12453,7 +12453,7 @@
       "v."
     ],
     "topics": [
-      "arts_media"
+      "education_academic"
     ],
     "has_symbol": false,
     "zipf": 5.43,
@@ -13555,7 +13555,7 @@
       "n."
     ],
     "topics": [
-      "arts_media"
+      "education_academic"
     ],
     "has_symbol": false,
     "zipf": 3.37,
@@ -15871,7 +15871,7 @@
       "v."
     ],
     "topics": [
-      "arts_media"
+      "education_academic"
     ],
     "has_symbol": false,
     "is_us_uk": true,
@@ -30751,7 +30751,7 @@
       "n."
     ],
     "topics": [
-      "arts_media"
+      "education_academic"
     ],
     "has_symbol": false,
     "zipf": 4.02,
@@ -31410,7 +31410,7 @@
       "n."
     ],
     "topics": [
-      "arts_media"
+      "education_academic"
     ],
     "has_symbol": false,
     "zipf": 3.93,
@@ -36751,7 +36751,7 @@
       "n."
     ],
     "topics": [
-      "arts_media"
+      "education_academic"
     ],
     "has_symbol": false,
     "is_us_uk": true,
@@ -36769,7 +36769,7 @@
       "n."
     ],
     "topics": [
-      "arts_media"
+      "education_academic"
     ],
     "has_symbol": false,
     "is_us_uk": true,
@@ -47282,7 +47282,7 @@
       "n."
     ],
     "topics": [
-      "arts_media"
+      "education_academic"
     ],
     "has_symbol": false,
     "zipf": 3.19,
@@ -49174,7 +49174,7 @@
       "n."
     ],
     "topics": [
-      "arts_media"
+      "education_academic"
     ],
     "has_symbol": false,
     "zipf": 3.86,
@@ -58671,18 +58671,18 @@
     "freq_tier": "common"
   },
   {
-    "word": "jetlag",
+    "word": "jet lag",
     "level": "CET-4",
     "is_headword": true,
     "pos": [
-      "other"
+      "n."
     ],
     "topics": [
       "general"
     ],
-    "has_symbol": false,
-    "zipf": 2.18,
-    "freq_tier": "rare"
+    "has_symbol": true,
+    "zipf": 3.58,
+    "freq_tier": "medium"
   },
   {
     "word": "jewel",
@@ -59820,18 +59820,18 @@
     "freq_tier": "medium"
   },
   {
-    "word": "knowhow",
+    "word": "know-how",
     "level": "CET-4",
     "is_headword": true,
     "pos": [
-      "other"
+      "n."
     ],
     "topics": [
       "general"
     ],
-    "has_symbol": false,
-    "zipf": 2.31,
-    "freq_tier": "rare"
+    "has_symbol": true,
+    "zipf": 5.86,
+    "freq_tier": "core"
   },
   {
     "word": "label",
@@ -64258,7 +64258,7 @@
       "n."
     ],
     "topics": [
-      "arts_media"
+      "education_academic"
     ],
     "has_symbol": false,
     "zipf": 4.32,
@@ -74523,7 +74523,7 @@
       "n."
     ],
     "topics": [
-      "business_finance"
+      "home_building"
     ],
     "has_symbol": false,
     "zipf": 4.05,
@@ -75294,7 +75294,7 @@
       "n."
     ],
     "topics": [
-      "arts_media"
+      "education_academic"
     ],
     "has_symbol": false,
     "zipf": 3.32,
@@ -79625,7 +79625,7 @@
       "n."
     ],
     "topics": [
-      "society_people"
+      "politics_law"
     ],
     "has_symbol": false,
     "zipf": 4.87,
@@ -101188,7 +101188,7 @@
       "v."
     ],
     "topics": [
-      "business_finance"
+      "home_building"
     ],
     "has_symbol": false,
     "zipf": 3.71,
@@ -105916,7 +105916,7 @@
       "n."
     ],
     "topics": [
-      "arts_media"
+      "education_academic"
     ],
     "has_symbol": false,
     "zipf": 3.77,
@@ -113039,7 +113039,7 @@
       "n."
     ],
     "topics": [
-      "arts_media"
+      "education_academic"
     ],
     "has_symbol": false,
     "zipf": 3.82,
@@ -116503,7 +116503,7 @@
       "n."
     ],
     "topics": [
-      "arts_media"
+      "education_academic"
     ],
     "has_symbol": false,
     "zipf": 3.88,

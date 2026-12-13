@@ -18,13 +18,13 @@
   - Semantic / contextual distinctions (14): e.g., `check / cheque`, `story / storey`, `meter / metre`, `program / programme`, `tire / tyre`, `curb`, `draft`, `disk / disc`
   - Grammatical POS distinctions (4): `practice / practise`, `license / licence`
 - **Everyday usage frequency (`wordfreq` Zipf)**:
-  - Core high-frequency (`Zipf >= 5.0`): 838 words
-  - Everyday common (`4.0 <= Zipf < 5.0`): 3,106 words (combined practical set `>= 4.0`: 3,944 words)
-  - Medium / academic (`3.0 <= Zipf < 4.0`): 3,530 words
-  - Rare / low-frequency (`Zipf < 3.0`): 532 words
-- **Special-symbol & accented words**: 29 total
-  - Hyphenated compounds (21): e.g., `air-conditioning`, `well-known`, `up-to-date`, `x-ray`
-  - Space phrases (5): `baby boom`, `baby boomer`, `coup d'état`, `ought to`, `owing to`
+  - Core high-frequency (`Zipf >= 5.0`): 840 words
+  - Everyday common (`4.0 <= Zipf < 5.0`): 3,106 words (combined practical set `>= 4.0`: 3,946 words)
+  - Medium / academic (`3.0 <= Zipf < 4.0`): 3,531 words
+  - Rare / low-frequency (`Zipf < 3.0`): 529 words
+- **Special-symbol & accented words**: 32 total
+  - Hyphenated compounds (22): e.g., `air-conditioning`, `know-how`, `well-known`, `up-to-date`, `x-ray`
+  - Space phrases (7): `according to`, `baby boom`, `baby boomer`, `coup d'état`, `jet lag`, `ought to`, `owing to`
   - Accented loanwords (3): `cliché`, `coup d'état`, `résumé`
   - Apostrophe words (2): `o'clock`, `coup d'état`
 - **POS & Scene Topics**: Automatically mapped via NLTK WordNet (`n.`, `v.`, `adj.`, `adv.`, `other`) plus 15 high-precision concrete scene topics (SemCor primary-sense gated) and `general`.
