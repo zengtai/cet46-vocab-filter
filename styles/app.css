@@ -1541,6 +1541,17 @@ dialog.app-dialog {
   box-shadow: 0 12px 36px rgba(15, 15, 15, 0.16);
 }
 
+dialog.app-dialog-sm {
+  width: min(400px, 90vw);
+}
+
+.confirm-message {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text);
+  line-height: 1.6;
+}
+
 dialog.app-dialog::backdrop {
   background: rgba(15, 15, 15, 0.45);
   backdrop-filter: blur(2px);

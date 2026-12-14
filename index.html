@@ -679,6 +679,21 @@
     </div>
   </dialog>
 
+  <!-- 通用 Notion 风格确认弹窗 -->
+  <dialog class="app-dialog app-dialog-sm" id="confirmDialog" aria-labelledby="confirmTitle">
+    <div class="dialog-head">
+      <h2 id="confirmTitle">确认操作</h2>
+      <button type="button" class="btn btn-sm" id="confirmCloseBtn" aria-label="关闭">× 关闭</button>
+    </div>
+    <div class="dialog-body">
+      <p class="confirm-message" id="confirmMessage"></p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="confirmCancelBtn">取消</button>
+      <button type="button" class="btn btn-primary" id="confirmOkBtn">确认应用</button>
+    </div>
+  </dialog>
+
   <script type="module" src="./js/app.js"></script>
 </body>
 

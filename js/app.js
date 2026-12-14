@@ -1320,13 +1320,52 @@ function markPresetCustomized() {
   }
 }
 
+const confirmDialog = document.getElementById("confirmDialog");
+let confirmResolver = null;
+
+function resolveConfirm(val) {
+  if (confirmDialog.open) confirmDialog.close();
+  if (confirmResolver) {
+    const fn = confirmResolver;
+    confirmResolver = null;
+    fn(val);
+  }
+}
+
+function showConfirmDialog({ title = "确认操作", message = "", confirmText = "确认" }) {
+  document.getElementById("confirmTitle").textContent = title;
+  document.getElementById("confirmMessage").textContent = message;
+  document.getElementById("confirmOkBtn").textContent = confirmText;
+  confirmDialog.showModal();
+  document.getElementById("confirmOkBtn").focus();
+  return new Promise((resolve) => {
+    confirmResolver = resolve;
+  });
+}
+
+document.getElementById("confirmOkBtn").onclick = () => resolveConfirm(true);
+document.getElementById("confirmCancelBtn").onclick = () => resolveConfirm(false);
+document.getElementById("confirmCloseBtn").onclick = () => resolveConfirm(false);
+confirmDialog.addEventListener("cancel", (e) => {
+  e.preventDefault();
+  resolveConfirm(false);
+});
+confirmDialog.addEventListener("click", (e) => {
+  if (e.target === confirmDialog) resolveConfirm(false);
+});
+
 document.querySelectorAll(".preset-btn").forEach((btn) => {
-  btn.onclick = () => {
+  btn.onclick = async () => {
     const id = btn.dataset.preset;
     const preset = PRESETS[id];
     if (!preset) return;
-    if (hasNonDefaultFilters() && !window.confirm(`应用「${preset.name}」将覆盖当前筛选与导出范围设置，确认继续？`)) {
-      return;
+    if (hasNonDefaultFilters()) {
+      const ok = await showConfirmDialog({
+        title: `应用快捷方案「${preset.name}」`,
+        message: "应用该方案将覆盖当前的筛选条件与导出范围设置，是否继续？",
+        confirmText: "确认应用",
+      });
+      if (!ok) return;
     }
     preset.apply();
     state.ui.activePreset = id;
