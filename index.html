@@ -74,7 +74,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.0.3" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.0.4" />
 </head>
 
 <body data-mobile-view="filters">
@@ -105,230 +105,252 @@
 
   <!-- Notion 双栏应用外壳 (Desktop >=960px: 左侧 300px 通高暖灰侧边栏 + 右侧纯白文档画布) -->
   <div class="app-shell">
-    <!-- 左栏：Notion 暖米灰侧边栏 -->
+    <!-- 左栏：Notion 暖米灰侧边栏（顶部固定词库 + 中部独立滚动筛选区 + 底部固定重置） -->
     <aside class="sidebar" aria-label="词库与筛选条件">
-      <!-- 工作区标识 -->
-      <div class="sidebar-brand">
-        <svg class="icon icon-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <span class="sidebar-brand-name">English Vocab Filter</span>
-        <span class="tag tag-lvl">v2.0</span>
+      <div class="sidebar-top">
+        <!-- 工作区标识 -->
+        <div class="sidebar-brand">
+          <svg class="icon icon-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="sidebar-brand-name">English Vocab Filter</span>
+          <span class="tag tag-lvl">v2.0</span>
+        </div>
+
+        <!-- 词库选择 -->
+        <section class="sidebar-block" aria-labelledby="deckCardTitle">
+          <div class="field">
+            <label id="deckCardTitle" for="deckSelector">当前词库</label>
+            <select id="deckSelector" aria-label="切换词库">
+              <option value="cet46">加载词库清单中…</option>
+            </select>
+          </div>
+        </section>
       </div>
 
-      <!-- 词库选择 -->
-      <section class="sidebar-block" aria-labelledby="deckCardTitle">
-        <div class="field">
-          <label id="deckCardTitle" for="deckSelector">当前词库</label>
-          <select id="deckSelector" aria-label="切换词库">
-            <option value="cet46">加载词库清单中…</option>
-          </select>
-        </div>
-      </section>
-
-      <!-- 快捷方案与配置 (PRE-01 & SAV-02) -->
-      <details class="filter-section" id="presetSection" open>
-        <summary>
-          <span class="summary-title">
-            <span class="chevron" aria-hidden="true">▾</span>
-            <span>快捷方案</span>
-          </span>
-        </summary>
-        <div class="section-body">
-          <div class="preset-grid" role="group" aria-label="快捷任务预设">
-            <button type="button" class="preset-btn" data-preset="exam_high">
-              <strong>考试高频词</strong>
-              <span>高频实用核心词</span>
-            </button>
-            <button type="button" class="preset-btn" data-preset="daily_50">
-              <strong>每日 50 词</strong>
-              <span>随机抽样 50 词</span>
-            </button>
-            <button type="button" class="preset-btn" data-preset="typing_drill">
-              <strong>短词拼写</strong>
-              <span>4–8 字符 · 100 词</span>
-            </button>
-            <button type="button" class="preset-btn" data-preset="affix_study">
-              <strong>词缀记忆</strong>
-              <span>展开词缀自由组合</span>
-            </button>
-          </div>
-          <div class="preset-status" id="presetStatus" hidden></div>
-
-          <div class="scheme-actions">
-            <button type="button" class="btn btn-sm" id="shareLinkBtn" title="复制包含筛选与随机种子的可复现链接">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg>
-              <span>分享链接</span>
-            </button>
-            <button type="button" class="btn btn-sm" id="schemesOpenBtn" title="管理自定义方案及 JSON 导入导出">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-              <span>方案管理</span>
-            </button>
-          </div>
-        </div>
-      </details>
-
-      <div class="sidebar-divider"></div>
-
-      <!-- 基础筛选（默认展开，LAY-03） -->
-      <details class="filter-section" id="basicSection" open>
-        <summary>
-          <span class="summary-title">
-            <span class="chevron" aria-hidden="true">▾</span>
-            <span>基础筛选</span>
-          </span>
-          <span class="active-count-badge" id="basicActiveBadge" hidden>0</span>
-        </summary>
-        <div class="section-body">
-          <div class="field" id="levelField">
-            <span class="field-label">词表级别（多选）</span>
-            <div class="pill-group" id="levelFilterGroup" role="group" aria-label="级别多选"></div>
-          </div>
-
-          <div class="field">
-            <span class="field-label">词性（多选）</span>
-            <div class="pill-group" id="posFilterGroup" role="group" aria-label="词性多选"></div>
-          </div>
-
-          <div class="field" id="freqField">
-            <label for="freqFilter">日常使用频次</label>
-            <select id="freqFilter">
-              <option value="ALL">全部频次</option>
-              <option value="PRACTICAL">实用高频合集（核心 + 常用）</option>
-              <option value="core">↳ 核心超高频（Zipf ≥ 5.0）</option>
-              <option value="common">↳ 日常常用词（Zipf 4.0–5.0）</option>
-              <option value="medium">中频进阶词（Zipf 3.0–4.0）</option>
-              <option value="rare">低频 / 生僻词（Zipf &lt; 3.0）</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="topicFilter">场景主题（支持关键词过滤）</label>
-            <input type="search" id="topicSearch" class="topic-search-input" placeholder="搜索主题，如：学术 / 金融…" aria-label="搜索场景主题" />
-            <select id="topicFilter">
-              <option value="ALL">全部主题</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <span class="field-label">单词长度（字符数 Min – Max）</span>
-            <div class="range-row">
-              <input type="number" id="minLen" min="1" max="30" placeholder="最小" aria-label="最小词长" />
-              <span class="range-tilde">~</span>
-              <input type="number" id="maxLen" min="1" max="30" placeholder="最大" aria-label="最大词长" />
+      <!-- 中部独立垂直滚动筛选区 -->
+      <div class="sidebar-scroll">
+        <!-- 快捷方案与配置 (PRE-01 & SAV-02) -->
+        <details class="filter-section" id="presetSection" open>
+          <summary>
+            <span class="summary-title">
+              <span class="chevron" aria-hidden="true">▾</span>
+              <span>快捷方案</span>
+            </span>
+          </summary>
+          <div class="section-body">
+            <div class="preset-grid" role="group" aria-label="快捷任务预设">
+              <button type="button" class="preset-btn" data-preset="exam_high">
+                <strong>考试高频词</strong>
+                <span>高频实用核心词</span>
+              </button>
+              <button type="button" class="preset-btn" data-preset="daily_50">
+                <strong>每日 50 词</strong>
+                <span>随机抽样 50 词</span>
+              </button>
+              <button type="button" class="preset-btn" data-preset="typing_drill">
+                <strong>短词拼写</strong>
+                <span>4–8 字符 · 100 词</span>
+              </button>
+              <button type="button" class="preset-btn" data-preset="affix_study">
+                <strong>词缀记忆</strong>
+                <span>展开词缀自由组合</span>
+              </button>
             </div>
-            <div class="field-error" id="lengthError" role="alert" hidden></div>
+            <div class="preset-status" id="presetStatus" hidden></div>
+
+            <div class="scheme-actions">
+              <button type="button" class="btn btn-sm" id="shareLinkBtn" title="复制包含筛选与随机种子的可复现链接">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg>
+                <span>分享链接</span>
+              </button>
+              <button type="button" class="btn btn-sm" id="schemesOpenBtn" title="管理自定义方案及 JSON 导入导出">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                <span>方案管理</span>
+              </button>
+            </div>
           </div>
-        </div>
-      </details>
+        </details>
 
-      <div class="sidebar-divider"></div>
+        <div class="sidebar-divider"></div>
 
-      <!-- 进阶筛选（默认折叠，LAY-03） -->
-      <details class="filter-section" id="advancedSection">
-        <summary>
-          <span class="summary-title">
-            <span class="chevron" aria-hidden="true">▾</span>
-            <span>进阶筛选（首字母 / 形态 / 英美）</span>
-          </span>
-          <span class="active-count-badge" id="advancedActiveBadge" hidden>0</span>
-        </summary>
-        <div class="section-body">
-          <div class="field">
-            <span class="field-label">首字母索引（A–Z · 支持多选）</span>
-            <div class="alpha-grid" id="alphaBar" role="group" aria-label="首字母多选"></div>
-          </div>
+        <!-- 基础筛选（默认展开，LAY-03） -->
+        <details class="filter-section" id="basicSection" open>
+          <summary>
+            <span class="summary-title">
+              <span class="chevron" aria-hidden="true">▾</span>
+              <span>基础筛选</span>
+            </span>
+            <span class="active-count-badge" id="basicActiveBadge" hidden>0</span>
+          </summary>
+          <div class="section-body">
+            <div class="field" id="levelField">
+              <span class="field-label">词表级别（可多选）</span>
+              <div class="pill-group" id="levelFilterGroup" role="group" aria-label="级别多选"></div>
+            </div>
 
-          <div class="field" id="headwordField">
-            <label for="headwordFilter">词条类型</label>
-            <select id="headwordFilter">
-              <option value="ALL">全部（含派生词与变体）</option>
-              <option value="HEAD">仅主词头（核心词）</option>
-            </select>
-          </div>
+            <div class="field">
+              <span class="field-label">词性（可多选）</span>
+              <div class="pill-group" id="posFilterGroup" role="group" aria-label="词性多选"></div>
+            </div>
 
-          <div class="field">
-            <label for="phraseFilter">单词 / 短语形态</label>
-            <select id="phraseFilter">
-              <option value="ALL">全部（单词 + 短语）</option>
-              <option value="WORD_ONLY">仅单词（不含空格）</option>
-              <option value="PHRASE_ONLY">仅短语（含空格多词）</option>
-            </select>
-          </div>
+            <div class="field" id="freqField">
+              <label for="freqFilter">日常使用频次</label>
+              <select id="freqFilter">
+                <option value="ALL">全部频次</option>
+                <option value="PRACTICAL">实用高频合集（核心 + 常用）</option>
+                <option value="core">↳ 核心超高频（Zipf ≥ 5.0）</option>
+                <option value="common">↳ 日常常用词（Zipf 4.0–5.0）</option>
+                <option value="medium">中频进阶词（Zipf 3.0–4.0）</option>
+                <option value="rare">低频 / 生僻词（Zipf &lt; 3.0）</option>
+              </select>
+            </div>
 
-          <div class="field">
-            <label for="symbolFilter">特殊符号与变音符 (- / ' / é)</label>
-            <select id="symbolFilter">
-              <option value="keep">保留原词（默认 · 含符号与重音）</option>
-              <option value="only">仅显示含符号词（含 - / ' / 空格 / 重音）</option>
-              <option value="exclude">过滤含符号词（仅纯英文字母）</option>
-              <option value="strip">剥离符号并转纯字母（自动去重）</option>
-            </select>
-          </div>
+            <div class="field">
+              <label for="topicFilter">场景主题</label>
+              <select id="topicFilter">
+                <option value="ALL">全部主题</option>
+              </select>
+            </div>
 
-          <div class="field">
-            <label for="spellingFilter">英美拼写与语法分层 (US / UK)</label>
-            <select id="spellingFilter">
-              <option value="ALL">全部词条（保留英美双拼）</option>
-              <option value="ONLY_US">偏好美式（过滤纯英式变体）</option>
-              <option value="ONLY_UK">偏好英式（过滤纯美式变体）</option>
-              <option value="US_UK">仅看全部英美差异词</option>
-              <option value="US_UK_SPELLING">↳ 仅纯拼写变体（同义可互换）</option>
-              <option value="US_UK_GRAMMAR">↳ 仅词性语法区分（n. / v.）</option>
-              <option value="US_UK_SEMANTIC">↳ 仅语义语境分化（特定义项）</option>
-              <option value="US_UK_STYLE">↳ 仅风格习惯变体</option>
-              <option value="NORMAL">排除所有英美差异词</option>
-            </select>
-          </div>
-        </div>
-      </details>
-
-      <!-- 专业与语言学筛选：关键词/正则 + 词缀（默认折叠，LAY-03） -->
-      <details class="filter-section" id="proSection">
-        <summary>
-          <span class="summary-title">
-            <span class="chevron" aria-hidden="true">▾</span>
-            <span>专业筛选（关键词 / 正则 / 词缀）</span>
-          </span>
-          <span class="active-count-badge" id="proActiveBadge" hidden>0</span>
-        </summary>
-        <div class="section-body">
-          <div class="field">
-            <div class="field-head">
-              <label for="searchFilter">关键词匹配模式</label>
-              <div class="mode-toggle" role="group" aria-label="匹配模式切换">
-                <button type="button" id="modeLiteralBtn" aria-pressed="true">普通</button>
-                <button type="button" id="modeRegexBtn" aria-pressed="false">正则</button>
+            <div class="field">
+              <span class="field-label">单词长度（字符数 Min – Max）</span>
+              <div class="range-row">
+                <input type="number" id="minLen" min="1" max="30" placeholder="最小" aria-label="最小词长" />
+                <span class="range-tilde">~</span>
+                <input type="number" id="maxLen" min="1" max="30" placeholder="最大" aria-label="最大词长" />
               </div>
+              <div class="field-error" id="lengthError" role="alert" hidden></div>
             </div>
-            <input type="text" id="searchFilter" placeholder="输入字母片段或切换正则，如 ^un.*tion$" />
-            <div class="field-error" id="keywordError" role="alert" hidden></div>
           </div>
+        </details>
 
-          <div class="field pro-field-divider">
-            <div class="field-head">
-              <span class="field-label">词缀快捷标签（多选 OR）</span>
-              <button type="button" class="link-danger-dashed" id="clearAffixBtn">清空</button>
+        <div class="sidebar-divider"></div>
+
+        <!-- 进阶筛选（默认折叠，LAY-03） -->
+        <details class="filter-section" id="advancedSection">
+          <summary>
+            <span class="summary-title">
+              <span class="chevron" aria-hidden="true">▾</span>
+              <span>进阶筛选（首字母 / 形态 / 英美）</span>
+            </span>
+            <span class="active-count-badge" id="advancedActiveBadge" hidden>0</span>
+          </summary>
+          <div class="section-body">
+            <div class="field">
+              <span class="field-label">首字母索引（A–Z · 可多选）</span>
+              <div class="alpha-grid" id="alphaBar" role="group" aria-label="首字母多选"></div>
             </div>
-            <div class="affix-tabs" id="affixTabs" role="tablist" aria-label="词缀分类切换"></div>
-            <div class="affix-container" id="affixGroupsContainer"></div>
-          </div>
 
-          <div class="field pro-field-divider">
-            <div class="field-head">
-              <span class="field-label">指法专项（多选 OR）</span>
-              <button type="button" class="link-danger-dashed" id="clearTypingBtn">清空</button>
+            <div class="field" id="headwordField">
+              <label for="headwordFilter">词条类型</label>
+              <select id="headwordFilter">
+                <option value="ALL">全部（含派生词与变体）</option>
+                <option value="HEAD">仅主词头（核心词）</option>
+              </select>
             </div>
-            <div class="pill-group" id="typingDrillsContainer" role="group" aria-label="指法专项多选"></div>
+
+            <div class="field">
+              <label for="phraseFilter">单词 / 短语形态</label>
+              <select id="phraseFilter">
+                <option value="ALL">全部（单词 + 短语）</option>
+                <option value="WORD_ONLY">仅单词（不含空格）</option>
+                <option value="PHRASE_ONLY">仅短语（含空格多词）</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="symbolFilter">特殊符号与变音符 (- / ' / é)</label>
+              <select id="symbolFilter">
+                <option value="keep">保留原词（默认 · 含符号与重音）</option>
+                <option value="only">仅显示含符号词（含 - / ' / 空格 / 重音）</option>
+                <option value="exclude">过滤含符号词（仅纯英文字母）</option>
+                <option value="strip">剥离符号并转纯字母（自动去重）</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="spellingFilter">英美拼写与语法分层 (US / UK)</label>
+              <select id="spellingFilter">
+                <option value="ALL">全部词条（保留英美双拼）</option>
+                <option value="ONLY_US">偏好美式（过滤纯英式变体）</option>
+                <option value="ONLY_UK">偏好英式（过滤纯美式变体）</option>
+                <option value="US_UK">仅看全部英美差异词</option>
+                <option value="US_UK_SPELLING">↳ 仅纯拼写变体（同义可互换）</option>
+                <option value="US_UK_GRAMMAR">↳ 仅词性语法区分（n. / v.）</option>
+                <option value="US_UK_SEMANTIC">↳ 仅语义语境分化（特定义项）</option>
+                <option value="US_UK_STYLE">↳ 仅风格习惯变体</option>
+                <option value="NORMAL">排除所有英美差异词</option>
+              </select>
+            </div>
           </div>
-        </div>
-      </details>
+        </details>
 
-      <div class="sidebar-divider"></div>
+        <!-- 专业筛选：关键词/正则 + 词缀（默认折叠，LAY-03） -->
+        <details class="filter-section" id="proSection">
+          <summary>
+            <span class="summary-title">
+              <span class="chevron" aria-hidden="true">▾</span>
+              <span>专业筛选（关键词 / 正则 / 词缀）</span>
+            </span>
+            <span class="active-count-badge" id="proActiveBadge" hidden>0</span>
+          </summary>
+          <div class="section-body">
+            <div class="field">
+              <div class="field-head">
+                <label for="searchFilter">关键词匹配模式</label>
+                <div class="mode-toggle" role="group" aria-label="匹配模式切换">
+                  <button type="button" id="modeLiteralBtn" aria-pressed="true">普通</button>
+                  <button type="button" id="modeRegexBtn" aria-pressed="false">正则</button>
+                </div>
+              </div>
+              <input type="text" id="searchFilter" placeholder="输入字母片段或切换正则，如 ^un.*tion$" />
+              <div class="field-error" id="keywordError" role="alert" hidden></div>
+            </div>
 
-      <!-- 左侧重置操作 -->
-      <button type="button" class="btn btn-sm btn-danger-outline" id="sidebarResetBtn" disabled>
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-        <span>重置全部筛选条件</span>
-      </button>
+            <div class="field pro-field-divider">
+              <div class="field-head">
+                <span class="field-label">词缀快捷标签（可多选）</span>
+                <div class="inline-links">
+                  <div class="mode-toggle" role="group" aria-label="词缀排列方式">
+                    <button type="button" id="affixSortFreqBtn" aria-pressed="true">常用</button>
+                    <button type="button" id="affixSortAlphaBtn" aria-pressed="false">A–Z</button>
+                  </div>
+                  <button type="button" class="link-danger-dashed" id="clearAffixBtn">清空</button>
+                </div>
+              </div>
+              <div class="affix-tabs" id="affixTabs" role="tablist" aria-label="词缀分类切换"></div>
+              <div class="affix-container" id="affixGroupsContainer"></div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 打字练习专项（与专业筛选平级，默认折叠） -->
+        <details class="filter-section" id="typingSection">
+          <summary>
+            <span class="summary-title">
+              <span class="chevron" aria-hidden="true">▾</span>
+              <span>打字练习专项</span>
+            </span>
+            <span class="active-count-badge" id="typingActiveBadge" hidden>0</span>
+          </summary>
+          <div class="section-body">
+            <div class="field">
+              <div class="field-head">
+                <span class="field-label">键位与指法训练（可多选）</span>
+                <button type="button" class="link-danger-dashed" id="clearTypingBtn">清空</button>
+              </div>
+              <div class="pill-group" id="typingDrillsContainer" role="group" aria-label="打字练习专项多选"></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 底部固定重置栏 -->
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-sm btn-danger-outline sidebar-reset-full" id="sidebarResetBtn" disabled>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>重置全部筛选条件</span>
+        </button>
+      </div>
 
       <input type="file" id="fileInput" accept=".json" />
       <input type="file" id="schemeImportInput" accept=".json" />
@@ -700,7 +722,7 @@
     </div>
   </dialog>
 
-  <script type="module" src="./js/app.js?v=2.0.3"></script>
+  <script type="module" src="./js/app.js?v=2.0.4"></script>
 </body>
 
 </html>

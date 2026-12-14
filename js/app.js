@@ -24,7 +24,7 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.0.3";
+} from "./core.js?v=2.0.4";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.0.0";
@@ -346,17 +346,21 @@ const affixTabsEl = document.getElementById("affixTabs");
 const affixGroupsContainer = document.getElementById("affixGroupsContainer");
 const typingDrillsContainer = document.getElementById("typingDrillsContainer");
 
-const affixTabGroups = AFFIX_GROUPS.filter((g) => g.title !== "指法专项");
-const typingGroup = AFFIX_GROUPS.find((g) => g.title === "指法专项");
+const affixTabGroups = AFFIX_GROUPS.filter((g) => g.title !== "打字练习专项");
+const typingGroup = AFFIX_GROUPS.find((g) => g.title === "打字练习专项");
 const affixOnlyPatterns = new Set(affixTabGroups.flatMap((g) => g.items.map((it) => it.pattern)));
 const typingOnlyPatterns = new Set((typingGroup?.items || []).map((it) => it.pattern));
+let affixSortMode = "freq"; // freq | alpha
+let activeAffixTabIdx = 0;
 
 function createAffixChip(item) {
   const chip = document.createElement("button");
   chip.type = "button";
   chip.className = "pill-btn affix-chip";
   chip.dataset.pattern = item.pattern;
-  chip.setAttribute("aria-pressed", "false");
+  const on = state.filter.affixes.includes(item.pattern);
+  chip.classList.toggle("active", on);
+  chip.setAttribute("aria-pressed", on ? "true" : "false");
   chip.appendChild(document.createTextNode(item.label));
   const hint = document.createElement("span");
   hint.className = "hint";
@@ -375,12 +379,29 @@ function createAffixChip(item) {
 }
 
 function setActiveAffixTab(idx) {
+  activeAffixTabIdx = idx;
   affixTabsEl.querySelectorAll(".affix-tab-btn").forEach((b, i) => {
     b.setAttribute("aria-selected", i === idx ? "true" : "false");
   });
   affixGroupsContainer.querySelectorAll(".affix-tab-panel").forEach((p, i) => {
     p.hidden = i !== idx;
   });
+}
+
+function renderAffixTabPanels() {
+  const frag = document.createDocumentFragment();
+  affixTabGroups.forEach((group, idx) => {
+    const panel = document.createElement("div");
+    panel.className = "affix-tab-panel pill-group";
+    panel.setAttribute("role", "tabpanel");
+    panel.hidden = idx !== activeAffixTabIdx;
+    const list = affixSortMode === "alpha"
+      ? [...group.items].sort((a, b) => a.label.replace(/^-+/, "").localeCompare(b.label.replace(/^-+/, ""), "en"))
+      : group.items;
+    list.forEach((item) => panel.appendChild(createAffixChip(item)));
+    frag.appendChild(panel);
+  });
+  affixGroupsContainer.replaceChildren(frag);
 }
 
 affixTabGroups.forEach((group, idx) => {
@@ -397,14 +418,24 @@ affixTabGroups.forEach((group, idx) => {
   tabBtn.appendChild(cnt);
   tabBtn.onclick = () => setActiveAffixTab(idx);
   affixTabsEl.appendChild(tabBtn);
-
-  const panel = document.createElement("div");
-  panel.className = "affix-tab-panel pill-group";
-  panel.setAttribute("role", "tabpanel");
-  panel.hidden = idx !== 0;
-  group.items.forEach((item) => panel.appendChild(createAffixChip(item)));
-  affixGroupsContainer.appendChild(panel);
 });
+renderAffixTabPanels();
+
+document.getElementById("affixSortFreqBtn").onclick = () => {
+  if (affixSortMode === "freq") return;
+  affixSortMode = "freq";
+  document.getElementById("affixSortFreqBtn").setAttribute("aria-pressed", "true");
+  document.getElementById("affixSortAlphaBtn").setAttribute("aria-pressed", "false");
+  renderAffixTabPanels();
+};
+
+document.getElementById("affixSortAlphaBtn").onclick = () => {
+  if (affixSortMode === "alpha") return;
+  affixSortMode = "alpha";
+  document.getElementById("affixSortFreqBtn").setAttribute("aria-pressed", "false");
+  document.getElementById("affixSortAlphaBtn").setAttribute("aria-pressed", "true");
+  renderAffixTabPanels();
+};
 
 if (typingGroup && typingDrillsContainer) {
   typingGroup.items.forEach((item) => typingDrillsContainer.appendChild(createAffixChip(item)));
@@ -596,16 +627,21 @@ function updateSectionBadges() {
 
   let pro = 0;
   if (state.filter.keyword.trim()) pro++;
-  if (state.filter.affixes.length) pro++;
+  if (state.filter.affixes.some((p) => affixOnlyPatterns.has(p))) pro++;
+
+  let typing = 0;
+  if (state.filter.affixes.some((p) => typingOnlyPatterns.has(p))) typing++;
 
   const setBadge = (id, n) => {
     const el = document.getElementById(id);
+    if (!el) return;
     el.textContent = String(n);
     el.hidden = n === 0;
   };
   setBadge("basicActiveBadge", basic);
   setBadge("advancedActiveBadge", adv);
   setBadge("proActiveBadge", pro);
+  setBadge("typingActiveBadge", typing);
 }
 
 // ===== Core Recomputation Pipeline =====
@@ -1400,7 +1436,6 @@ function resetAllFilters(silent = false) {
   state.format = { ...state.format, sort: "default", lowercase: false };
   state.ui.activePreset = "";
   state.ui.activePresetName = "";
-  document.getElementById("topicSearch").value = "";
   populateTopics("");
   updatePresetStatusUI();
   recomputeFilter();
@@ -1437,7 +1472,7 @@ function mountDeckData(rawData, deckMeta, isInitial = false) {
 
   updateHeaderMeta(deckMeta);
   populateLevelsForDeck(deckMeta);
-  populateTopics(document.getElementById("topicSearch").value);
+  populateTopics("");
 
   // Migrate compatible filters, drop invalid ones & notify (FLT-01)
   const migrated = migrateFiltersForDeck(state.filter, deckMeta, state.library.records);
@@ -1544,10 +1579,6 @@ document.getElementById("fileInput").addEventListener("change", (e) => {
     markPresetCustomized();
     onFilterChanged();
   });
-});
-
-document.getElementById("topicSearch").addEventListener("input", (e) => {
-  populateTopics(e.target.value);
 });
 
 ["minLen", "maxLen"].forEach((id) => {
