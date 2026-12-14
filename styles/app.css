@@ -693,6 +693,7 @@ input[type="file"] {
 .filter-section {
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
 }
 
 .filter-section > summary {
@@ -702,6 +703,7 @@ input[type="file"] {
   align-items: center;
   gap: 8px;
   padding: 8px 10px;
+  border: 1px solid transparent;
   border-radius: var(--radius-ctl);
   cursor: pointer;
   user-select: none;
@@ -709,17 +711,28 @@ input[type="file"] {
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--text);
-  transition: background-color 0.12s ease, border-color 0.12s ease;
+  transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
+}
+
+.filter-section > summary:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
 }
 
 .filter-section[open] > summary {
   background: var(--bg-hover);
+  border-color: transparent;
 }
 
-.filter-section:not([open]) > summary {
-  background: var(--bg);
-  border: 1px solid var(--border);
+.filter-section:not([open]) > summary,
+.filter-section.is-closing > summary {
+  background: var(--panel);
+  border-color: var(--border);
   font-weight: 600;
+}
+
+.filter-section.is-closing > summary .chevron {
+  transform: rotate(-90deg);
 }
 
 .filter-section > summary::-webkit-details-marker {
@@ -2762,9 +2775,8 @@ textarea,
   transition: transform 0.22s var(--ease-out);
 }
 
-.filter-section[open] > .section-body,
-.overview-box[open] > .overview-body {
-  animation: evf-fade-slide 0.2s var(--ease-out);
+.overview-box.is-closing > summary .chevron {
+  transform: rotate(-90deg);
 }
 
 .notion-select-menu,

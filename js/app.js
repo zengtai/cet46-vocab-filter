@@ -24,8 +24,8 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.2.2";
-import { initThemeSwitcher } from "./themes.js?v=2.2.2";
+} from "./core.js?v=2.2.3";
+import { initThemeSwitcher } from "./themes.js?v=2.2.3";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.1.0";
@@ -2553,10 +2553,82 @@ function initSidebarSectionPersistence() {
   });
 }
 
+function initSmoothDetailsAccordions() {
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced || typeof Element.prototype.animate !== "function") return;
+
+  const animMap = new WeakMap();
+  document.querySelectorAll("details.filter-section, details.overview-box").forEach((details) => {
+    const summary = details.querySelector(":scope > summary");
+    const body = details.querySelector(":scope > .section-body, :scope > .overview-body");
+    if (!summary || !body) return;
+
+    summary.addEventListener("click", (e) => {
+      e.preventDefault();
+      const prev = animMap.get(details);
+      if (prev) {
+        prev.cancel();
+        animMap.delete(details);
+      }
+
+      const isClosing = details.open && !details.classList.contains("is-closing");
+      if (isClosing) {
+        const startH = details.offsetHeight;
+        const endH = summary.offsetHeight;
+        details.classList.add("is-closing");
+        details.style.overflow = "hidden";
+        const anim = details.animate(
+          [{ height: `${startH}px` }, { height: `${endH}px` }],
+          { duration: 210, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+        body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: "ease-out" });
+        animMap.set(details, anim);
+        anim.onfinish = () => {
+          details.open = false;
+          details.classList.remove("is-closing");
+          details.style.height = "";
+          details.style.overflow = "";
+          animMap.delete(details);
+        };
+        anim.oncancel = () => {
+          details.classList.remove("is-closing");
+          details.style.height = "";
+          details.style.overflow = "";
+        };
+      } else {
+        details.classList.remove("is-closing");
+        const startH = details.offsetHeight;
+        details.open = true;
+        const endH = details.offsetHeight;
+        details.style.overflow = "hidden";
+        const anim = details.animate(
+          [{ height: `${startH}px` }, { height: `${endH}px` }],
+          { duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+        body.animate(
+          [{ opacity: 0, transform: "translateY(-4px)" }, { opacity: 1, transform: "translateY(0)" }],
+          { duration: 210, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+        animMap.set(details, anim);
+        anim.onfinish = () => {
+          details.style.height = "";
+          details.style.overflow = "";
+          animMap.delete(details);
+        };
+        anim.oncancel = () => {
+          details.style.height = "";
+          details.style.overflow = "";
+        };
+      }
+    });
+  });
+}
+
 // ===== App Bootstrap (Priority: Valid URL > LocalStorage > Default, SAV-02) =====
 async function initApp() {
   initNotionSelects();
   initSidebarSectionPersistence();
+  initSmoothDetailsAccordions();
   const saved = loadSavedState();
   applyTheme(saved.ui.theme);
   themeSwitcherCtrl = initThemeSwitcher({
