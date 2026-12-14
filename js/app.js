@@ -24,7 +24,7 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.0.6";
+} from "./core.js?v=2.0.7";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.0.0";
@@ -295,16 +295,15 @@ document.getElementById("mobileBackFiltersBtn").onclick = () => setMobileView("f
 
 // ===== Initialize Static Controls (Alpha, POS, Affix) =====
 const alphaBar = document.getElementById("alphaBar");
-["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")].forEach((ch) => {
+"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach((ch) => {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.dataset.letter = ch;
-  btn.className = "pill-btn alpha-btn" + (ch === "ALL" ? " active" : "");
-  btn.setAttribute("aria-pressed", ch === "ALL" ? "true" : "false");
-  btn.textContent = ch === "ALL" ? "全部" : ch;
+  btn.className = "pill-btn alpha-btn";
+  btn.setAttribute("aria-pressed", "false");
+  btn.textContent = ch;
   btn.onclick = () => {
-    if (ch === "ALL") state.filter.letters = [];
-    else if (state.filter.letters.includes(ch)) state.filter.letters = state.filter.letters.filter((x) => x !== ch);
+    if (state.filter.letters.includes(ch)) state.filter.letters = state.filter.letters.filter((x) => x !== ch);
     else state.filter.letters = [...state.filter.letters, ch].sort();
     markPresetCustomized();
     onFilterChanged();
@@ -313,7 +312,6 @@ const alphaBar = document.getElementById("alphaBar");
 });
 
 const POS_DEFS = [
-  { value: "ALL", label: "全部" },
   { value: "n.", label: "n." },
   { value: "v.", label: "v." },
   { value: "adj.", label: "adj." },
@@ -325,16 +323,15 @@ POS_DEFS.forEach((opt) => {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.dataset.pos = opt.value;
-  btn.className = "pill-btn pos-pill" + (opt.value === "ALL" ? " active" : "");
-  btn.setAttribute("aria-pressed", opt.value === "ALL" ? "true" : "false");
+  btn.className = "pill-btn pos-pill";
+  btn.setAttribute("aria-pressed", "false");
   btn.appendChild(document.createTextNode(opt.label));
   const cnt = document.createElement("span");
   cnt.className = "cnt";
   cnt.textContent = "—";
   btn.appendChild(cnt);
   btn.onclick = () => {
-    if (opt.value === "ALL") state.filter.pos = [];
-    else if (state.filter.pos.includes(opt.value)) state.filter.pos = state.filter.pos.filter((x) => x !== opt.value);
+    if (state.filter.pos.includes(opt.value)) state.filter.pos = state.filter.pos.filter((x) => x !== opt.value);
     else state.filter.pos = [...state.filter.pos, opt.value];
     markPresetCustomized();
     onFilterChanged();
@@ -455,9 +452,7 @@ function populateLevelsForDeck(deckMeta) {
     : discovered.map((v) => ({ value: v, label: v }));
 
   const frag = document.createDocumentFragment();
-  const defs = [{ value: "ALL", short: "全部", title: "清空级别限制" }].concat(
-    levels.map((l) => ({ value: l.value, short: l.value, title: l.label }))
-  );
+  const defs = levels.map((l) => ({ value: l.value, short: l.value, title: l.label }));
 
   defs.forEach((def) => {
     const btn = document.createElement("button");
@@ -574,15 +569,21 @@ function syncControlsFromState() {
   });
 
   document.querySelectorAll("#headwordFilterGroup button").forEach((btn) => {
-    btn.setAttribute("aria-pressed", btn.dataset.headword === state.filter.headword ? "true" : "false");
+    const on = btn.dataset.headword === state.filter.headword;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
   });
 
   document.querySelectorAll("#phraseFilterGroup button").forEach((btn) => {
-    btn.setAttribute("aria-pressed", btn.dataset.phrase === state.filter.phrase ? "true" : "false");
+    const on = btn.dataset.phrase === state.filter.phrase;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
   });
 
   document.querySelectorAll("#symbolFilterGroup button").forEach((btn) => {
-    btn.setAttribute("aria-pressed", btn.dataset.symbol === state.filter.symbol ? "true" : "false");
+    const on = btn.dataset.symbol === state.filter.symbol;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
   });
 
   document.querySelectorAll("#spellingFilterGroup .spelling-pill").forEach((btn) => {
@@ -1553,17 +1554,19 @@ document.getElementById("topicFilter").addEventListener("change", (e) => {
 });
 
 [
-  ["#freqFilterGroup .freq-pill", "freq", "freq"],
-  ["#headwordFilterGroup button", "headword", "headword"],
-  ["#phraseFilterGroup button", "phrase", "phrase"],
-  ["#symbolFilterGroup button", "symbol", "symbol"],
-  ["#spellingFilterGroup .spelling-pill", "spelling", "spelling"],
-].forEach(([sel, dataKey, stateKey]) => {
+  ["#freqFilterGroup .freq-pill", "freq", "freq", "ALL"],
+  ["#headwordFilterGroup button", "headword", "headword", "ALL"],
+  ["#phraseFilterGroup button", "phrase", "phrase", "ALL"],
+  ["#symbolFilterGroup button", "symbol", "symbol", "keep"],
+  ["#spellingFilterGroup .spelling-pill", "spelling", "spelling", "ALL"],
+].forEach(([sel, dataKey, stateKey, defaultVal]) => {
   document.querySelectorAll(sel).forEach((btn) => {
     btn.onclick = () => {
-      const next = btn.dataset[dataKey];
-      if (state.filter[stateKey] === next) return;
-      state.filter[stateKey] = next;
+      const clicked = btn.dataset[dataKey];
+      const isCurrentlyActive = state.filter[stateKey] === clicked
+        || (stateKey === "freq" && clicked === "PRACTICAL" && (state.filter.freq === "core" || state.filter.freq === "common"))
+        || (stateKey === "spelling" && clicked === "US_UK" && state.filter.spelling.startsWith("US_UK_"));
+      state.filter[stateKey] = isCurrentlyActive ? defaultVal : clicked;
       markPresetCustomized();
       onFilterChanged();
     };

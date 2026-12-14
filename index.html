@@ -74,7 +74,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.0.6" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.0.7" />
 </head>
 
 <body data-mobile-view="filters">
@@ -195,7 +195,6 @@
             <div class="field" id="freqField">
               <span class="field-label">日常使用频次</span>
               <div class="pill-group" id="freqFilterGroup" role="group" aria-label="日常使用频次">
-                <button type="button" class="pill-btn freq-pill active" data-freq="ALL" aria-pressed="true">全部 <span class="cnt">—</span></button>
                 <button type="button" class="pill-btn freq-pill" data-freq="PRACTICAL" aria-pressed="false" title="日常核心 + 常用词（Zipf ≥ 4.0）">高频实用 <span class="cnt">—</span></button>
                 <button type="button" class="pill-btn freq-pill" data-freq="medium" aria-pressed="false" title="中频进阶词（Zipf 3.0–4.0）">中频 <span class="cnt">—</span></button>
                 <button type="button" class="pill-btn freq-pill" data-freq="rare" aria-pressed="false" title="低频 / 生僻词（Zipf < 3.0）">生僻 <span class="cnt">—</span></button>
@@ -240,34 +239,30 @@
 
             <div class="field" id="headwordField">
               <span class="field-label">词条类型</span>
-              <div class="seg-control" id="headwordFilterGroup" role="group" aria-label="词条类型">
-                <button type="button" data-headword="ALL" aria-pressed="true">全部</button>
-                <button type="button" data-headword="HEAD" aria-pressed="false">仅主词头</button>
+              <div class="pill-group" id="headwordFilterGroup" role="group" aria-label="词条类型">
+                <button type="button" class="pill-btn" data-headword="HEAD" aria-pressed="false">仅主词头（核心词）</button>
               </div>
             </div>
 
             <div class="field">
               <span class="field-label">单词 / 短语形态</span>
-              <div class="seg-control" id="phraseFilterGroup" role="group" aria-label="单词或短语">
-                <button type="button" data-phrase="ALL" aria-pressed="true">全部</button>
-                <button type="button" data-phrase="WORD_ONLY" aria-pressed="false">仅单词</button>
-                <button type="button" data-phrase="PHRASE_ONLY" aria-pressed="false">仅短语</button>
+              <div class="pill-group" id="phraseFilterGroup" role="group" aria-label="单词或短语">
+                <button type="button" class="pill-btn" data-phrase="WORD_ONLY" aria-pressed="false">仅单词</button>
+                <button type="button" class="pill-btn" data-phrase="PHRASE_ONLY" aria-pressed="false">仅短语</button>
               </div>
             </div>
 
             <div class="field">
               <span class="field-label">特殊符号 (- / ' / é)</span>
-              <div class="seg-control" id="symbolFilterGroup" role="group" aria-label="特殊符号">
-                <button type="button" data-symbol="keep" aria-pressed="true">保留</button>
-                <button type="button" data-symbol="only" aria-pressed="false">仅含符号</button>
-                <button type="button" data-symbol="exclude" aria-pressed="false">仅纯字母</button>
+              <div class="pill-group" id="symbolFilterGroup" role="group" aria-label="特殊符号">
+                <button type="button" class="pill-btn" data-symbol="only" aria-pressed="false">仅含符号</button>
+                <button type="button" class="pill-btn" data-symbol="exclude" aria-pressed="false">仅纯字母</button>
               </div>
             </div>
 
             <div class="field">
               <span class="field-label">英美拼写与语法 (US / UK)</span>
               <div class="pill-group" id="spellingFilterGroup" role="group" aria-label="英美拼写">
-                <button type="button" class="pill-btn spelling-pill active" data-spelling="ALL" aria-pressed="true">全部 <span class="cnt">—</span></button>
                 <button type="button" class="pill-btn spelling-pill" data-spelling="ONLY_US" aria-pressed="false" title="过滤纯英式变体">偏好美式 <span class="cnt">—</span></button>
                 <button type="button" class="pill-btn spelling-pill" data-spelling="ONLY_UK" aria-pressed="false" title="过滤纯美式变体">偏好英式 <span class="cnt">—</span></button>
                 <button type="button" class="pill-btn spelling-pill" data-spelling="US_UK" aria-pressed="false" title="仅看全部英美拼写与语法差异词">仅看差异 <span class="cnt">—</span></button>
@@ -711,7 +706,7 @@
     </div>
   </dialog>
 
-  <script type="module" src="./js/app.js?v=2.0.6"></script>
+  <script type="module" src="./js/app.js?v=2.0.7"></script>
 </body>
 
 </html>
