@@ -36,7 +36,7 @@
           "operatingSystem": "Web",
           "inLanguage": ["zh-CN", "en"],
           "isAccessibleForFree": true,
-          "softwareVersion": "2.0.0",
+          "softwareVersion": "2.1.0",
           "codeRepository": "https://github.com/zengtai/english-vocab-filter",
           "description": "纯静态多词库英语词汇工作台，内置 CET-4/6 (8,006 词)、Oxford 3000 & 5000 英式/美式 (各 4,952 词)、CEFR-J Ver1.6 (7,025 词)，适用于背词复习、打印词表、出题组卷及打字练习自定义文本等多种学习场景。",
           "featureList": [
@@ -54,7 +54,7 @@
           "name": "English Vocab Filter 多词库结构化词表集 (CET-4/6, Oxford 3000/5000, CEFR-J)",
           "description": "包含 CET-4/6 (2016修订版，8,006 词)、Oxford 3000 & 5000 英式/美式版 (各 4,952 词) 与 CEFR-J Ver1.6 (7,025 词)，统一增强了日常使用频次 (wordfreq Zipf)、词性、15 场景主题、特殊符号及英美拼写语法分层标注。",
           "url": "https://zengtai.github.io/english-vocab-filter/",
-          "version": "2.0.0",
+          "version": "2.1.0",
           "inLanguage": "en"
         }
       ]
@@ -74,7 +74,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.0.10" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.1.0" />
 </head>
 
 <body data-mobile-view="filters">
@@ -112,7 +112,7 @@
         <div class="sidebar-brand">
           <svg class="icon icon-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           <span class="sidebar-brand-name">English Vocab Filter</span>
-          <span class="tag tag-lvl">v2.0</span>
+          <span class="tag tag-lvl">v2.1</span>
         </div>
 
         <!-- 词库选择 -->
@@ -271,6 +271,8 @@
           </div>
         </details>
 
+        <div class="sidebar-divider"></div>
+
         <!-- 专业筛选：关键词/正则 + 词缀（默认折叠，LAY-03） -->
         <details class="filter-section" id="proSection">
           <summary>
@@ -306,6 +308,8 @@
             </div>
           </div>
         </details>
+
+        <div class="sidebar-divider"></div>
 
         <!-- 打字练习专项（与专业筛选平级，默认折叠） -->
         <details class="filter-section" id="typingSection">
@@ -469,9 +473,13 @@
             </div>
 
             <div class="export-ctas">
-              <button type="button" class="btn" id="downloadBtn" disabled>
+              <button type="button" class="btn" id="downloadBtn" disabled title="导出纯文本词表（UTF-8 .txt）">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
                 <span>下载 .txt</span>
+              </button>
+              <button type="button" class="btn" id="downloadCsvBtn" disabled title="导出含词性、级别、词频与标注的结构化表格（Excel 兼容 UTF-8 CSV）">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
+                <span>导出 .csv</span>
               </button>
               <button type="button" class="btn btn-primary" id="copyBtn" disabled>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
@@ -515,8 +523,13 @@
 
           <div class="pager-bar preview-footer" id="previewPager" hidden>
             <span id="pageIndicator">第 1 / 1 页</span>
-            <button type="button" class="btn btn-sm" id="prevPageBtn">上一页</button>
-            <button type="button" class="btn btn-sm" id="nextPageBtn">下一页</button>
+            <button type="button" class="btn btn-sm" id="prevPageBtn" title="上一页（快捷键 ←）">上一页</button>
+            <button type="button" class="btn btn-sm" id="nextPageBtn" title="下一页（快捷键 →）">下一页</button>
+            <label class="page-jump-wrap" title="输入页码按回车跳转">
+              <span>跳至</span>
+              <input type="number" id="pageJumpInput" min="1" max="1" inputmode="numeric" aria-label="跳转到指定页码" />
+              <span>页</span>
+            </label>
           </div>
         </section>
 
@@ -558,7 +571,7 @@
 
         <!-- 页面底部 -->
         <footer class="site-footer">
-          <div id="footerSourceText">English Vocab Filter v2.0.0 · 仅供学习与教学参考</div>
+          <div id="footerSourceText">English Vocab Filter v2.1.0 · 仅供学习与教学参考</div>
           <div class="footer-links">
             <a href="https://github.com/zengtai/english-vocab-filter" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
             <a href="https://github.com/zengtai/english-vocab-filter/blob/main/DATA_AUDIT_REPORT.md" target="_blank" rel="noopener noreferrer">数据审计报告</a>
@@ -710,7 +723,7 @@
     </div>
   </dialog>
 
-  <script type="module" src="./js/app.js?v=2.0.10"></script>
+  <script type="module" src="./js/app.js?v=2.1.0"></script>
 </body>
 
 </html>

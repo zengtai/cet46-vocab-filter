@@ -1357,6 +1357,7 @@ details:not([open]) > summary .chevron {
 
 .pager-bar.preview-footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   align-items: center;
   gap: 8px;
@@ -1364,6 +1365,26 @@ details:not([open]) > summary .chevron {
   color: var(--muted);
   padding-top: 10px;
   min-height: 40px;
+}
+
+.page-jump-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+#pageJumpInput {
+  width: 54px;
+  min-height: 28px;
+  height: 28px;
+  padding: 0 6px;
+  font-size: 0.75rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .pager-bar[hidden] {
@@ -1409,10 +1430,54 @@ details:not([open]) > summary .chevron {
   background: var(--panel-subtle);
 }
 
+.th-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border-radius: var(--radius-xs);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.th-sort-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.th-sort-btn.is-active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.th-sort-arrow {
+  font-size: 0.68rem;
+  opacity: 0.65;
+}
+
+.th-sort-btn.is-active .th-sort-arrow {
+  opacity: 1;
+}
+
 .word-cell {
   font-size: 0.9375rem;
   font-weight: 700;
   font-family: var(--font-mono);
+  cursor: pointer;
+  transition: color 0.12s ease;
+}
+
+.word-cell:hover {
+  color: var(--accent);
+}
+
+.word-cell.is-copied {
+  color: var(--success-text);
 }
 
 /* Grid View */
@@ -1432,6 +1497,18 @@ details:not([open]) > summary .chevron {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.word-chip:hover {
+  border-color: var(--accent);
+  background: var(--panel-subtle);
+}
+
+.word-chip.is-copied {
+  border-color: var(--success-text);
+  background: var(--success-bg);
 }
 
 .word-chip .word-text {
@@ -2271,6 +2348,22 @@ dialog.app-dialog::backdrop {
   height: 14px;
   flex-shrink: 0;
   color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .export-ctas {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .pager-bar.preview-footer {
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .page-jump-wrap {
+    margin-left: 0;
+  }
 }
 
 @media (max-width: 480px) {

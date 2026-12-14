@@ -24,12 +24,13 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.0.10";
+} from "./core.js?v=2.1.0";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
-const APP_VERSION = "v2.0.0";
+const APP_VERSION = "v2.1.0";
 const STORAGE_KEY = "evf_state_v2";
 const SCHEMES_KEY = "evf_schemes_v2";
+const SECTIONS_KEY = "evf_sections_v2";
 
 // ===== Application State (PRD Page 8 State Domains) =====
 const state = {
@@ -840,6 +841,8 @@ function renderExportControls() {
     copyLbl.textContent = canExport ? `复制词表 (${state.derived.ordered.length.toLocaleString()})` : "复制词表";
   }
   document.getElementById("downloadBtn").disabled = !canExport;
+  const csvBtn = document.getElementById("downloadCsvBtn");
+  if (csvBtn) csvBtn.disabled = !canExport;
   document.getElementById("mobileCopyBtn").disabled = !canExport;
   document.getElementById("mobileDownloadBtn").disabled = !canExport;
   document.getElementById("shuffleBtn").disabled = !canExport;
@@ -1135,6 +1138,12 @@ function renderPreview() {
   document.getElementById("pageIndicator").textContent = `第 ${state.ui.previewPage} / ${totalPages} 页（共 ${words.length.toLocaleString()} 词）`;
   document.getElementById("prevPageBtn").disabled = state.ui.previewPage <= 1;
   document.getElementById("nextPageBtn").disabled = state.ui.previewPage >= totalPages;
+  const jumpInput = document.getElementById("pageJumpInput");
+  if (jumpInput) {
+    jumpInput.max = String(totalPages);
+    jumpInput.placeholder = String(state.ui.previewPage);
+    if (document.activeElement !== jumpInput) jumpInput.value = "";
+  }
 
   if (state.ui.previewMode === "list") {
     const wrap = document.createElement("div");
@@ -1142,7 +1151,11 @@ function renderPreview() {
     const table = document.createElement("table");
     table.className = "word-table";
     const thead = document.createElement("thead");
-    thead.innerHTML = "<tr><th>#</th><th>词条</th><th>词性</th><th>长度</th><th>级别</th><th>标注</th></tr>";
+    const lenSort = state.format.sort === "len_asc" ? "↑" : (state.format.sort === "len_desc" ? "↓" : "↕");
+    const lenActive = state.format.sort === "len_asc" || state.format.sort === "len_desc" ? " is-active" : "";
+    const freqSort = state.format.sort === "freq_desc" ? "↓" : (state.format.sort === "freq_asc" ? "↑" : "↕");
+    const freqActive = state.format.sort === "freq_desc" || state.format.sort === "freq_asc" ? " is-active" : "";
+    thead.innerHTML = `<tr><th>#</th><th>词条</th><th>词性</th><th><button type="button" class="th-sort-btn${lenActive}" data-sort-col="len" title="点击按词长升序/降序切换">长度 <span class="th-sort-arrow">${lenSort}</span></button></th><th>级别</th><th><button type="button" class="th-sort-btn${freqActive}" data-sort-col="freq" title="点击按日常词频高频/生僻切换">标注 <span class="th-sort-arrow">${freqSort}</span></button></th></tr>`;
     table.appendChild(thead);
 
     const tbody = document.createElement("tbody");
@@ -1154,6 +1167,8 @@ function renderPreview() {
 
       const tdWord = document.createElement("td");
       tdWord.className = "word-cell";
+      tdWord.dataset.copyWord = w.word;
+      tdWord.title = "点击复制该词条";
       tdWord.textContent = w.word;
 
       const tdPos = document.createElement("td");
@@ -1195,6 +1210,8 @@ function renderPreview() {
   pageItems.forEach((w) => {
     const chip = document.createElement("div");
     chip.className = "word-chip";
+    chip.dataset.copyWord = w.word;
+    chip.title = "点击复制该词条";
     const wt = document.createElement("span");
     wt.className = "word-text";
     wt.textContent = w.word;
@@ -1767,6 +1784,101 @@ document.getElementById("nextPageBtn").onclick = () => {
   renderPreview();
 };
 
+// Page jump input & keyboard shortcuts (← / → page turn, / quick search)
+const pageJumpInput = document.getElementById("pageJumpInput");
+if (pageJumpInput) {
+  const commitPageJump = () => {
+    const raw = parseInt(pageJumpInput.value, 10);
+    if (!Number.isFinite(raw)) {
+      pageJumpInput.value = "";
+      return;
+    }
+    const maxP = parseInt(pageJumpInput.max, 10) || 1;
+    const clamped = Math.max(1, Math.min(maxP, raw));
+    pageJumpInput.value = "";
+    if (clamped !== state.ui.previewPage) {
+      state.ui.previewPage = clamped;
+      renderPreview();
+    }
+  };
+  pageJumpInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      commitPageJump();
+      pageJumpInput.blur();
+    }
+  });
+  pageJumpInput.addEventListener("change", commitPageJump);
+}
+
+document.getElementById("previewContent").addEventListener("click", async (e) => {
+  const sortBtn = e.target.closest(".th-sort-btn");
+  if (sortBtn) {
+    const col = sortBtn.dataset.sortCol;
+    if (col === "len") {
+      state.format.sort = state.format.sort === "len_asc"
+        ? "len_desc"
+        : (state.format.sort === "len_desc" ? "default" : "len_asc");
+    } else if (col === "freq") {
+      state.format.sort = state.format.sort === "freq_desc"
+        ? "freq_asc"
+        : (state.format.sort === "freq_asc" ? "default" : "freq_desc");
+    }
+    markPresetCustomized();
+    syncControlsFromState();
+    onSampleOrFormatChanged();
+    return;
+  }
+
+  const copyTarget = e.target.closest("[data-copy-word]");
+  if (copyTarget) {
+    const word = copyTarget.dataset.copyWord;
+    if (!word || !navigator.clipboard?.writeText) return;
+    try {
+      await navigator.clipboard.writeText(word);
+      copyTarget.classList.add("is-copied");
+      setTimeout(() => copyTarget.classList.remove("is-copied"), 1100);
+      showStatus(`已复制「${word}」`, "success", { autoHideMs: 1400 });
+    } catch {
+      showStatus("复制失败（浏览器限制剪贴板权限）", "error", { autoHideMs: 2400 });
+    }
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (document.querySelector("dialog[open]")) return;
+  const tag = (document.activeElement?.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "textarea" || tag === "select" || document.activeElement?.isContentEditable) return;
+
+  if (e.key === "/") {
+    e.preventDefault();
+    const proSec = document.getElementById("proSection");
+    if (proSec && !proSec.open) proSec.open = true;
+    const sf = document.getElementById("searchFilter");
+    if (sf) {
+      sf.focus();
+      sf.select();
+    }
+    return;
+  }
+
+  if (state.ui.previewMode !== "text" && state.library.status === "ready") {
+    const pager = document.getElementById("previewPager");
+    if (pager && !pager.hidden) {
+      if (e.key === "ArrowLeft" && !document.getElementById("prevPageBtn").disabled) {
+        e.preventDefault();
+        state.ui.previewPage--;
+        renderPreview();
+      } else if (e.key === "ArrowRight" && !document.getElementById("nextPageBtn").disabled) {
+        e.preventDefault();
+        state.ui.previewPage++;
+        renderPreview();
+      }
+    }
+  }
+});
+
 // ===== Copy & Download (EXP-05 / QA-10) =====
 const COPIED_CHECK_PATHS = '<polyline points="20 6 9 17 4 12"/>';
 const buttonFlashTimers = new WeakMap();
@@ -1835,24 +1947,73 @@ async function handleCopy(e) {
   }
 }
 
-function handleDownload() {
-  if (!state.derived.valid || !state.derived.serialized) return;
+function buildExportFilename(ext) {
   const d = new Date();
   const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
   const deckSlug = state.library.id || "vocab";
+  const count = state.derived.ordered.length;
+  return `vocab-${deckSlug}-${count}w-${ymd}.${ext}`;
+}
+
+function handleDownload() {
+  if (!state.derived.valid || !state.derived.serialized) return;
+  const filename = buildExportFilename("txt");
   const blob = new Blob([state.derived.serialized], { type: "text/plain;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `vocab-${deckSlug}-${ymd}.txt`;
+  a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showStatus(`已开始下载 vocab-${deckSlug}-${ymd}.txt（${state.derived.ordered.length.toLocaleString()} 词）`, "success", { autoHideMs: 2500 });
+  showStatus(`已开始下载 ${filename}（${state.derived.ordered.length.toLocaleString()} 词）`, "success", { autoHideMs: 2500 });
+}
+
+function csvCell(val) {
+  const s = String(val ?? "");
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+const FREQ_CSV_LABELS = { core: "核心高频", common: "日常常用", medium: "中频", rare: "生僻" };
+
+function handleDownloadCsv() {
+  if (!state.derived.valid || !state.derived.ordered.length) return;
+  const words = state.derived.ordered;
+  const header = ["序号", "词条", "词性", "长度", "级别", "日常频次", "Zipf", "短语", "特殊符号", "英美标注"];
+  const lines = [header.map(csvCell).join(",")];
+  words.forEach((w, idx) => {
+    const wordText = state.format.lowercase ? w.word.toLowerCase() : w.word;
+    const usUkNote = w.is_us_uk
+      ? ([w.us_uk_pair, w.us_uk_note].filter(Boolean).join(" · ") || (w.us_uk_type === "grammar" ? "语法差异" : "英美拼写"))
+      : "";
+    lines.push([
+      idx + 1,
+      wordText,
+      (w.pos || []).join("/"),
+      w.length,
+      w.level || "",
+      FREQ_CSV_LABELS[w.freq_tier] || "",
+      w.zipf !== null && w.zipf !== undefined ? w.zipf.toFixed(2) : "",
+      w.is_phrase ? "是" : "",
+      w.has_symbol ? "是" : "",
+      usUkNote,
+    ].map(csvCell).join(","));
+  });
+  const filename = buildExportFilename("csv");
+  const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showStatus(`已导出表格 ${filename}（${words.length.toLocaleString()} 词）`, "success", { autoHideMs: 2600 });
 }
 
 document.getElementById("copyBtn").onclick = handleCopy;
 document.getElementById("mobileCopyBtn").onclick = handleCopy;
 document.getElementById("downloadBtn").onclick = handleDownload;
+const downloadCsvBtn = document.getElementById("downloadCsvBtn");
+if (downloadCsvBtn) downloadCsvBtn.onclick = handleDownloadCsv;
 document.getElementById("mobileDownloadBtn").onclick = handleDownload;
 
 // ===== Share Link & Custom Schemes Manager (P2 SAV-02) =====
@@ -2320,9 +2481,31 @@ function initNotionSelects() {
   }, true);
 }
 
+function initSidebarSectionPersistence() {
+  const ids = ["presetSection", "basicSection", "advancedSection", "proSection", "typingSection"];
+  let savedMap = {};
+  try {
+    savedMap = JSON.parse(safeGetLS(SECTIONS_KEY) || "{}") || {};
+  } catch {
+    savedMap = {};
+  }
+  ids.forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (typeof savedMap[id] === "boolean") {
+      el.open = savedMap[id];
+    }
+    el.addEventListener("toggle", () => {
+      savedMap[id] = el.open;
+      safeSetLS(SECTIONS_KEY, JSON.stringify(savedMap));
+    });
+  });
+}
+
 // ===== App Bootstrap (Priority: Valid URL > LocalStorage > Default, SAV-02) =====
 async function initApp() {
   initNotionSelects();
+  initSidebarSectionPersistence();
   const saved = loadSavedState();
   applyTheme(saved.ui.theme);
   applyFontScale(saved.ui.fontScale);
