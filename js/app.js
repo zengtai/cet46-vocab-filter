@@ -193,11 +193,12 @@ function persistState() {
   safeSetLS(STORAGE_KEY, JSON.stringify(payload));
 }
 
-// ===== Status Banner (Feedback Matrix) =====
+// ===== Status Banner (Floating Toast · Zero Layout Shift) =====
 const statusBanner = document.getElementById("statusBanner");
 const statusText = document.getElementById("statusText");
 const retryLoadBtn = document.getElementById("retryLoadBtn");
 const fallbackUploadBtn = document.getElementById("fallbackUploadBtn");
+const statusCloseBtn = document.getElementById("statusCloseBtn");
 
 function showStatus(msg, type = "info", opts = {}) {
   clearTimeout(statusTimer);
@@ -215,6 +216,10 @@ function showStatus(msg, type = "info", opts = {}) {
   if (opts.autoHideMs) {
     statusTimer = setTimeout(() => showStatus(""), opts.autoHideMs);
   }
+}
+
+if (statusCloseBtn) {
+  statusCloseBtn.onclick = () => showStatus("");
 }
 
 // ===== Theme & Font Scale =====
@@ -666,7 +671,6 @@ function renderValidationErrors() {
   const { errors } = state.derived;
   const lenErr = document.getElementById("lengthError");
   const kwErr = document.getElementById("keywordError");
-  const cntErr = document.getElementById("countError");
 
   lenErr.textContent = errors.length || "";
   lenErr.hidden = !errors.length;
@@ -677,8 +681,6 @@ function renderValidationErrors() {
   kwErr.hidden = !errors.keyword;
   document.getElementById("searchFilter").setAttribute("aria-invalid", errors.keyword ? "true" : "false");
 
-  cntErr.textContent = errors.count || "";
-  cntErr.hidden = !errors.count;
   document.getElementById("batchSize").setAttribute("aria-invalid", errors.count ? "true" : "false");
 
   if (!state.derived.valid) {
@@ -783,7 +785,14 @@ function renderKpis() {
     batch: `第 ${state.sample.groupIndex} / ${state.derived.totalGroups} 组`,
     sample: `随机抽样 · 种子 #${state.sample.seed}`,
   };
-  document.getElementById("kpiExportSub").textContent = isReady ? expSubMap[state.sample.mode] : "—";
+  const expSubEl = document.getElementById("kpiExportSub");
+  if (isReady && state.derived.clampedNotice) {
+    expSubEl.textContent = `命中不足，按全部 ${E.toLocaleString()} 词导出`;
+    expSubEl.classList.add("is-warn");
+  } else {
+    expSubEl.textContent = isReady ? expSubMap[state.sample.mode] : "—";
+    expSubEl.classList.remove("is-warn");
+  }
   document.getElementById("mobileTabCount").textContent = isReady ? M.toLocaleString() : "—";
   document.getElementById("mobileHitNum").textContent = isReady ? M.toLocaleString() : "—";
 }
@@ -813,10 +822,6 @@ function renderExportControls() {
   document.getElementById("mobileCopyBtn").disabled = !canExport;
   document.getElementById("mobileDownloadBtn").disabled = !canExport;
   document.getElementById("shuffleBtn").disabled = !canExport;
-
-  const noticeEl = document.getElementById("exportNotice");
-  noticeEl.textContent = state.derived.clampedNotice || "";
-  noticeEl.hidden = !state.derived.clampedNotice;
 
   const hintEl = document.getElementById("plainFormatHint");
   if (hintEl) {
@@ -1695,7 +1700,7 @@ function handleDownload() {
   a.download = `vocab-${deckSlug}-${ymd}.txt`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showStatus(`💾 已开始下载 vocab-${deckSlug}-${ymd}.txt（${state.derived.ordered.length.toLocaleString()} 词）`, "success", { autoHideMs: 2500 });
+  showStatus(`已开始下载 vocab-${deckSlug}-${ymd}.txt（${state.derived.ordered.length.toLocaleString()} 词）`, "success", { autoHideMs: 2500 });
 }
 
 document.getElementById("copyBtn").onclick = handleCopy;
@@ -1709,7 +1714,7 @@ document.getElementById("shareLinkBtn").onclick = async () => {
   const shareUrl = `${window.location.origin}${window.location.pathname}?${qs}`;
   try {
     await navigator.clipboard.writeText(shareUrl);
-    showStatus("🔗 分享链接已复制到剪贴板（含筛选条件与随机种子）", "success", { autoHideMs: 3000 });
+    showStatus("分享链接已复制到剪贴板（含筛选条件与随机种子）", "success", { autoHideMs: 3000 });
   } catch {
     window.prompt("请复制下方分享链接：", shareUrl);
   }
@@ -1879,7 +1884,7 @@ document.getElementById("schemeImportInput").addEventListener("change", (e) => {
       } else {
         recomputeFilter();
       }
-      showStatus("📥 已导入配置 JSON", "success", { autoHideMs: 2500 });
+      showStatus("已导入配置 JSON", "success", { autoHideMs: 2500 });
     } catch (err) {
       showStatus(`导入配置失败：${err.message}`, "error");
     }
@@ -1931,7 +1936,7 @@ document.getElementById("fbCopyBtn").onclick = async () => {
   const { title, body } = buildFeedbackPayload();
   try {
     await navigator.clipboard.writeText(`${title}\n\n${body}`);
-    showStatus("✅ 已复制反馈内容", "success", { autoHideMs: 2000 });
+    showStatus("已复制反馈内容", "success", { autoHideMs: 2000 });
   } catch {
     showStatus("复制失败，请手动复制", "error");
   }

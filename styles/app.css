@@ -495,44 +495,83 @@ input[type="file"] {
   display: none;
 }
 
-/* ===== Status Banner ===== */
+/* ===== Floating Notion Toast (Zero Layout Shift / CLS = 0) ===== */
 .status-banner {
-  display: none;
-  padding: 10px 14px;
-  border-radius: var(--radius-card);
-  font-size: 0.8125rem;
-  background: var(--accent-dim);
-  color: var(--accent);
-  font-weight: 500;
-}
-
-.status-banner.visible {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  max-width: min(440px, calc(100vw - 32px));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 10px 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-card);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  font-weight: 500;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  box-shadow: 0 8px 28px rgba(15, 15, 15, 0.14);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+}
+
+[data-theme="dark"] .status-banner {
+  background: var(--panel-subtle);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
+}
+
+.status-banner.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
 }
 
 .status-banner.error {
-  background: var(--danger-bg);
+  border-left-color: var(--danger-text);
   color: var(--danger-text);
 }
 
 .status-banner.warn {
-  background: var(--warn-bg);
+  border-left-color: var(--warn-text);
   color: var(--warn-text);
 }
 
 .status-banner.success {
-  background: var(--success-bg);
-  color: var(--success-text);
+  border-left-color: var(--success-text);
+  color: var(--text);
 }
 
 .status-actions {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
+  flex-shrink: 0;
+}
+
+.toast-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+.toast-close-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text);
 }
 
 .field-error {
@@ -931,6 +970,11 @@ details:not([open]) > summary .chevron {
 .kpi-sub {
   font-size: 0.75rem;
   color: var(--muted);
+}
+
+.kpi-sub.is-warn {
+  color: var(--warn-text);
+  font-weight: 500;
 }
 
 /* ===== Active Filters Strip (Borderless Inline + Hover-Reveal Clear All on Desktop) ===== */
@@ -1789,6 +1833,13 @@ dialog.app-dialog::backdrop {
 
   .mobile-bottom-bar .btn {
     min-height: 40px;
+  }
+
+  .status-banner {
+    left: 16px;
+    right: 16px;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    max-width: none;
   }
 
   body[data-mobile-view="filters"] .mobile-bar-results {

@@ -378,12 +378,13 @@
           <p class="doc-subtitle" id="siteSubtitle">按级别、词性、日常使用频次与语言学特征快速筛选词表，一键复制或导出 UTF-8 纯文本。</p>
         </div>
 
-        <!-- 全局状态与提示条 -->
+        <!-- 全局悬浮 Toast 提示（脱离文档流，0px 布局位移） -->
         <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
           <span id="statusText"></span>
           <div class="status-actions">
             <button type="button" class="btn btn-sm" id="retryLoadBtn" hidden>重试加载</button>
             <label for="fileInput" class="file-upload-btn" id="fallbackUploadBtn" hidden>手动选择词库 JSON</label>
+            <button type="button" class="toast-close-btn" id="statusCloseBtn" aria-label="关闭提示">×</button>
           </div>
         </div>
 
@@ -472,9 +473,6 @@
               </button>
             </div>
           </div>
-
-          <div class="field-error" id="countError" role="alert" hidden></div>
-          <div class="export-notice" id="exportNotice" hidden></div>
         </div>
 
         <!-- Notion Database 词表预览区（词汇详情 / 词卡浏览 / 复制预览，每页 50 条） -->
