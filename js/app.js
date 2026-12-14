@@ -24,10 +24,11 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.1.3";
+} from "./core.js?v=2.1.4";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.1.0";
+const DATA_VERSION = "2.1.4";
 const STORAGE_KEY = "evf_state_v2";
 const SCHEMES_KEY = "evf_schemes_v2";
 const SECTIONS_KEY = "evf_sections_v2";
@@ -1612,7 +1613,8 @@ async function selectDeckById(deckId, isInitial = false) {
   showStatus(`正在读取词库「${deckMeta.name}」…`, "info");
 
   try {
-    const res = await fetch(deckMeta.file);
+    const sep = deckMeta.file.includes("?") ? "&" : "?";
+    const res = await fetch(`${deckMeta.file}${sep}v=${DATA_VERSION}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     // Stale async response guard (QA-03)
@@ -2574,7 +2576,7 @@ async function initApp() {
 
   showStatus("正在加载词库清单 ./vocab/manifest.json …", "info");
   try {
-    const res = await fetch("./vocab/manifest.json");
+    const res = await fetch(`./vocab/manifest.json?v=${DATA_VERSION}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.library.manifest = await res.json();
 
