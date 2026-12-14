@@ -2409,8 +2409,8 @@ dialog.app-dialog::backdrop {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-card);
   padding: 5px;
-  box-shadow: 0 8px 24px rgba(15, 15, 15, 0.14);
-  max-height: 280px;
+  box-shadow: var(--shadow-lg);
+  max-height: min(480px, calc(100vh - 96px));
   overflow-y: auto;
   display: flex;
   flex-direction: column;

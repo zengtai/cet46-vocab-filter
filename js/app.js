@@ -24,8 +24,8 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.3.3";
-import { initThemeSwitcher } from "./themes.js?v=2.3.3";
+} from "./core.js?v=2.3.4";
+import { initThemeSwitcher } from "./themes.js?v=2.3.4";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.1.0";
@@ -2520,11 +2520,14 @@ function positionNotionMenu(trigger, menu) {
   menu.style.maxWidth = `${maxW}px`;
   menu.style.left = `${Math.max(12, Math.min(rect.left, window.innerWidth - minW - 12))}px`;
 
-  const spaceBelow = window.innerHeight - rect.bottom - 12;
-  const spaceAbove = rect.top - 12;
-  const menuH = Math.min(menu.scrollHeight || 240, 280);
+  const spaceBelow = window.innerHeight - rect.bottom - 14;
+  const spaceAbove = rect.top - 14;
+  const naturalH = menu.scrollHeight || 260;
+  const openBelow = spaceBelow >= naturalH || spaceBelow >= spaceAbove;
+  const availH = Math.max(180, Math.min(480, Math.floor(openBelow ? spaceBelow : spaceAbove)));
+  menu.style.maxHeight = `${availH}px`;
 
-  if (spaceBelow >= menuH || spaceBelow >= spaceAbove) {
+  if (openBelow) {
     menu.style.top = `${rect.bottom + 4}px`;
     menu.style.bottom = "auto";
   } else {
