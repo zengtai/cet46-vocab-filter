@@ -1,27 +1,36 @@
 # English Vocab Filter (英语词库多维筛选器)
 
-> Pure-static, zero-backend multi-deck English vocabulary filter and exporter. Built-in decks include China's *CET-4 & CET-6 Syllabus (2016 Revised Edition)* (8,006 words), *The Oxford 3000 & 5000 (British English)* (4,952 words, CEFR A1–C1), and *American Oxford 3000 & 5000 (American English)* (4,952 words, CEFR A1–C1). Useful for vocabulary review, printable study lists, quiz/exercise creation, flashcard import, and custom text for typing practice websites.
+> Pure-static, zero-backend multi-deck English vocabulary workbench. Ships with 6 grouped decks: China's *2022 Compulsory Education English Curriculum* (1,806 words), *CET-4 & CET-6 Syllabus (2016 Revised Edition)* (8,006 words), *The Oxford 3000 & 5000 (British English)* (4,952 words, CEFR A1–C1), *American Oxford 3000 & 5000 (American English)* (4,952 words, CEFR A1–C1), *CEFR-J Wordlist Ver1.6* (7,025 words/phrases, A1–B2), and *English Irregular Verbs Special Deck* (201 verbs, AAA–ABC). Ideal for vocabulary review, printable study lists, quiz creation, Anki/Excel import, and custom text for typing practice websites.
 
 - **Live Web App (GitHub Pages)**: https://zengtai.github.io/english-vocab-filter/
 - **Source Repository**: https://github.com/zengtai/english-vocab-filter
 - **Issue Tracker / Feedback**: https://github.com/zengtai/english-vocab-filter/issues
-- **Version**: v1.3.0
+- **Version**: v2.3.0
 
 ## Built-in Vocabulary Decks (`vocab/manifest.json`)
 
-1. **CET-4 / CET-6 (`?deck=cet46`)**: **8,006 words** (`CET-4`: 6,290 + `CET-6` incremental: 1,716; expanded from 5,377 syllabus headword rows with full typo/glued-phrase audit).
-2. **Oxford 3000 & 5000 — British English (`?deck=oxford5000_uk`)**: **4,952 words** (`A1`: 899, `A2`: 793, `B1`: 690, `B2`: 1,296, `C1`: 1,274; Oxford 3000 core: 2,980 + Oxford 5000 extra: 1,972).
-3. **American Oxford 3000 & 5000 — American English (`?deck=oxford5000_us`)**: **4,952 words** (`A1`: 898, `A2`: 793, `B1`: 691, `B2`: 1,296, `C1`: 1,274; American Oxford 3000 core: 2,979 + 5000 extra: 1,973).
-4. **CEFR-J Wordlist Ver1.6 (`?deck=cefr_j`)**: **7,025 words/phrases** (`A1`: 1,080, `A2`: 1,270, `B1`: 2,178, `B2`: 2,497; parsed from `ALL_sep` sheet with official CEFR-J POS preserved).
+### 中国大陆教育大纲
+1. **2022 Compulsory Education English Curriculum (`?deck=compulsory2022`)**: **1,806 words** (`二级` Elementary: 520 + `三级` Junior High incremental: 1,125 + `附表拓展` Appendix: 161; learner-level POS aligned with CEFR-J & Oxford).
+2. **CET-4 / CET-6 (`?deck=cet46`)**: **8,006 words** (`CET-4`: 6,290 + `CET-6` incremental: 1,716; expanded from 5,377 syllabus headword rows with full typo/glued-phrase audit).
+
+### 国际通用分级词表
+3. **Oxford 3000 & 5000 — British English (`?deck=oxford5000_uk`)**: **4,952 words** (`A1`: 899, `A2`: 793, `B1`: 690, `B2`: 1,296, `C1`: 1,274; Oxford 3000 core: 2,980 + 5000 extra: 1,972).
+4. **American Oxford 3000 & 5000 — American English (`?deck=oxford5000_us`)**: **4,952 words** (`A1`: 898, `A2`: 793, `B1`: 691, `B2`: 1,296, `C1`: 1,274; American Oxford 3000 core: 2,979 + 5000 extra: 1,973).
+5. **CEFR-J Wordlist Ver1.6 (`?deck=cefr_j`)**: **7,025 words/phrases** (`A1`: 1,080, `A2`: 1,270, `B1`: 2,178, `B2`: 2,497; parsed from `ALL_sep` sheet with official CEFR-J POS preserved).
+
+### 语法专题词库
+6. **English Irregular Verbs (`?deck=irregular_verbs`)**: **201 irregular verbs** grouped by morphological pattern (`AAA`: 30, `ABB`: 88, `ABA`: 4, `ABC`: 79), with cross-deck membership filtering (`2022 新课标`, `CET-4/6`, `Oxford 5000`, `CEFR-J`), separate Past / Past Participle columns, and multi-form US/UK/All export.
 
 ## Key Features
 
-- Plugin-style multi-deck architecture (`vocab/manifest.json` + on-demand deck JSON loading with `?deck=` URL routing).
-- Multi-dimensional live cross-filtering & multi-select: dynamic deck levels, headword/core-set toggle, everyday usage frequency (`wordfreq` Zipf tiers: `core`, `common`, `medium`, `rare` + practical set & frequency/length sorting), US/UK preference (`ONLY_US` / `ONLY_UK`) and 4-category inspection (`spelling`, `grammar`, `semantic`, `style`), special-symbol modes (`keep` / `only` / `exclude` / `strip`), multi-select POS pills, 15 concrete WordNet scene topics, word length, multi-select A–Z index, and multi-select affix/pattern regex presets.
-- Export & UX: batch pagination, random sampling, lowercase toggle, space/newline copy & `.txt` download, active-filters summary pills with one-click reset, light/dark theme, 4-level global font scaling (100%–145%), and 4-page live visual data overview.
+- Grouped plugin-style multi-deck architecture (`vocab/manifest.json` + on-demand deck JSON loading with `?deck=` URL routing).
+- Zero-CLS fixed-grid sidebar pills with Plan-A clean defaults (unselected = all, click again to clear), lemma-level `wordfreq` Zipf frequency tiers (`高频 / 中频 / 低频`), US/UK preference & 4-layer inspection, 15 Pinyin-sorted scene topics, affix tabs (`常用` / `A–Z`), regex search, and dedicated typing-practice drills.
+- Viewport-fitted 3-view workbench (`词汇详情` / `词卡浏览` / right-pinned `复制预览`), click-to-copy words, clickable sort column headers, bottom-right pagination with page jump & keyboard shortcuts (`← / →`, `/`).
+- Built-in draggable & minimizable theme switcher with 12 popular VS Code light & dark themes (defaulting to GitHub Primer Light & GitHub Dark Dimmed), 4-level font scaling (100%–150%), subtle micro-elevation shadows & smooth accordion animations.
+- Flexible export: one-click copy, collision-free UTF-8 `.txt` download, Excel-compatible UTF-8 BOM `.csv` export, custom scheme save/import/export, and reproducible seeded share links.
 
 ## Documentation
 
 - [README.md](https://github.com/zengtai/english-vocab-filter/blob/main/README.md): Quick start, deck catalog, and how to add new decks.
-- [DATA_AUDIT_REPORT.md](https://github.com/zengtai/english-vocab-filter/blob/main/DATA_AUDIT_REPORT.md): Full cleaning and residual anomaly audit for CET-4/6 and Oxford 3000/5000.
+- [DATA_AUDIT_REPORT.md](https://github.com/zengtai/english-vocab-filter/blob/main/DATA_AUDIT_REPORT.md): Full cleaning and residual anomaly audit.
 - [PROJECT_DOCS.md](https://github.com/zengtai/english-vocab-filter/blob/main/PROJECT_DOCS.md): Pipeline architecture and ADR history.

@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>英语词库筛选器 (English Vocab Filter) · CET-4/6、Oxford 3000/5000、CEFR-J 多维筛选与导出</title>
-  <meta name="description" content="纯静态多词库英语词汇工作台，内置大学英语四六级 (CET-4/6 · 8,006 词)、Oxford 3000 & 5000 (英式/美式各 4,952 词)、CEFR-J Ver1.6 (7,025 词)，支持级别/词性/词缀多选、日常使用频次、英美拼写与语法分层、场景主题、任务预设、分享链接及多格式导出。" />
-  <meta name="keywords" content="英语词库筛选,CET-4,CET-6,四六级词汇表,Oxford 3000,Oxford 5000,CEFR-J,CEFR词表,英美拼写差异,日常词频筛选,词缀筛选,打印词表,打字练习自定义文本,english-vocab-filter" />
+  <title>英语词库筛选器 (English Vocab Filter) · 新课标、CET-4/6、Oxford 3000/5000、CEFR-J 与不规则动词</title>
+  <meta name="description" content="纯静态多词库英语词汇工作台，内置 6 大分组词库：义务教育2022新课标 (1,806 词)、大学英语四六级 CET-4/6 (8,006 词)、Oxford 3000 & 5000 英美双版 (各 4,952 词)、CEFR-J Ver1.6 (7,025 词) 与英语不规则动词专项 (201 词)，支持多维交叉筛选、12 套 VS Code 热门主题与 .txt/.csv 导出。" />
+  <meta name="keywords" content="英语词库筛选,2022英语新课标词汇,义务教育英语词表,CET-4,CET-6,四六级词汇表,Oxford 3000,Oxford 5000,CEFR-J,英语不规则动词表,英美拼写差异,日常词频筛选,打字练习自定义文本,english-vocab-filter" />
   <meta name="author" content="zengtai" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://zengtai.github.io/english-vocab-filter/" />
@@ -16,12 +16,12 @@
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:site_name" content="English Vocab Filter" />
   <meta property="og:title" content="英语词库筛选器 (English Vocab Filter) · 多词库词汇工作台" />
-  <meta property="og:description" content="纯静态、零后端的多词库英语词汇工作台：内置 CET-4/6、Oxford 3000/5000（英美双版）与 CEFR-J，支持日常词频、英美拼写与语法分层、任务预设、分享链接与多格式导出。" />
+  <meta property="og:description" content="纯静态、零后端的多词库英语词汇工作台：内置 2022 义务教育新课标、CET-4/6、Oxford 3000/5000（英美双版）、CEFR-J 与不规则动词专项，支持词元聚合词频、12 套 VS Code 主题与 .txt/.csv 导出。" />
   <meta property="og:url" content="https://zengtai.github.io/english-vocab-filter/" />
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="English Vocab Filter · 多词库英语词汇工作台" />
-  <meta name="twitter:description" content="内置 CET-4/6、Oxford 3000/5000 英美双版与 CEFR-J，支持词频/词性/主题/词缀多选筛选、预设方案与多格式导出。" />
+  <meta name="twitter:description" content="内置 2022 义务教育新课标、CET-4/6、Oxford 3000/5000、CEFR-J 与不规则动词专项，支持多维筛选、12 套 VS Code 主题与 .txt/.csv 导出。" />
 
   <script type="application/ld+json">
     {
@@ -30,31 +30,30 @@
         {
           "@type": "WebApplication",
           "name": "英语词库筛选器 (English Vocab Filter)",
-          "alternateName": ["English Vocab Filter", "CET46 Vocab Filter", "Oxford 3000/5000 词库筛选器", "CEFR-J 词库筛选器"],
+          "alternateName": ["English Vocab Filter", "CET46 Vocab Filter", "2022 义务教育英语新课标词表", "Oxford 3000/5000 词库筛选器", "CEFR-J 词库筛选器", "英语不规则动词筛选器"],
           "url": "https://zengtai.github.io/english-vocab-filter/",
           "applicationCategory": "EducationalApplication",
           "operatingSystem": "Web",
           "inLanguage": ["zh-CN", "en"],
           "isAccessibleForFree": true,
-          "softwareVersion": "2.1.0",
+          "softwareVersion": "2.3.0",
           "codeRepository": "https://github.com/zengtai/english-vocab-filter",
-          "description": "纯静态多词库英语词汇工作台，内置 CET-4/6 (8,006 词)、Oxford 3000 & 5000 英式/美式 (各 4,952 词)、CEFR-J Ver1.6 (7,025 词)，适用于背词复习、打印词表、出题组卷及打字练习自定义文本等多种学习场景。",
+          "description": "纯静态多词库英语词汇工作台，内置 6 大分组词库：2022 义务教育新课标 (1,806 词)、CET-4/6 (8,006 词)、Oxford 3000 & 5000 英式/美式 (各 4,952 词)、CEFR-J Ver1.6 (7,025 词) 与英语不规则动词专项 (201 词)，适用于背词复习、打印词表、出题组卷及打字练习自定义文本。",
           "featureList": [
-            "多词库按需切换：CET-4/6 (8,006 词)、Oxford 3000 & 5000 英式/美式 (各 4,952 词)、CEFR-J Ver1.6 (7,025 词)",
-            "Notion 风格桌面双栏工作台与移动端双视图响应式布局",
-            "级别、词性、首字母、词缀标签多选组合筛选",
-            "英美拼写与语法四层分类及偏好美式/英式一键过滤",
-            "日常使用频次四档筛选与高频优先/词长排序",
-            "任务预设、自定义方案管理（含行内二次确认删除）、本地自动保存与可复现随机种子分享链接",
-            "列表/网格/纯文本三视图预览与 UTF-8 .txt 导出"
+            "6 大分组词库按需切换：2022 义务教育新课标 (1,806 词)、CET-4/6 (8,006 词)、Oxford 3000 & 5000 英美双版 (各 4,952 词)、CEFR-J Ver1.6 (7,025 词)、英语不规则动词专项 (201 词)",
+            "GitHub Primer / Dark Dimmed 默认配色 + 内置 12 套 VS Code 热门明暗主题悬浮切换器",
+            "词元聚合 Zipf 日常使用频次（高频 / 中频 / 低频）与多维零位移直出胶囊筛选",
+            "英语不规则动词 AAA/ABB/ABA/ABC 规律分型、跨词库范围筛选、独立过去式/过去分词双列与多形态美/英变体导出",
+            "三视图首屏自适应（词汇详情 / 词卡浏览 / 复制预览）、点击复制、列头排序、跳页与键盘快捷键",
+            "一键复制词表、防重名 UTF-8 .txt 下载与 Excel 兼容 .csv 表格导出"
           ]
         },
         {
           "@type": "Dataset",
-          "name": "English Vocab Filter 多词库结构化词表集 (CET-4/6, Oxford 3000/5000, CEFR-J)",
-          "description": "包含 CET-4/6 (2016修订版，8,006 词)、Oxford 3000 & 5000 英式/美式版 (各 4,952 词) 与 CEFR-J Ver1.6 (7,025 词)，统一增强了日常使用频次 (wordfreq Zipf)、词性、15 场景主题、特殊符号及英美拼写语法分层标注。",
+          "name": "English Vocab Filter 多词库结构化词表集 (2022新课标, CET-4/6, Oxford 3000/5000, CEFR-J, 不规则动词)",
+          "description": "包含 2022 义务教育新课标 (1,806 词)、CET-4/6 (8,006 词)、Oxford 3000 & 5000 英美双版 (各 4,952 词)、CEFR-J Ver1.6 (7,025 词) 与英语不规则动词专项 (201 词)，统一增强了词元聚合 Zipf 词频、词性、15 场景主题、特殊符号、英美拼写分层与不规则动词三态标注。",
           "url": "https://zengtai.github.io/english-vocab-filter/",
-          "version": "2.1.0",
+          "version": "2.3.0",
           "inLanguage": "en"
         }
       ]
@@ -81,7 +80,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.3.4" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.3.5" />
 </head>
 
 <body data-mobile-view="filters">
@@ -123,7 +122,7 @@
         <div class="sidebar-brand">
           <svg class="icon icon-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           <span class="sidebar-brand-name">English Vocab Filter</span>
-          <span class="tag tag-lvl">v2.1</span>
+          <span class="tag tag-lvl">v2.3</span>
         </div>
 
         <!-- 词库选择 -->
@@ -616,7 +615,7 @@
 
         <!-- 页面底部 -->
         <footer class="site-footer">
-          <div id="footerSourceText">English Vocab Filter v2.1.0 · 仅供学习与教学参考</div>
+          <div id="footerSourceText">English Vocab Filter v2.3.0 · 仅供学习与教学参考</div>
           <div class="footer-links">
             <a href="https://github.com/zengtai/english-vocab-filter" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
             <a href="https://github.com/zengtai/english-vocab-filter/blob/main/DATA_AUDIT_REPORT.md" target="_blank" rel="noopener noreferrer">数据审计报告</a>
@@ -791,7 +790,7 @@
     </div>
   </aside>
 
-  <script type="module" src="./js/app.js?v=2.3.4"></script>
+  <script type="module" src="./js/app.js?v=2.3.5"></script>
 </body>
 
 </html>

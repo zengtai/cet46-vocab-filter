@@ -24,12 +24,12 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.3.4";
-import { initThemeSwitcher } from "./themes.js?v=2.3.4";
+} from "./core.js?v=2.3.5";
+import { initThemeSwitcher } from "./themes.js?v=2.3.5";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
-const APP_VERSION = "v2.1.0";
-const DATA_VERSION = "2.3.3";
+const APP_VERSION = "v2.3.0";
+const DATA_VERSION = "2.3.5";
 const STORAGE_KEY = "evf_state_v2";
 const SCHEMES_KEY = "evf_schemes_v2";
 const SECTIONS_KEY = "evf_sections_v2";
@@ -1344,6 +1344,7 @@ function renderPreview() {
   }
 
   // Grid View (fixed rows & columns matching stageH so vertical overflow never happens)
+  const isIrrDeck = Boolean(state.library.meta?.isIrregularDeck);
   const gridMetrics = getGridLayoutMetrics(stageH);
   const grid = document.createElement("div");
   grid.className = "word-grid";
@@ -1355,7 +1356,9 @@ function renderPreview() {
     const chip = document.createElement("div");
     chip.className = "word-chip";
     chip.dataset.copyWord = w.word;
-    chip.title = `${w.word}（点击复制）`;
+    chip.title = w.is_irregular
+      ? `${w.word} → ${w.irr_past} → ${w.irr_pp}（点击复制）`
+      : `${w.word}（点击复制）`;
     const wt = document.createElement("span");
     wt.className = "word-text";
     wt.textContent = w.word;
@@ -1364,10 +1367,17 @@ function renderPreview() {
     const tagsWrap = document.createElement("span");
     tagsWrap.className = "word-chip-tags";
 
-    const posTag = document.createElement("span");
-    posTag.className = "tag tag-pos";
-    posTag.textContent = w.pos.join("/");
-    tagsWrap.appendChild(posTag);
+    if (isIrrDeck) {
+      const formTag = document.createElement("span");
+      formTag.className = "tag tag-irr";
+      formTag.textContent = w.irr_past === w.irr_pp ? w.irr_past : `${w.irr_past} / ${w.irr_pp}`;
+      tagsWrap.appendChild(formTag);
+    } else {
+      const posTag = document.createElement("span");
+      posTag.className = "tag tag-pos";
+      posTag.textContent = w.pos.join("/");
+      tagsWrap.appendChild(posTag);
+    }
 
     appendMetaTags(tagsWrap, w);
 
