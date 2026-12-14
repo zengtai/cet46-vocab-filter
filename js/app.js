@@ -24,8 +24,8 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.3.6";
-import { initThemeSwitcher } from "./themes.js?v=2.3.6";
+} from "./core.js?v=2.3.7";
+import { initThemeSwitcher } from "./themes.js?v=2.3.7";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.3.0";
@@ -615,7 +615,7 @@ function syncControlsFromState() {
   document.getElementById("searchFilter").value = state.filter.keyword;
   document.getElementById("searchFilter").placeholder = state.filter.regexMode
     ? "正则模式（最多 200 字符），如 ^re.*tion$"
-    : "普通模式按字面匹配，如 tion";
+    : "输入词条或字母片段（快捷键 /）";
 
   document.getElementById("modeLiteralBtn").setAttribute("aria-pressed", state.filter.regexMode ? "false" : "true");
   document.getElementById("modeRegexBtn").setAttribute("aria-pressed", state.filter.regexMode ? "true" : "false");
@@ -653,6 +653,7 @@ function syncControlsFromState() {
 
 function updateSectionBadges() {
   let basic = 0;
+  if (state.filter.keyword.trim()) basic++;
   if (state.filter.levels.length) basic++;
   if (Array.isArray(state.filter.inDecks) && state.filter.inDecks.length) basic++;
   if (state.filter.pos.length) basic++;
@@ -668,7 +669,6 @@ function updateSectionBadges() {
   if (state.filter.spelling !== "ALL") adv++;
 
   let pro = 0;
-  if (state.filter.keyword.trim()) pro++;
   if (state.filter.affixes.some((p) => affixOnlyPatterns.has(p))) pro++;
 
   let typing = 0;
@@ -2080,8 +2080,8 @@ document.addEventListener("keydown", (e) => {
 
   if (e.key === "/") {
     e.preventDefault();
-    const proSec = document.getElementById("proSection");
-    if (proSec && !proSec.open) proSec.open = true;
+    const basicSec = document.getElementById("basicSection");
+    if (basicSec && !basicSec.open) basicSec.open = true;
     const sf = document.getElementById("searchFilter");
     if (sf) {
       sf.focus();

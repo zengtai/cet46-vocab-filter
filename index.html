@@ -80,7 +80,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.3.6" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.3.7" />
 </head>
 
 <body data-mobile-view="filters">
@@ -192,6 +192,18 @@
             <span class="active-count-badge" id="basicActiveBadge" hidden>0</span>
           </summary>
           <div class="section-body">
+            <div class="field">
+              <div class="field-head">
+                <label for="searchFilter">关键词搜索</label>
+                <div class="mode-toggle" role="group" aria-label="匹配模式切换">
+                  <button type="button" id="modeLiteralBtn" aria-pressed="true" title="按字母片段字面匹配">普通</button>
+                  <button type="button" id="modeRegexBtn" aria-pressed="false" title="专业模式：使用正则表达式匹配，如 ^un.*tion$">正则</button>
+                </div>
+              </div>
+              <input type="text" id="searchFilter" placeholder="输入词条或字母片段（快捷键 /）" />
+              <div class="field-error" id="keywordError" role="alert" hidden></div>
+            </div>
+
             <div class="field" id="levelField">
               <span class="field-label" id="levelFieldLabel">词表级别（可多选）</span>
               <div class="pill-group" id="levelFilterGroup" role="group" aria-label="级别多选"></div>
@@ -293,29 +305,17 @@
 
         <div class="sidebar-divider"></div>
 
-        <!-- 专业筛选：关键词/正则 + 词缀（默认折叠，LAY-03） -->
+        <!-- 专业筛选：词缀快捷标签（默认折叠，LAY-03） -->
         <details class="filter-section" id="proSection">
           <summary>
             <span class="summary-title">
               <span class="chevron" aria-hidden="true">▾</span>
-              <span>专业筛选（关键词 / 正则 / 词缀）</span>
+              <span>词缀筛选（前缀 / 后缀）</span>
             </span>
             <span class="active-count-badge" id="proActiveBadge" hidden>0</span>
           </summary>
           <div class="section-body">
             <div class="field">
-              <div class="field-head">
-                <label for="searchFilter">关键词匹配模式</label>
-                <div class="mode-toggle" role="group" aria-label="匹配模式切换">
-                  <button type="button" id="modeLiteralBtn" aria-pressed="true">普通</button>
-                  <button type="button" id="modeRegexBtn" aria-pressed="false">正则</button>
-                </div>
-              </div>
-              <input type="text" id="searchFilter" placeholder="输入字母片段或切换正则，如 ^un.*tion$" />
-              <div class="field-error" id="keywordError" role="alert" hidden></div>
-            </div>
-
-            <div class="field pro-field-divider">
               <div class="field-head">
                 <span class="field-label">词缀快捷标签（可多选）</span>
                 <div class="inline-links">
@@ -790,7 +790,7 @@
     </div>
   </aside>
 
-  <script type="module" src="./js/app.js?v=2.3.6"></script>
+  <script type="module" src="./js/app.js?v=2.3.7"></script>
 </body>
 
 </html>
