@@ -127,10 +127,10 @@ body {
   width: 100%;
 }
 
-/* Left Pane: Full-Height Warm Stone Sidebar (300px, Fixed Top & Footer, Scrollable Filter Body) */
+/* Left Pane: Full-Height Warm Stone Sidebar (316px, Fixed Top & Footer, Scrollable Filter Body) */
 .sidebar {
-  flex: 0 0 300px;
-  width: 300px;
+  flex: 0 0 316px;
+  width: 316px;
   background: var(--panel-subtle);
   border-right: 1px solid var(--border);
   padding: 0;
@@ -705,12 +705,22 @@ input[type="file"] {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.summary-title > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .chevron {
   font-size: 0.75rem;
   color: var(--muted);
   display: inline-block;
+  flex-shrink: 0;
   transition: transform 0.15s ease;
 }
 
@@ -725,6 +735,7 @@ details:not([open]) > summary .chevron {
   border-radius: var(--radius-xs);
   background: var(--accent-dim);
   color: var(--accent);
+  flex-shrink: 0;
 }
 
 .active-count-badge[hidden] {
