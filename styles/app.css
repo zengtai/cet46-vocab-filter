@@ -1181,7 +1181,15 @@ details:not([open]) > summary .chevron {
 .word-table td {
   padding: 11px 10px;
   text-align: left;
+  vertical-align: middle;
   border-bottom: 1px solid var(--border);
+}
+
+.cell-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
 }
 
 .word-table th {

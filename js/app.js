@@ -1069,10 +1069,10 @@ function renderPreview() {
       tdLvl.appendChild(lvlTag);
 
       const tdMeta = document.createElement("td");
-      tdMeta.style.display = "flex";
-      tdMeta.style.flexWrap = "wrap";
-      tdMeta.style.gap = "4px";
-      appendMetaTags(tdMeta, w);
+      const metaWrap = document.createElement("div");
+      metaWrap.className = "cell-tags";
+      appendMetaTags(metaWrap, w);
+      tdMeta.appendChild(metaWrap);
 
       tr.append(tdIdx, tdWord, tdPos, tdLen, tdLvl, tdMeta);
       tbody.appendChild(tr);
