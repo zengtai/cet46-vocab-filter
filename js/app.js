@@ -24,7 +24,7 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js";
+} from "./core.js?v=2.0.1";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.0.0";
@@ -2250,8 +2250,6 @@ async function initApp() {
     }
   } catch (err) {
     state.library.status = "error";
-    renderKpis();
-    renderExportControls();
     const isFile = window.location.protocol === "file:";
     showStatus(
       isFile
@@ -2260,6 +2258,8 @@ async function initApp() {
       "error",
       { showRetry: true, showUpload: true }
     );
+    try { renderKpis(); } catch {}
+    try { renderExportControls(); } catch {}
   }
 }
 
