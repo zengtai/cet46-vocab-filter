@@ -31,8 +31,8 @@ for _pkg in ("wordnet", "omw-1.4"):
 
 lemmatizer = WordNetLemmatizer()
 
-VALID_WORD_RE = re.compile(r"^[a-zA-Z\u00C0-\u017F]+(?:[-' ][a-zA-Z\u00C0-\u017F]+)*$")
-VOWEL_WHITELIST = {"bbq", "tv", "cd", "dvd", "id", "pc", "uk", "us", "un", "vip", "dj", "iq", "eq", "mr", "mrs", "ms", "dr", "cv", "ph", "pm"}
+VALID_WORD_RE = re.compile(r"^[a-zA-Z\u00C0-\u017F]+(?:(?:' |[-' .])[a-zA-Z\u00C0-\u017F]+)*\.?$")
+VOWEL_WHITELIST = {"bbq", "tv", "cd", "dvd", "id", "pc", "uk", "us", "un", "vip", "dj", "iq", "eq", "mr", "mrs", "ms", "dr", "cv", "ph", "pm", "cpc", "prc", "tcm"}
 
 POS_MAP = {
     wn.NOUN: "n.",
@@ -237,9 +237,9 @@ def is_valid_word(w: str) -> bool:
     if len(w) == 1 and w_lower not in ("a", "i"):
         return False
     ascii_form = unicodedata.normalize("NFKD", w_lower).encode("ascii", "ignore").decode("ascii")
-    if ascii_form not in VOWEL_WHITELIST and not re.search(r"[aeiouy]", ascii_form):
+    if ascii_form not in VOWEL_WHITELIST and not w.isupper() and not re.search(r"[aeiouy]", ascii_form):
         return False
-    if len(w) > 25:
+    if len(w) > 40:
         return False
     return True
 
