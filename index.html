@@ -64,8 +64,15 @@
   <script>
     (function () {
       try {
-        if (localStorage.getItem("vocab_filter_theme") === "dark") {
+        var themeMode = localStorage.getItem("vocab_filter_theme") === "dark" ? "dark" : "light";
+        if (themeMode === "dark") {
           document.documentElement.setAttribute("data-theme", "dark");
+        }
+        var cachedTokens = JSON.parse(localStorage.getItem("evf_color_tokens_cache_v1") || "null");
+        if (cachedTokens && cachedTokens.mode === themeMode && cachedTokens.tokens) {
+          Object.keys(cachedTokens.tokens).forEach(function (k) {
+            document.documentElement.style.setProperty(k, cachedTokens.tokens[k]);
+          });
         }
         var s = localStorage.getItem("vocab_filter_font_scale");
         if (s === "1" || s === "1.125" || s === "1.25" || s === "1.5") {
@@ -74,7 +81,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.2.0" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.2.1" />
 </head>
 
 <body data-mobile-view="filters">
@@ -86,6 +93,10 @@
       <span class="tag tag-lvl" id="mobileDeckTag">CET-4/6</span>
     </div>
     <div class="mobile-header-actions">
+      <button type="button" class="btn-util" id="mobilePaletteBtn" title="切换配色主题">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        <span>配色</span>
+      </button>
       <button type="button" class="btn-util" id="mobileThemeToggleBtn" title="切换浅色/深色模式">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         <span>深色</span>
@@ -365,6 +376,10 @@
             <button type="button" class="font-btn" data-scale="1.25" title="大号 · 适合 2K 屏 (125%)">超大</button>
             <button type="button" class="font-btn" data-scale="1.5" title="特大 (150%)">特大</button>
           </div>
+          <button type="button" class="btn-util" id="paletteOpenBtn" title="打开配色方案面板（12 套 VS Code 热门主题）">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            <span>配色</span>
+          </button>
           <button type="button" class="btn-util" id="themeToggleBtn" title="切换浅色/深色模式">
             <svg class="icon" id="themeToggleIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
             <span id="themeToggleText">深色模式</span>
@@ -726,7 +741,27 @@
     </div>
   </dialog>
 
-  <script type="module" src="./js/app.js?v=2.2.0"></script>
+  <!-- 悬浮配色方案面板（可拖动 / 最小化，内置 12 套 VS Code 热门明暗主题） -->
+  <aside class="theme-palette-panel" id="themePalettePanel" aria-label="配色方案面板" hidden>
+    <div class="tp-head" title="按住此处拖动面板位置">
+      <span class="tp-title"><span class="tp-grip" aria-hidden="true">⋮⋮</span><span>配色方案</span></span>
+      <div class="tp-head-actions">
+        <button type="button" class="tp-icon-btn" id="tpMinBtn" title="最小化">−</button>
+        <button type="button" class="tp-icon-btn" id="tpCloseBtn" title="关闭" aria-label="关闭配色面板">×</button>
+      </div>
+    </div>
+    <div class="tp-tabs" role="tablist" aria-label="明暗主题分类">
+      <button type="button" class="tp-tab" role="tab" data-tp-tab="light">浅色 Light (6)</button>
+      <button type="button" class="tp-tab" role="tab" data-tp-tab="dark">深色 Dark (6)</button>
+    </div>
+    <div class="tp-list" id="tpList"></div>
+    <div class="tp-foot">
+      <span class="tp-hint">分别记忆浅色与深色偏好</span>
+      <button type="button" class="btn btn-sm" id="tpResetBtn">恢复默认</button>
+    </div>
+  </aside>
+
+  <script type="module" src="./js/app.js?v=2.2.1"></script>
 </body>
 
 </html>

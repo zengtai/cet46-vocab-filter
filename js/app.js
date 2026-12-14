@@ -24,7 +24,8 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.2.0";
+} from "./core.js?v=2.2.1";
+import { initThemeSwitcher } from "./themes.js?v=2.2.1";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.1.0";
@@ -234,6 +235,8 @@ const mobileThemeToggleBtn = document.getElementById("mobileThemeToggleBtn");
 const MOON_PATHS = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
 const SUN_PATHS = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
 
+let themeSwitcherCtrl = null;
+
 function applyTheme(theme) {
   state.ui.theme = theme === "dark" ? "dark" : "light";
   const isDark = state.ui.theme === "dark";
@@ -253,6 +256,7 @@ function applyTheme(theme) {
     if (sp) sp.textContent = isDark ? "浅色" : "深色";
   }
   safeSetLS("vocab_filter_theme", state.ui.theme);
+  if (themeSwitcherCtrl) themeSwitcherCtrl.syncMode(state.ui.theme);
 }
 
 function applyFontScale(scale) {
@@ -2555,6 +2559,14 @@ async function initApp() {
   initSidebarSectionPersistence();
   const saved = loadSavedState();
   applyTheme(saved.ui.theme);
+  themeSwitcherCtrl = initThemeSwitcher({
+    onSelectMode(mode) {
+      if (state.ui.theme !== mode) {
+        applyTheme(mode);
+        persistState();
+      }
+    },
+  });
   applyFontScale(saved.ui.fontScale);
   state.ui.previewMode = saved.ui.previewMode;
 
