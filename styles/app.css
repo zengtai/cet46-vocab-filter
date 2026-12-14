@@ -38,6 +38,13 @@
   --radius-card: 6px;
   --radius-lg: 8px;
   --focus-ring: 0 0 0 2px rgba(9, 105, 218, 0.32);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow-xs: 0 1px 2px rgba(31, 35, 40, 0.05);
+  --shadow-sm: 0 1px 3px rgba(31, 35, 40, 0.06), 0 1px 2px rgba(31, 35, 40, 0.04);
+  --shadow-md: 0 4px 12px rgba(31, 35, 40, 0.08), 0 1px 3px rgba(31, 35, 40, 0.05);
+  --shadow-lg: 0 12px 32px rgba(31, 35, 40, 0.14), 0 2px 6px rgba(31, 35, 40, 0.06);
+  --shadow-primary: 0 1px 2px rgba(9, 105, 218, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 [data-theme="dark"] {
@@ -71,6 +78,11 @@
   --purple-text: #B083F0;
   --tag-gray-bg: rgba(205, 217, 229, 0.09);
   --focus-ring: 0 0 0 2px rgba(83, 155, 245, 0.40);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.46), 0 2px 8px rgba(0, 0, 0, 0.26);
+  --shadow-primary: 0 2px 6px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 *, *::before, *::after {
@@ -100,7 +112,7 @@ body {
   font-size: 0.875rem;
   line-height: 1.5;
   overflow-x: hidden;
-  transition: background-color 0.14s ease, color 0.14s ease;
+  transition: background-color 0.22s var(--ease-out), color 0.22s var(--ease-out);
 }
 
 :focus-visible {
@@ -371,16 +383,23 @@ body {
   font-weight: 500;
   font-family: inherit;
   white-space: nowrap;
-  transition: background-color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
+  box-shadow: var(--shadow-xs);
+  transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out), transform 0.14s var(--ease-snappy), opacity 0.16s ease;
 }
 
 .btn:hover:not(:disabled) {
   background: var(--panel-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.985);
 }
 
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 .btn-sm {
@@ -394,11 +413,13 @@ body {
   border-color: var(--primary);
   color: var(--primary-text);
   font-weight: 500;
+  box-shadow: var(--shadow-primary);
 }
 
 .btn-primary:hover:not(:disabled) {
   background: var(--primary-hover);
   border-color: var(--primary-hover);
+  box-shadow: var(--shadow-md);
 }
 
 .btn.is-copied {
@@ -2654,6 +2675,120 @@ dialog.app-dialog::backdrop {
 .tp-hint {
   font-size: 0.6875rem;
   color: var(--muted);
+}
+
+@keyframes evf-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes evf-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes evf-fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Elevated micro-shadows & graceful easing across cards, pills, panels & modals */
+.kpi-card,
+.overview-box {
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+
+.preset-btn,
+.pill-btn,
+.word-chip,
+.tp-item {
+  box-shadow: var(--shadow-xs);
+  transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out), transform 0.16s var(--ease-out);
+}
+
+.preset-btn:hover,
+.word-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.pill-btn:hover,
+.tp-item:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.pill-btn:active,
+.preset-btn:active,
+.word-chip:active,
+.btn-util:active,
+.tp-item:active {
+  transform: scale(0.985);
+}
+
+.btn-util {
+  transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out), transform 0.14s var(--ease-snappy);
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea,
+.notion-select-trigger {
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+}
+
+.filter-section > summary .chevron,
+.overview-box > summary .chevron {
+  transition: transform 0.22s var(--ease-out);
+}
+
+.filter-section[open] > .section-body,
+.overview-box[open] > .overview-body {
+  animation: evf-fade-slide 0.2s var(--ease-out);
+}
+
+.notion-select-menu,
+.theme-palette-panel,
+.status-banner,
+dialog.app-dialog {
+  box-shadow: var(--shadow-lg);
+}
+
+.notion-select-menu:not([hidden]),
+.theme-palette-panel:not([hidden]) {
+  animation: evf-pop-in 0.18s var(--ease-out);
+}
+
+dialog.app-dialog[open] {
+  animation: evf-dialog-in 0.22s var(--ease-out);
+}
+
+.view-btn {
+  transition: color 0.18s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+
+.word-table tbody tr {
+  transition: background-color 0.15s var(--ease-out);
 }
 
 @media (max-width: 600px) {
