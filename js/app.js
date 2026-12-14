@@ -24,7 +24,7 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.1.4";
+} from "./core.js?v=2.1.5";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.1.0";
@@ -906,7 +906,7 @@ const FREQ_CHIP_LABELS = {
   core: "核心超高频",
   common: "日常常用词",
   medium: "中频进阶词",
-  rare: "低频生僻词",
+  rare: "相对低频",
 };
 
 const SYMBOL_CHIP_LABELS = {
@@ -928,7 +928,7 @@ const SPELLING_CHIP_LABELS = {
 
 const SORT_CHIP_LABELS = {
   freq_desc: "高频优先",
-  freq_asc: "生僻优先",
+  freq_asc: "低频优先",
   len_asc: "短词优先",
   len_desc: "长词优先",
 };
@@ -1172,7 +1172,7 @@ function renderPreview() {
     const lenActive = state.format.sort === "len_asc" || state.format.sort === "len_desc" ? " is-active" : "";
     const freqSort = state.format.sort === "freq_desc" ? "↓" : (state.format.sort === "freq_asc" ? "↑" : "↕");
     const freqActive = state.format.sort === "freq_desc" || state.format.sort === "freq_asc" ? " is-active" : "";
-    thead.innerHTML = `<tr><th>#</th><th>词条</th><th>词性</th><th><button type="button" class="th-sort-btn${lenActive}" data-sort-col="len" title="点击按词长升序/降序切换">长度 <span class="th-sort-arrow">${lenSort}</span></button></th><th>级别</th><th><button type="button" class="th-sort-btn${freqActive}" data-sort-col="freq" title="点击按日常词频高频/生僻切换">标注 <span class="th-sort-arrow">${freqSort}</span></button></th></tr>`;
+    thead.innerHTML = `<tr><th>#</th><th>词条</th><th>词性</th><th><button type="button" class="th-sort-btn${lenActive}" data-sort-col="len" title="点击按词长升序/降序切换">长度 <span class="th-sort-arrow">${lenSort}</span></button></th><th>级别</th><th><button type="button" class="th-sort-btn${freqActive}" data-sort-col="freq" title="点击按日常词频高频/低频切换">标注 <span class="th-sort-arrow">${freqSort}</span></button></th></tr>`;
     table.appendChild(thead);
 
     const tbody = document.createElement("tbody");
@@ -1267,7 +1267,7 @@ function appendMetaTags(parent, w) {
     const f = document.createElement("span");
     f.className = `tag tag-${w.freq_tier}`;
     f.title = `日常词频 Zipf: ${w.zipf !== null ? w.zipf.toFixed(2) : "—"}`;
-    f.textContent = w.freq_tier === "core" ? "高频" : "生僻";
+    f.textContent = w.freq_tier === "core" ? "高频" : "低频";
     parent.appendChild(f);
   }
   if (w.is_us_uk) {
@@ -2002,7 +2002,7 @@ function csvCell(val) {
   return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-const FREQ_CSV_LABELS = { core: "核心高频", common: "日常常用", medium: "中频", rare: "生僻" };
+const FREQ_CSV_LABELS = { core: "核心高频", common: "日常常用", medium: "中频", rare: "相对低频" };
 
 function handleDownloadCsv() {
   if (!state.derived.valid || !state.derived.ordered.length) return;

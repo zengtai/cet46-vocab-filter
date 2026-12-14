@@ -74,7 +74,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.1.4" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.1.5" />
 </head>
 
 <body data-mobile-view="filters">
@@ -197,7 +197,7 @@
               <div class="pill-group" id="freqFilterGroup" role="group" aria-label="日常使用频次">
                 <button type="button" class="pill-btn freq-pill" data-freq="PRACTICAL" aria-pressed="false" title="基于英文语料词元聚合频次：核心 + 常用词（Zipf ≥ 4.0）">高频实用 <span class="cnt">—</span></button>
                 <button type="button" class="pill-btn freq-pill" data-freq="medium" aria-pressed="false" title="基于英文语料词元聚合频次：中频进阶词（Zipf 3.0–4.0）">中频 <span class="cnt">—</span></button>
-                <button type="button" class="pill-btn freq-pill" data-freq="rare" aria-pressed="false" title="基于英文语料词元聚合频次：低频 / 生僻词（Zipf < 3.0）">生僻 <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn freq-pill" data-freq="rare" aria-pressed="false" title="基于英文语料词元聚合频次：相对低频词（Zipf < 3.0）">低频 <span class="cnt">—</span></button>
               </div>
             </div>
 
@@ -453,7 +453,7 @@
               <select id="sortOrder" aria-label="排序方式">
                 <option value="default">排序 · 默认基准</option>
                 <option value="freq_desc">排序 · 高频优先 ↓</option>
-                <option value="freq_asc">排序 · 生僻优先 ↑</option>
+                <option value="freq_asc">排序 · 低频优先 ↑</option>
                 <option value="len_asc">排序 · 短词优先 ↑</option>
                 <option value="len_desc">排序 · 长词优先 ↓</option>
               </select>
@@ -726,7 +726,7 @@
     </div>
   </dialog>
 
-  <script type="module" src="./js/app.js?v=2.1.4"></script>
+  <script type="module" src="./js/app.js?v=2.1.5"></script>
 </body>
 
 </html>
