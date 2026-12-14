@@ -1662,18 +1662,59 @@ document.getElementById("nextPageBtn").onclick = () => {
 };
 
 // ===== Copy & Download (EXP-05 / QA-10) =====
-async function handleCopy() {
+const COPIED_CHECK_PATHS = '<polyline points="20 6 9 17 4 12"/>';
+const buttonFlashTimers = new WeakMap();
+
+function flashButtonCopied(btn, copiedText = "已复制", durationMs = 1800) {
+  if (!btn) return;
+  const prevTimer = buttonFlashTimers.get(btn);
+  if (prevTimer) clearTimeout(prevTimer);
+
+  const svg = btn.querySelector("svg");
+  const span = btn.querySelector("span");
+  if (!btn.dataset.origIcon && svg) btn.dataset.origIcon = svg.innerHTML;
+  if (!btn.dataset.origLabel && span) btn.dataset.origLabel = span.textContent;
+
+  const origWidth = btn.getBoundingClientRect().width;
+  if (origWidth > 0) btn.style.minWidth = `${Math.ceil(origWidth)}px`;
+  btn.classList.add("is-copied");
+  if (svg) svg.innerHTML = COPIED_CHECK_PATHS;
+  if (span) span.textContent = copiedText;
+
+  const timer = setTimeout(() => {
+    btn.classList.remove("is-copied");
+    btn.style.minWidth = "";
+    if (svg && btn.dataset.origIcon) svg.innerHTML = btn.dataset.origIcon;
+    if (span) {
+      if (btn.id === "copyBtn") {
+        const cnt = state.derived.ordered.length;
+        span.textContent = cnt > 0 ? `复制词表 (${cnt.toLocaleString()})` : "复制词表";
+      } else if (btn.dataset.origLabel) {
+        span.textContent = btn.dataset.origLabel;
+      }
+    }
+    delete btn.dataset.origIcon;
+    delete btn.dataset.origLabel;
+    buttonFlashTimers.delete(btn);
+  }, durationMs);
+  buttonFlashTimers.set(btn, timer);
+}
+
+async function handleCopy(e) {
   if (!state.derived.valid || !state.derived.serialized) return;
+  const triggerBtn = e?.currentTarget || document.getElementById("copyBtn");
   try {
     if (!navigator.clipboard || !navigator.clipboard.writeText) {
       throw new Error("当前环境不支持剪贴板 API");
     }
     await navigator.clipboard.writeText(state.derived.serialized);
+    flashButtonCopied(triggerBtn, "已复制", 1800);
     const phraseCnt = state.format.separator === "space"
       ? state.derived.ordered.filter((w) => w.word.includes(" ")).length
       : 0;
-    const extra = phraseCnt > 0 ? `（含 ${phraseCnt} 个空格短语，如需避免拆词可在「复制预览」切换行）` : "";
-    showStatus(`已复制 ${state.derived.ordered.length.toLocaleString()} 个词汇到剪贴板${extra}`, "success", { autoHideMs: phraseCnt > 0 ? 4000 : 2500 });
+    if (phraseCnt > 0) {
+      showStatus(`已复制（含 ${phraseCnt} 个空格短语，如需避免拆词可在「复制预览」切换行）`, "warn", { autoHideMs: 3600 });
+    }
   } catch {
     // Strictly do NOT claim success on failure; switch to plain-text view for manual copy (QA-10)
     state.ui.previewMode = "text";
@@ -1709,12 +1750,12 @@ document.getElementById("downloadBtn").onclick = handleDownload;
 document.getElementById("mobileDownloadBtn").onclick = handleDownload;
 
 // ===== Share Link & Custom Schemes Manager (P2 SAV-02) =====
-document.getElementById("shareLinkBtn").onclick = async () => {
+document.getElementById("shareLinkBtn").onclick = async (e) => {
   const qs = encodeShareParams(state.library.id, state.filter, state.sample, state.format, APP_VERSION);
   const shareUrl = `${window.location.origin}${window.location.pathname}?${qs}`;
   try {
     await navigator.clipboard.writeText(shareUrl);
-    showStatus("分享链接已复制到剪贴板（含筛选条件与随机种子）", "success", { autoHideMs: 3000 });
+    flashButtonCopied(e.currentTarget, "已复制链接", 1800);
   } catch {
     window.prompt("请复制下方分享链接：", shareUrl);
   }
@@ -1932,11 +1973,11 @@ document.getElementById("feedbackOpenBtn").onclick = () => {
 document.getElementById("feedbackCloseBtn").onclick = () => feedbackDialog.close();
 feedbackDialog.addEventListener("click", (e) => { if (e.target === feedbackDialog) feedbackDialog.close(); });
 
-document.getElementById("fbCopyBtn").onclick = async () => {
+document.getElementById("fbCopyBtn").onclick = async (e) => {
   const { title, body } = buildFeedbackPayload();
   try {
     await navigator.clipboard.writeText(`${title}\n\n${body}`);
-    showStatus("已复制反馈内容", "success", { autoHideMs: 2000 });
+    flashButtonCopied(e.currentTarget, "已复制", 1800);
   } catch {
     showStatus("复制失败，请手动复制", "error");
   }

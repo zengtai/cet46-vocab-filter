@@ -361,6 +361,18 @@ body {
   border-color: var(--primary-hover);
 }
 
+.btn.is-copied {
+  background: var(--success-bg);
+  border-color: color-mix(in srgb, var(--success-text) 35%, transparent);
+  color: var(--success-text);
+}
+
+.btn-primary.is-copied {
+  background: var(--success-text);
+  border-color: var(--success-text);
+  color: #FFFFFF;
+}
+
 .btn-danger-outline {
   background: transparent;
   color: var(--danger-text);
