@@ -989,12 +989,13 @@ details:not([open]) > summary .chevron {
   font-weight: 500;
 }
 
-/* ===== Active Filters Strip (Borderless Inline + Hover-Reveal Clear All on Desktop) ===== */
+/* ===== Active Filters Strip (Fixed Min-Height = Zero Jump + Hover-Reveal Clear All) ===== */
 .active-filters-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 14px;
+  min-height: 36px;
   padding: 4px 0;
 }
 
