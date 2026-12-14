@@ -24,12 +24,12 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.3.2";
-import { initThemeSwitcher } from "./themes.js?v=2.3.2";
+} from "./core.js?v=2.3.3";
+import { initThemeSwitcher } from "./themes.js?v=2.3.3";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.1.0";
-const DATA_VERSION = "2.3.2";
+const DATA_VERSION = "2.3.3";
 const STORAGE_KEY = "evf_state_v2";
 const SCHEMES_KEY = "evf_schemes_v2";
 const SECTIONS_KEY = "evf_sections_v2";
@@ -1256,7 +1256,7 @@ function renderPreview() {
     table.className = "word-table";
     const colgroup = document.createElement("colgroup");
     colgroup.innerHTML = isIrrDeck
-      ? '<col style="width:54px"><col style="width:18%"><col style="width:27%"><col style="width:72px"><col style="width:80px"><col>'
+      ? '<col style="width:48px"><col style="width:16%"><col style="width:19%"><col style="width:19%"><col style="width:74px"><col>'
       : '<col style="width:58px"><col style="width:30%"><col style="width:18%"><col style="width:76px"><col style="width:94px"><col>';
     table.appendChild(colgroup);
     const thead = document.createElement("thead");
@@ -1264,11 +1264,11 @@ function renderPreview() {
     const lenActive = state.format.sort === "len_asc" || state.format.sort === "len_desc" ? " is-active" : "";
     const freqSort = state.format.sort === "freq_desc" ? "↓" : (state.format.sort === "freq_asc" ? "↑" : "↕");
     const freqActive = state.format.sort === "freq_desc" || state.format.sort === "freq_asc" ? " is-active" : "";
-    const col2Title = isIrrDeck ? "原形" : "词条";
-    const col3Title = isIrrDeck ? "过去式 / 过去分词" : "词性";
-    const col5Title = isIrrDeck ? "规律" : "级别";
-    const col6Title = isIrrDeck ? "收录词库与标注" : "标注";
-    thead.innerHTML = `<tr><th>#</th><th>${col2Title}</th><th>${col3Title}</th><th><button type="button" class="th-sort-btn${lenActive}" data-sort-col="len" title="点击按词长升序/降序切换">长度 <span class="th-sort-arrow">${lenSort}</span></button></th><th>${col5Title}</th><th><button type="button" class="th-sort-btn${freqActive}" data-sort-col="freq" title="点击按日常词频高频/低频切换">${col6Title} <span class="th-sort-arrow">${freqSort}</span></button></th></tr>`;
+    if (isIrrDeck) {
+      thead.innerHTML = `<tr><th>#</th><th>原形</th><th>过去式</th><th>过去分词</th><th>规律</th><th><button type="button" class="th-sort-btn${freqActive}" data-sort-col="freq" title="点击按日常词频高频/低频切换">收录词库与标注 <span class="th-sort-arrow">${freqSort}</span></button></th></tr>`;
+    } else {
+      thead.innerHTML = `<tr><th>#</th><th>词条</th><th>词性</th><th><button type="button" class="th-sort-btn${lenActive}" data-sort-col="len" title="点击按词长升序/降序切换">长度 <span class="th-sort-arrow">${lenSort}</span></button></th><th>级别</th><th><button type="button" class="th-sort-btn${freqActive}" data-sort-col="freq" title="点击按日常词频高频/低频切换">标注 <span class="th-sort-arrow">${freqSort}</span></button></th></tr>`;
+    }
     table.appendChild(thead);
 
     const tbody = document.createElement("tbody");
@@ -1287,12 +1287,19 @@ function renderPreview() {
       tdWord.textContent = w.word;
 
       const tdCol3 = document.createElement("td");
+      const tdCol4 = document.createElement("td");
       if (isIrrDeck) {
-        const span = document.createElement("span");
-        span.className = "irr-forms-cell";
-        span.textContent = `${w.irr_past} / ${w.irr_pp}`;
-        span.title = `${w.word} → ${w.irr_past} → ${w.irr_pp}`;
-        tdCol3.appendChild(span);
+        const spPast = document.createElement("span");
+        spPast.className = "irr-forms-cell";
+        spPast.textContent = w.irr_past || "—";
+        spPast.title = `过去式：${w.irr_past || "—"}`;
+        tdCol3.appendChild(spPast);
+
+        const spPp = document.createElement("span");
+        spPp.className = "irr-forms-cell";
+        spPp.textContent = w.irr_pp || "—";
+        spPp.title = `过去分词：${w.irr_pp || "—"}`;
+        tdCol4.appendChild(spPp);
       } else {
         w.pos.forEach((p) => {
           const t = document.createElement("span");
@@ -1301,10 +1308,8 @@ function renderPreview() {
           t.style.marginRight = "4px";
           tdCol3.appendChild(t);
         });
+        tdCol4.textContent = String(w.length);
       }
-
-      const tdLen = document.createElement("td");
-      tdLen.textContent = String(w.length);
 
       const tdLvl = document.createElement("td");
       const lvlTag = document.createElement("span");
@@ -1329,7 +1334,7 @@ function renderPreview() {
       if (tagTexts.length) metaWrap.title = tagTexts.join(" · ");
       tdMeta.appendChild(metaWrap);
 
-      tr.append(tdIdx, tdWord, tdCol3, tdLen, tdLvl, tdMeta);
+      tr.append(tdIdx, tdWord, tdCol3, tdCol4, tdLvl, tdMeta);
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);
