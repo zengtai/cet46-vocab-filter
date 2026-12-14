@@ -229,10 +229,17 @@ def classify_pattern(base: str, past: str, pp: str) -> str:
     return "ABC"
 
 
+MODAL_VERBS = {"can", "may", "must", "shall", "will"}
+
+
 def assign_irregular_verbs(records) -> None:
     for rec in records:
-        key = (rec.get("word") or "").lower().strip()
-        if key in IRREGULAR_VERBS:
+        raw_word = (rec.get("word") or "").strip()
+        key = raw_word.lower()
+        pos_list = rec.get("pos") or []
+        # 严格门禁：仅对具备动词词性（或小写情态动词）的词条打标，避免把五月 May、春天 spring、潮湿 wet 等名词/形容词误标为不规则动词
+        is_verb_entry = ("v." in pos_list) or (raw_word in MODAL_VERBS)
+        if key in IRREGULAR_VERBS and is_verb_entry and raw_word != "May":
             past, pp = IRREGULAR_VERBS[key]
             rec["is_irregular"] = True
             rec["irr_past"] = past
