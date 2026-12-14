@@ -5,13 +5,13 @@
 - **Live Web App (GitHub Pages)**: https://zengtai.github.io/english-vocab-filter/
 - **Source Repository**: https://github.com/zengtai/english-vocab-filter
 - **Issue Tracker / Feedback**: https://github.com/zengtai/english-vocab-filter/issues
-- **Version**: v2.3.0
+- **Version**: v2.3.1
 
 ## Built-in Vocabulary Decks (`vocab/manifest.json`)
 
 ### 中国大陆教育大纲
 1. **2022 Compulsory Education English Curriculum (`?deck=compulsory2022`)**: **1,806 words** (`二级` Elementary: 520 + `三级` Junior High incremental: 1,125 + `附表拓展` Appendix: 161; learner-level POS aligned with CEFR-J & Oxford).
-2. **CET-4 / CET-6 (`?deck=cet46`)**: **8,006 words** (`CET-4`: 6,290 + `CET-6` incremental: 1,716; expanded from 5,377 syllabus headword rows with full typo/glued-phrase audit).
+2. **CET-4 / CET-6 (`?deck=cet46`)**: **8,006 words** (`CET-4`: 6,290 + `CET-6` incremental: 1,716; expanded from 5,377 syllabus headword rows with full typo/glued-phrase audit and Oxford/CEFR-J learner-level POS tightening).
 
 ### 国际通用分级词表
 3. **Oxford 3000 & 5000 — British English (`?deck=oxford5000_uk`)**: **4,952 words** (`A1`: 899, `A2`: 793, `B1`: 690, `B2`: 1,296, `C1`: 1,274; Oxford 3000 core: 2,980 + 5000 extra: 1,972).

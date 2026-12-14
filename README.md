@@ -68,7 +68,7 @@ english-vocab-filter/
 │   └── build_from_list.py      # 通用新词库一键构建脚本（支持 CSV / TSV / TXT）
 ├── build_cet46_pipeline.py     # CET-4/6 源 PDF 专用解析管线
 ├── data/                       # 辅助导出产物（一行一词 txt / full json / csv）
-├── DATA_AUDIT_REPORT.md        # 8,006 词全量清洗审计报告
+├── DATA_AUDIT_REPORT.md        # 全 6 套内置词库清洗与数据审计报告
 ├── robots.txt / sitemap.xml / llms.txt  # SEO & GEO 配套文件
 ├── requirements.txt            # Python 依赖（pymupdf<2, nltk, wordfreq）
 ├── README.md                   # 项目说明与扩展指南
@@ -99,22 +99,22 @@ python3 -m venv .venv
 .venv/bin/python3 build_cet46_pipeline.py
 ```
 
-### 3. 扩展接入新词库（如 Oxford 3000/5000、TEM-4/8、IELTS、TOEFL）
+### 3. 扩展接入新词库（如 TEM-4/8、IELTS、TOEFL）
 
 只需准备一份 `CSV` / `TSV` / `TXT` 词表（表头含 `word`、`level`），运行一条命令即可自动完成词频、词性、场景主题与英美拼写增强，并自动注册到 `vocab/manifest.json`（无需修改前端代码）：
 
 ```bash
 .venv/bin/python3 pipeline/build_from_list.py \
-  --id oxford5000 \
-  --name "Oxford 3000 / 5000" \
-  --short-name "Oxford 5000" \
-  --badge "CEFR A1–C1" \
-  --source "Oxford University Press" \
-  --input raw_oxford5000.csv \
-  --levels A1,A2,B1,B2,C1
+  --id ielts \
+  --name "IELTS 核心词汇" \
+  --short-name "IELTS" \
+  --badge "雅思核心" \
+  --source "IELTS Wordlist" \
+  --input raw_ielts.csv \
+  --levels Core,Band7,Band8
 ```
 
-访问时支持通过 URL 参数直达指定词库，例如 `?deck=oxford5000`。
+访问时支持通过 URL 参数直达指定词库，例如 `?deck=ielts`。
 
 ---
 
@@ -124,7 +124,7 @@ python3 -m venv .venv
    ```bash
    git init
    git add .
-   git commit -m "feat: release v1.3.0 of English Vocab Filter"
+   git commit -m "feat: deploy English Vocab Filter"
    git branch -M main
    git remote add origin https://github.com/zengtai/english-vocab-filter.git
    git push -u origin main
@@ -136,6 +136,6 @@ python3 -m venv .venv
 
 ## 词库质量与免责声明
 
-- **数据来源**：《全国大学英语四、六级考试大纲（2016年修订版）》词表（正文实录 5,377 行主词头，展开派生词与变体并纠偏 7 处原表印刷/机械展开错拼后总计 **8,006 词**）。
-- **词性与主题**：由 NLTK WordNet 自动映射生成，部分虚词或一词多义词仅供参考。
+- **数据来源**：涵盖《义务教育英语课程标准（2022年版）》附录 3（1,806 词）、《全国大学英语四、六级考试大纲（2016年修订版）》（8,006 词）、牛津官方 Oxford 3000 & 5000 英美双版（各 4,952 词）、东京外国语大学 CEFR-J Wordlist Ver1.6（7,027 词）及英语不规则动词专项（201 词），全量清洗与核查记录详见 [DATA_AUDIT_REPORT.md](./DATA_AUDIT_REPORT.md)。
+- **词性与主题**：Oxford 与 CEFR-J 保留原表官方词性；2022 义务教育新课标与 CET-4/6 原表未列词性，已优先按 Oxford 5000 / CEFR-J 官方学习者词性收口（未覆盖词回退 NLTK WordNet）；15 场景主题基于 WordNet SemCor 主义项门禁聚类，仅供参考。
 - **纠错反馈**：如发现任何词条拼写、分级或标注问题，欢迎点击页面右上角 **「🐛 反馈/报错」** 或直接提交 [GitHub Issue](https://github.com/zengtai/english-vocab-filter/issues/new)。

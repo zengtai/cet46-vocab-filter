@@ -1,12 +1,19 @@
 # English Vocab Filter（英语词库多维筛选器）— 项目工程文档
 
-> **文档状态：** 线上发布定稿（v1.3.0）  
+> **文档状态：** 线上发布定稿（`v2.3.1`）  
 > **项目仓库：** https://github.com/zengtai/english-vocab-filter  
 > **线上地址（GitHub Pages）：** https://zengtai.github.io/english-vocab-filter/  
-> **内置词库清单（`vocab/manifest.json`）：**
-> - `vocab/cet46.json`：CET-4/6（2016修订版，**8,006** 词：CET-4 **6,290** + CET-6 增量 **1,716**）
-> - `vocab/oxford5000_uk.json`：Oxford 3000 & 5000 英式 BrE（**4,952** 词：CEFR `A1–C1`）
-> - `vocab/oxford5000_us.json`：American Oxford 3000 & 5000 美式 AmE（**4,952** 词：CEFR `A1–C1`）
+> **全量数据审计报告（单一权威数据源）：** [DATA_AUDIT_REPORT.md](./DATA_AUDIT_REPORT.md)  
+> **内置 6 大分组词库清单（`vocab/manifest.json`）：**
+> - **中国大陆教育大纲**
+>   - `vocab/compulsory2022.json`：义务教育英语新课标（2022 年版，**1,806** 词：`二级` 520 + `三级` 1,125 + `附表拓展` 161）
+>   - `vocab/cet46.json`：大学英语四、六级（2016 修订版，**8,006** 词：`CET-4` 6,290 + `CET-6` 增量 1,716）
+> - **国际通用分级词表**
+>   - `vocab/oxford5000_uk.json`：Oxford 3000 & 5000 英式 BrE（**4,952** 词：CEFR `A1–C1`）
+>   - `vocab/oxford5000_us.json`：American Oxford 3000 & 5000 美式 AmE（**4,952** 词：CEFR `A1–C1`）
+>   - `vocab/cefr_j.json`：CEFR-J Wordlist Ver1.6（**7,027** 词：CEFR `A1–B2`）
+> - **语法专题词库**
+>   - `vocab/irregular_verbs.json`：英语不规则动词专项（**201** 词：`AAA` 30 / `ABB` 88 / `ABA` 4 / `ABC` 79）
 
 ---
 
@@ -14,139 +21,92 @@
 
 ### 1.1 项目背景与定位
 
-为英语学习者及键盘盲打训练（如 Monkeytype 自定义词库导入）提供一个**高准确度、全量覆盖、支持多维交叉筛选与自定义符号处理**的大学英语四六级在线词汇筛选工具。
+为英语学习者、教学出题以及键盘盲打训练（如 Monkeytype 自定义词库导入）提供一个**高准确度、多词库覆盖、支持多维交叉筛选与灵活导出**的纯静态在线英语词汇工作台。
 
-项目以官方公开考试大纲与权威分级词表 PDF 为唯一可信数据源，通过自动化数据清洗与通用语义增强管线（`pipeline/enricher.py`）生成结构化词库 JSON（`vocab/*.json`）与词库注册清单（`vocab/manifest.json`），最终以纯静态 Web 应用形态部署上线，零后端依赖、按需加载、首屏秒开。
+项目以官方公开考试大纲与权威分级词表 PDF/Excel 为可信数据源，通过自动化数据清洗与通用语义增强管线（`pipeline/enricher.py`、`pipeline/irregular_verbs.py`）生成结构化词库 JSON（`vocab/*.json`）与分组词库清单（`vocab/manifest.json`），最终以纯静态 HTML/CSS/ES Modules 形态部署上线，零后端依赖、按需加载、首屏秒开。
 
 ### 1.2 核心功能特性
 
-- **级别精准切换：** 支持 `CET-4`（6,294 词）、`CET-6`（1,718 个六级增量词）及全量词库（8,012 词）筛选。
-- **多维实时交叉过滤：**
-  - 首字母索引（`A–Z` 快捷定位）
-  - 词长筛选（按字母数量范围精确筛选）
-  - 词性筛选（`n.` / `v.` / `adj.` / `adv.` / `other`，选项内动态显示匹配词数）
-  - 主题筛选（基于 WordNet 语义域聚类，选项内动态显示匹配词数）
-  - 词缀筛选（常用前缀/后缀分组检索）
-- **特殊符号与重音词条自定义策略（前端可配置）：**
-  - `保留原词`：完整保留连字符复合词（如 `air-conditioning`）、撇号词（如 `o'clock`）、外来借词短语（`coup d'état`）及重音词（`cliché`、`résumé`）。
-  - `过滤含符号词`：剔除所有包含 `-`、`'`、空格或非 ASCII 重音字符的词条，输出纯英文字母词表。
-  - `剥离符号`：去除词中连字符/撇号并还原重音字母为 ASCII，自动与现有词表去重合并，专为纯字母高速盲打设计。
-- **多格式导出与复习辅助：** 支持一键复制空格/换行分隔文本（直连 Monkeytype Custom 词库格式）、下载 `.txt` 文件、按组分页复习（如每组 100 词）、随机定量抽样以及“全部转小写（免按 Shift）”开关。
+- **6 大分组词库按需切换**：通过 `vocab/manifest.json` 插件化注册与 `?deck=` URL 路由支持在 6 套词库间无缝切换，前端自动按词库特性适配专属筛选项与快捷方案。
+- **零位移直出胶囊与分级筛选**：
+  - 基础筛选：级别、词性（`n.` / `v.` / `adj.` / `adv.` / `other`）、日常使用频次（`wordfreq` 词元聚合 Zipf：`高频 / 中频 / 低频`）、关键词匹配、单词长度范围、不规则动词按所属大纲交叉筛选；
+  - 进阶筛选：首字母（`A–Z`）、15 个拼音排序场景主题、词缀快捷标签（支持 `常用 / A–Z` 排序切换）；
+  - 专业筛选与打字练习专项：词条形态、特殊符号策略（`保留原词 / 过滤含符号词 / 剥离符号`）、英美拼写 4 层语法分化与美/英体系偏好、正则匹配、以及独立提级的打字练习专项（左手/右手/基准行/交替敲击等）。
+- **不规则动词专项三态导出**：独立收录 201 词并标注跨词库归属（2022 新课标 / CET-4/6 / Oxford 5000 / CEFR-J）；表格独立展示「过去式 / 过去分词」双列；复制预览支持原形 / 过去式 / 过去分词多选组合、自动省略重复的对照排版与美式/英式/全部变体偏好。
+- **三视图首屏自适应与多格式导出**：提供 `词汇详情`、`词卡浏览` 与右置 `复制预览` 三视图，自动适配主流 PC 首屏可视高度；支持点击词条即复制、表格列头排序、右下角页码跳转、快捷键（`← / →`、` / `）、一键复制、防重名 `.txt` 下载、Excel 兼容 UTF-8 BOM `.csv` 导出及带随机种子的分享链接。
+- **12 套 VS Code 热门主题**：默认采用 **GitHub Primer Light / GitHub Dark Dimmed**，内置可拖动/最小化的配色悬浮面板（6 浅 + 6 深，明暗独立记忆、首屏防闪烁）。
 
-### 1.3 与官方纸质/PDF大纲的差异说明（面向最终用户公示）
+### 1.3 与官方大纲/词表的口径说明（面向用户公示）
 
-1. **词条统计口径差异（包含派生词与英美变体）：**  
-   官方大纲按核心词头（Headwords，共提取出 **5,377** 个独立主词头，其中四级 4,114 个、六级 1,263 个）统计；本工具已将大纲词条中括号、斜杠附带的常见派生词与英美拼写变体（例如 `act(or)` 展开为 `act` 与 `actor`、`colo(u)r` 展开为 `color` 与 `colour`）拆分为独立词条，总词量扩展至 **7,930 词**，更贴合真实阅读与拼写练习场景。
-2. **六级词汇去重口径：**  
-   凡在四级大纲中已收录的词汇（含派生词），在六级词表中均已去重剔除；本工具中的 `CET-6`（1,708 词）严格代表**六级新增增量词汇**，而非四六级合集。
-3. **特殊符号与外来借词兼容：**  
-   原表中的连字符复合词、撇号词、借词短语及重音外来词均已完整保留，用户可通过筛选器按需选择“保留原词 / 过滤含符号词 / 剥离符号”。
-4. **词性与主题标签来源：**  
-   原始大纲仅包含拼写与分级，不含语义主题分类；页面内的词性（POS）与主题（Topic）标签由 NLTK WordNet 词典自动映射生成，部分一词多义词可能仅覆盖其主要义项，仅供参考。
+1. **CET-4/6 派生词展开与六级增量去重**：
+   官方 2016 大纲正文实录 **5,377** 行主词头（四级 4,114 / 六级 1,263）；本工具展开同行派生词与括号/斜杠英美变体并纠偏 7 处原表错拼与 7 处空格粘连，净得 **8,006 词**（`CET-4` **6,290** + `CET-6` 增量 **1,716**）。凡四级已收录词条在六级中严格去重，同时支持一键切换「仅看主词头」。
+2. **学习者教学词性收口**：
+   Oxford 5000 与 CEFR-J 完整保留官方词性；2022 义务教育新课标与 CET-4/6 原表未列词性，管线已优先采用 **Oxford 5000 / CEFR-J** 官方学习者词性收口（未覆盖词回退 WordNet），清除 WordNet 成人词典引入的极罕见/冷门动词义项（如把 `dog`、`father`、`school`、`table` 标为 `v.`）。
+3. **词元聚合 Zipf 词频**：
+   采用 `wordfreq` 词元聚合 Zipf（按词性合并原形、英美变体及复数/时态/分词/比较级线性概率后再换算 Zipf），避免 `firework/fireworks` 等词因单复数拆分被误判为低频。
+4. **特殊符号与重音词条保留**：
+   各词库忠实保留原表合法连字符、撇号、空格短语及重音词（如 `ice-cream`、`ice cream`、`o'clock`、`coup d'état`、`résumé`、`a.m.`、`p.m.`），由前端提供「保留 / 过滤 / 剥离」三档开关按需处理。
 
 ---
 
 ## 2. 数据处理管线架构（Data Pipeline）
 
 ```text
-[词汇表－cet46_unlocked.pdf]
-       │
-       ▼ (1. 坐标聚类与 PDF 字体编码修复: extract_page_rows & to_halfwidth)
-       │    - 重组第 101–130 页右侧派生词列的竖排单字母堆叠
-       │    - 归并孤立成行的六级标记 '★' 至对应主词头行
-       │    - 修复私有区编码 \U001001b3 -> ' (o'clock, coup d'état)
-       │    - 修复小写字母间误映射的 'G' -> '-' (21 个连字符复合词)
-       ▼
-[原始结构化词条流: 7,888 条 / 5,377 主词头]
-       │
-       ▼ (2. 大纲特殊排版展开: expand_cell_variants)
-       │    - 借词短语保护: coup(d'état) -> coup d'état
-       │    - 统一括号缀合展开 (79 组): colo(u)r -> color, colour; exam(ination) -> exam, examination
-       │    - 多词/斜杠变体拆分 (130 组): airplane/aeroplane -> airplane, aeroplane
-       │    - 拦截后缀残片 (15 类): Ger, Gyse, Gise, Gsation, sing 等
-       ▼
-[标准化独立候选词]
-       │
-       ▼ (3. 合法性校验与跨级去重: is_valid_word)
-       │    - 字符集校验（含拉丁重音字母）+ 缩写白名单（BBQ/TV 等）+ 长度上限（<=22）
-       │    - 跨级去重（CET-4 优先级高于 CET-6）
-       ▼
-[WordNet 语义增强: lookup_pos_and_topics]
-       │    - 原词 / 词形还原 / 复合词下划线拆分回退查询词性与 Top-3 主题
-       │    - 写入 has_symbol 与 is_headword 布尔标记
-       ▼
-[vocab/cet46.json (8,006 词) + vocab/oxford5000_*.json] ──► [vocab/manifest.json] ──► [纯静态前端多词库筛选页 (index.html)]
+[官方源表: 2022新课标 Excel / CET-4/6 PDF / Oxford 4份PDF / CEFR-J Excel / 不规则动词权威表]
+        │
+        ▼ (1. 专用解析与源表纠偏)
+        │    - build_cet46_pipeline.py : 坐标聚类重组、'G'->'-'与私有区编码修复、7处错拼纠偏、7处空格粘连还原
+        │    - build_oxford.py         : 折行词性合并、同形序号剥离、最早 CEFR 级别去重
+        │    - build_cefrj.py          : ALL_sep 拆分表解析、称谓与 a.m./p.m. 规范化、仅剔除 4 条非词/含数字项
+        │    - build_compulsory2022.py : 主表+附表解析、OCR笔误修复、斜杠/括号展开
+        │    - build_irregular_deck.py : 201 词 AAA/ABB/ABA/ABC 规律分型 + 跨词库归属交叉标注
+        ▼
+[通用增强引擎: pipeline/enricher.py + pipeline/irregular_verbs.py]
+        │    - 词性收口（官方词性 / 学习者词性优先 + WordNet 回退）
+        │    - 词元聚合 Zipf 日常词频（core / common / medium / rare）
+        │    - SemCor 主义项门禁 15 场景主题分类
+        │    - 英美拼写 4 层分类（spelling / style / semantic / grammar）
+        │    - 严格动词词性门禁不规则动词三态标注
+        ▼
+[vocab/*.json (6 套词库)] ──► [vocab/manifest.json] ──► [纯静态前端工作台 (index.html + js/ + styles/)]
 ```
 
 ---
 
 ## 3. 变更与架构决策记录（Changelog & ADR）
 
-| 版本 / 阶段                       | 变更内容                                                                                                              | 变更原因与发现的问题                                                                                                                                                                                                                                                                     | 最终决策（ADR）                                                                                                                                                                                                                                              |
-| :-------------------------------- | :-------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **v0.1 (初始提取)**               | 编写 `parse_cet46_final.py` 按坐标解析解锁版 PDF 文本。                                                               | 原始 PDF 存在排版特殊性：第 101–130 页右侧派生词存在竖排单字母堆叠，部分六级 `★` 标记孤立成行。                                                                                                                                                                                          | 采用坐标聚类重组竖排单字母，并将孤立 `★` 向下归并；提取出 5,377 主词头与 7,888 全量词条，确立原始基准。                                                                                                                                                      |
-| **v0.2 (语义增强)**               | 引入 NLTK WordNet 编写 `enrich_for_monkeytype.py`，生成首版 `cet46_enriched.json`（7,760 词）。                       | 前端需要类似 EVP 的词性与主题多维筛选；Windows 代理环境下 NLTK 下载触发 `pathsec` 拦截。                                                                                                                                                                                                 | 在脚本头部注入 `NLTK_ALLOW_PROXIED_URLOPEN=1`；结合词形还原（Lemmatization）与复合词拆分回退提升 WordNet 命中率。                                                                                                                                            |
-| **v0.3 (前端交互升级)**           | 增加浅色模式、动态计数下拉框、扩充词缀分组筛选及 `.alpha-btn` 字体优化。                                              | 深色模式长时间练习易视觉疲劳；用户在筛选前无法预知各分类下的可用词量。                                                                                                                                                                                                                   | 新增浅色主题切换；在下拉菜单选项中动态渲染实时匹配词数；优化首字母按钮字体对比度。                                                                                                                                                                           |
-| **v0.4 (特殊字符审计与溯源重构)** | 重构 `build_cet46_pipeline.py`，直接从解锁 PDF 溯源提取并修复字体映射与括号展开逻辑；将特殊符号处理下放为前端可选项。 | 审计旧版产物时发现 3 类数据缺陷：<br>1. PDF 字体将 `-` 误映为 `G`（如 `airGconditioning`），私有区编码 `\U001001b3` 未还原；<br>2. 同单元格空格/斜杠多词未拆分导致 38 条记录被整体丢弃；<br>3. 词中括号（如 `colo(u)r`）及缩略词括号（如 `exam(ination)`）展开规则不统一导致漏词或碎片。 | **核心决策：**<br>1. 回归源 PDF 重建端到端管线，修复 `'G'` 与私有区编码，统一所有括号为 `[无括号形, 含括号形]` 展开；<br>2. 完整保留合法含符号/重音词条（25 词），由前端提供“保留/过滤/剥离”三档开关；<br>3. 最终词库扩充至 **7,930 词**并通过全量回归质检。 |
-| **v1.2 (拼写纠偏与语法分层升级)** | 修正 7 处原表括号/斜杠机械展开产生的错拼（`jewel(l)ery`→`jewelry/jewellery`、剔除 `honourary`/`humourous`/`glamourous`/`instalation`/`sobre`/`Celcius`）；补齐 13 组/词漏标英美差异；前端新增 4 类语言学分层筛选、美/英体系偏好、4 页图表说明与 4 档字号缩放。 | 逐条人工复核英美差异词时发现：原 PDF 部分括号/斜杠印刷本身不规范，机械展开会生成非标准错词；且 `practice/practise`（n./v. 语法区分）与 `check/cheque`（语义分化）不应与普通纯拼写变体混为一谈。 | **核心决策：**<br>1. 引入 `EXACT_TOKEN_OVERRIDES` 纠偏 7 处错拼，最终词库定格为 **8,006 词**；<br>2. 为 329 个英美差异词建立 `spelling / grammar / semantic / style` 四层分类与 `US / UK / BOTH / SINGLE` 体系标记，前端支持偏好美式/英式一键过滤与卡片级语法提示。 |
-| **v1.3 (场景主题重构、多选组合与日常词频分层)** | 重构 WordNet 主题分类（SemCor 主义项门禁 + 上位词树拆分为 15 个高精度具体场景）；引入 `wordfreq` Zipf 日常词频四档筛选（核心 840 / 常用 3,106 / 中频 3,531 / 生僻 529）与排序；修复 7 处 PDF 空格粘连词；新增首字母/词性/词缀多选组合与已启用筛选重置条；将定位通用化为多场景英语词汇筛选工具。 | 实际使用发现：原始 WordNet `lexname` 分类过宽且受冷门义项污染；实用向用户希望区分日常高频词与生僻词；多条件筛选时需直观查看和重置条件。 | **核心决策：**<br>1. 采用纯离线零成本 `wordfreq` Zipf 词频与 SemCor 主义项门禁，兼顾实用性与零后端架构；<br>2. 保持同维度多选 `OR`、跨维度 `AND` 的一致交互；<br>3. 前端视觉聚焦通用词汇筛选与导出，SEO/GEO 覆盖复习、打印、出题与打字练习等多场景。 |
-| **v1.4 (插件化多词库架构、接入 Oxford 3000/5000 与更名)** | 抽离通用增强引擎 `pipeline/enricher.py` 与通用构建脚手架 `pipeline/build_from_list.py`；新增 `vocab/manifest.json` 插件化按需加载架构，并将 `cet46_enriched.json` 规范迁移为 `vocab/cet46.json`；编写 `pipeline/build_oxford.py` 接入牛津官方 Oxford 3000 & 5000 英式/美式双版（各 4,952 词，CEFR `A1–C1`）；项目正式更名为 `english-vocab-filter`。 | 为支持后续持续扩展 TEM-4/8、IELTS、TOEFL 等更多词库，需解耦前端与单一词表，并保持牛津官方英/美两版独立原貌。 | **核心决策：**<br>1. 采用方案 A（`vocab/manifest.json` + 独立词库 JSON 按需加载 + `?deck=` 路由），新增词库零改前端；<br>2. 英美两版 Oxford 词库独立建库，保留牛津官方词性与 CEFR 分级，支持一键切仅 Oxford 3000 核心词；<br>3. 全项目统一更名为 `english-vocab-filter`，并完善全量数据审计报告 `DATA_AUDIT_REPORT.md`。 |
+| 版本 / 阶段 | 变更内容 | 核心决策（ADR） |
+| :--- | :--- | :--- |
+| **v0.1 – v0.4** | 完成 CET-4/6 解锁 PDF 坐标聚类解析、WordNet 语义增强、字体 `'G'` 与私有区编码修复、括号/斜杠统一展开。 | 回归源 PDF 建立端到端可追溯管线；将特殊符号处理下放为前端「保留 / 过滤 / 剥离」三档可选开关。 |
+| **v1.2 – v1.3** | 纠偏 7 处原表错拼与 7 处空格粘连（定格 **8,006 词**）；建立 329 词英美 4 层语法分类；重构 15 高精度场景主题并引入 `wordfreq` Zipf 频次。 | 引入 `EXACT_TOKEN_OVERRIDES` 精确纠偏；采用纯离线 `wordfreq` + SemCor 主义项门禁兼顾实用性与零后端架构。 |
+| **v1.4** | 抽离通用增强引擎 `pipeline/enricher.py` 与 `vocab/manifest.json` 插件化架构；接入 Oxford 3000 & 5000 英/美双版；项目更名为 `english-vocab-filter`。 | 采用 `manifest.json` + 独立词库 JSON 按需加载 + `?deck=` 路由，新增词库零改前端代码。 |
+| **v2.0 – v2.1** | 按 Figma 设计稿重构双栏工作台与 ES Modules（`core.js` / `app.js`）；接入 CEFR-J Ver1.6；升级三视图首屏自适应、零位移胶囊与词元聚合 Zipf。 | 合并形态变化概率计算词元级 Zipf，并将频次标签中性化为「高频 / 中频 / 低频」；采用方案 A 干净默认态（未选即全部，复点取消）。 |
+| **v2.2** | 默认配色切换为 **GitHub Primer Light / GitHub Dark Dimmed**，新增 `js/themes.js` 内置 **12 套 VS Code 热门主题**可拖动悬浮面板；优化固定槽位滚动条与 WAAPI 手风琴动效。 | 长期阅读以高对比度、低疲劳编辑器配色为基准；`<head>` 同步恢复缓存 Token 消除首屏闪烁。 |
+| **v2.3** | 接入 **2022 义务教育新课标（1,806 词）**与 **英语不规则动词专项（201 词）**；词库下拉升级为 3 大分组；重整基础/进阶/专业筛选层级与移动端单行顶栏；新增 UTF-8 BOM `.csv` 导出与统一只读 KPI 条。 | 将不规则动词拆为独立语法专题词库并在其余词库施加严格动词词性门禁，兼顾普通词库清爽度与专项三态练习导出需求。 |
+| **v2.3.1** | CET-4/6 全面应用 Oxford 5000 / CEFR-J 学习者词性收口（清除 1,084 个冷门动词标注）；CEFR-J 保留独立 `a.m.` / `p.m.`（`7,027` 词）；完善全 6 词库审计报告严谨表述。 | 以学习者词典词性为高优先级收敛无词性原表，同时保留时间副词 `a.m.` / `p.m.` 以区分动词 `am`。 |
 
 ---
 
-## 4. 测试与数据审计记录（Test & Audit Log）
+## 4. 数据审计与质量校验
 
-### 4.1 最终构建定稿数据统计（`build_cet46_pipeline.py` 实测输出）
-
-| 统计项                               | 实测结果                                                 | 校验状态                         |
-| :----------------------------------- | :------------------------------------------------------- | :------------------------------- |
-| **阶段一：原始主词头（不含派生词）** | **5,377 词**（CET-4: `4,114` / CET-6: `1,263`）          | PASS（与大纲原表结构 100% 对齐） |
-| **阶段一：原始全量词条（含派生词）** | **7,888 条**（CET-4: `6,194` / CET-6: `1,694`）          | PASS                             |
-| **阶段二：最终有效增强词库总词数**   | **8,006 词**（在 8,012 基础上纠偏 7 处原表错拼并补回标准 `jewelry`） | PASS                             |
-| **阶段二：CET-4 有效词数**           | **6,290 词**                                             | PASS                             |
-| **阶段二：CET-6 新增增量有效词数**   | **1,716 词**                                             | PASS                             |
-| **阶段二：英美拼写与语法分层词数**   | **329 词**（纯拼写 269 / 风格 42 / 语义 14 / 语法 4）    | PASS                             |
-| **自动化回归质检：孤立 `'G'` 乱码**  | **0 条**                                                 | PASS                             |
-| **自动化回归质检：私有区字符残留**   | **0 条**                                                 | PASS                             |
-
-### 4.2 特殊处理词条完整审计清单（归档备查）
-
-1. **修复 PDF 字体 `'G'` 错位连字符（21 词）：**  
-   `air-conditioning`, `air-conditioner`, `best-seller`, `best-selling`, `brand-new`, `cell-phone`, `clear-cut`, `semi-colon`, `easy-going`, `high-tech`, `ice-cream`, `living-room`, `middle-class`, `old-fashioned`, `second-hand`, `so-called`, `up-to-date`, `well-being`, `well-known`, `well-off`, `x-ray`
-2. **修复 PDF 私有区编码 `\U001001b3`（2 词）：**  
-   `★coup(d\U001001b3état)` $\rightarrow$ `coup d'état`；`o\U001001b3clock` $\rightarrow$ `o'clock`
-3. **整体借词短语保护（1 词）：**  
-   `coup(d'état)` $\rightarrow$ `coup d'état`（避免按空格拆分为半截 `d'état`）
-4. **括号缀合展开（79 组，含英美拼写与缩略词全拼）：**  
-   涵盖 `afterward(s)`、`ag(e)ing`、`alumin(i)um`、`armo(u)r`、`auto(mobile)`、`ax(e)`、`behavio(u)r`、`colo(u)r`、`dad(dy)`、`encyclop(a)edia`、`exam(ination)`、`favo(u)r`、`fulfil(l)`、`gym(nasium)`、`hono(u)r`、`humo(u)r`、`jewel(l)ery`、`judg(e)ment`、`labo(u)r`、`math(ematics)`、`mom(my)`、`neighbo(u)r`、`photo(graph)`、`program(me)`、`skil(l)ful`、`stor(e)y`、`toward(s)`、`wag(g)on`、`wool(l)en` 等全部 79 组变体。
-5. **同单元格多词/斜杠拆分（130 组）：**  
-   涵盖 `a/an`、`administer/administrate`、`airplane/aeroplane`、`barbecue/BBQ`、`bicycle/bike`、`check 2/cheque`、`disk/disc`、`esthetic/aesthetic`、`gasoline/petrol`、`gray/grey`、`inquire/enquire`、`maneuver/manoeuvre`、`plough/plow`、`skeptical/sceptical`、`sulfur/sulphur`、`television/TV`、`tyre/tire` 等全部 130 组并行词条。
-6. **最终保留含连字符 / 撇号 / 空格 / 重音字母词条（25 词）：**  
-   `air-conditioning`, `air-conditioner`, `best-seller`, `best-selling`, `brand-new`, `cell-phone`, `clear-cut`, `cliché`, `semi-colon`, `coup d'état`, `easy-going`, `high-tech`, `ice-cream`, `living-room`, `middle-class`, `o'clock`, `old-fashioned`, `résumé`, `second-hand`, `so-called`, `up-to-date`, `well-being`, `well-known`, `well-off`, `x-ray`（其中重音词 3 词：`cliché`、`coup d'état`、`résumé`）。
-7. **拦截噪声/排版残片去重列表（15 类，零正词误杀）：**  
-   `Ger`, `Gyse`, `Gise`, `Gsation`, `Gcius`, `Gtre`, `Gxion`, `Gsy`, `Gce`, `Giser`, `Gbre`, `Gsational`, `Gice`, `sing`, `Gre`（均为大纲括号内英式拼写后缀提示残片或语法标注）。
+全 6 套词库的分级统计、错拼纠偏明细、CEFR-J 4 条过滤清单、2022 新课标与 CET-4/6 词性收口统计、以及不规则动词 25 组双形态英美分类规则均统一维护在 **[DATA_AUDIT_REPORT.md](./DATA_AUDIT_REPORT.md)**，避免文档间数据重复与口径漂移。
 
 ---
 
 ## 5. 线上发布验收标准（Release Acceptance Criteria）
 
-部署至生产环境前，需逐项确认以下全部条目已打勾通过：
-
 ### 5.1 数据层验收（Data Quality）
-
-- [x] **源头可追溯：** `vocab/cet46.json`、`vocab/oxford5000_uk.json`、`vocab/oxford5000_us.json` 均由管线脚本直接从官方源 PDF 生成，全量审计明细已归档至 `DATA_AUDIT_REPORT.md`。
-- [x] **数量与结构准确：** 总词数 `8,012` 词（CET-4 `6,294` 词 + CET-6 增量 `1,718` 词），原始主词头 `5,377` 词与 PDF 源表逐行对齐（零漏行、零截断）。
-- [x] **零乱码与零误删：** 孤立 `'G'` 乱码 `0` 条、私有区字符残留 `0` 条、噪声丢弃 `0` 条、`sing` / `practice` 等核心词均完整入库。
+- [x] **全 6 套词库源头可追溯**：`compulsory2022.json`（1,806）、`cet46.json`（8,006）、`oxford5000_uk.json`（4,952）、`oxford5000_us.json`（4,952）、`cefr_j.json`（7,027）、`irregular_verbs.json`（201）均由管线脚本生成，`vocab/manifest.json` 分组完整。
+- [x] **零重复与零乱码**：各词库大小写不敏感重复词条 `0` 条、孤立 `'G'` / 私有区字符残留 `0` 条。
+- [x] **跨词库一致性**：`irregular_verbs.json` 内 `in_decks` 计数与各词库 `is_irregular`（2022 新课标 108 / CET-4/6 179 / Oxford 152 / CEFR-J 163）100% 对齐。
 
 ### 5.2 前端功能与交互验收（Functional & UX）
-
-- [x] **路径与加载：** 通过相对路径 `./vocab/manifest.json` 按需加载各词库 JSON（含内存缓存与 `?deck=` 路由），自动加载失败时在提示条内提供兜底手动选择按钮。
-- [x] **符号处理模式联动：** 切换“保留原词 / 过滤含符号词 / 剥离符号”及“全部转小写”时，可用词库总数、命中数、导出数与各筛选下拉框计数同步更新，且“剥离符号”模式下无重复词条。
-- [x] **导出格式兼容：** 支持全部导出、按组分页复习与随机定量抽样，复制或下载 `.txt` 后输出纯空格/换行分隔文本，可直接粘贴至 Monkeytype Custom 输入框开始盲打训练。
-- [x] **主题与响应式：** 深色与浅色模式下文本、下拉框计数与 `.alpha-btn` 字母按钮对比度清晰；桌面端与移动端窄屏无横向溢出。
+- [x] **按需加载与缓存控制**：通过 `./vocab/manifest.json` 按需加载词库 JSON（带 `DATA_VERSION` 版本参数破缓存、内存缓存与 `?deck=` 路由）。
+- [x] **三视图首屏自适应与零位移**：`词汇详情` / `词卡浏览` / 右置 `复制预览` 切换高度一致、列宽稳定；侧栏胶囊选中与计数更新零布局跳动。
+- [x] **导出与分享兼容**：支持一键复制、防重名 `.txt` 下载、UTF-8 BOM `.csv` 导出、不规则动词三态对照/全形态展开导出及可复现随机种子链接。
+- [x] **主题与响应式**：12 套 VS Code 浅/深主题对比度达标，移动端单行图标顶栏与双视图切换无横向溢出。
 
 ### 5.3 合规、反馈与 SEO / GEO 验收（Documentation & Discoverability）
-
-- [x] **用户侧差异公示：** 网页顶部已通过 4 页可视化图表 + 精简文案展示“与考试大纲词表的差异说明”（词量与口径、英美拼写与语法分层、25 词特殊符号明细、WordNet 实时词性分布）。
-- [x] **反馈与纠错闭环：** 页面右上角与页脚均接入 GitHub Issues 反馈入口（`https://github.com/zengtai/english-vocab-filter/issues`），支持自动附带版本号与当前筛选上下文预填 Issue。
-- [x] **SEO & GEO 优化：** 页面已配置 `canonical`、Open Graph、Twitter Card、内联 SVG Favicon 及 `JSON-LD`（`WebApplication` + `Dataset` + `FAQPage`），并配套根目录 `robots.txt`、`sitemap.xml` 与 `llms.txt`。
+- [x] **用户侧差异公示**：页面内嵌 4 页可视化数据概览，实时展示词量、词频、符号与词性分布及词性来源说明。
+- [x] **反馈与纠错闭环**：顶栏接入 GitHub Issues 入口，自动附带版本号与当前筛选上下文预填 Issue。
+- [x] **SEO & GEO 优化**：配置 `canonical`、Open Graph、Twitter Card、内联 SVG Favicon 与 `JSON-LD`（`WebApplication` + `Dataset` + `FAQPage`），并配套根目录 `robots.txt`、`sitemap.xml` 与 `llms.txt`。
