@@ -1628,6 +1628,26 @@ dialog.app-dialog::backdrop {
   font-weight: 600;
 }
 
+.dialog-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-ctl);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.dialog-close-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
 .dialog-body {
   padding: 16px 20px;
   display: flex;
