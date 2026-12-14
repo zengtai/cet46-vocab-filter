@@ -189,6 +189,7 @@ export function normalizeWordRecord(item, idx = 0) {
     irr_past: item.irr_past || "",
     irr_pp: item.irr_pp || "",
     irr_pattern: item.irr_pattern || "",
+    in_decks: Array.isArray(item.in_decks) ? item.in_decks : [],
     zipf: typeof item.zipf === "number" ? item.zipf : null,
     freq_tier: item.freq_tier || "",
     first: (item.first || word.charAt(0) || "").toUpperCase(),

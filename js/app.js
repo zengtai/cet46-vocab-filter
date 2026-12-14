@@ -24,12 +24,12 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.2.9";
-import { initThemeSwitcher } from "./themes.js?v=2.2.9";
+} from "./core.js?v=2.3.0";
+import { initThemeSwitcher } from "./themes.js?v=2.3.0";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.1.0";
-const DATA_VERSION = "2.2.8";
+const DATA_VERSION = "2.3.0";
 const STORAGE_KEY = "evf_state_v2";
 const SCHEMES_KEY = "evf_schemes_v2";
 const SECTIONS_KEY = "evf_sections_v2";
@@ -602,21 +602,6 @@ function syncControlsFromState() {
     btn.setAttribute("aria-pressed", on ? "true" : "false");
   });
 
-  const irrSel = Array.isArray(state.filter.irregular) ? state.filter.irregular : [];
-  const irrActive = irrSel.length > 0;
-  const irrMasterBtn = document.getElementById("irrOnlyToggleBtn");
-  if (irrMasterBtn) {
-    irrMasterBtn.classList.toggle("active", irrActive);
-    irrMasterBtn.setAttribute("aria-pressed", irrActive ? "true" : "false");
-  }
-  const irrWrap = document.getElementById("irregularPatternsWrap");
-  if (irrWrap) irrWrap.hidden = !irrActive;
-  document.querySelectorAll("#irregularFilterGroup .irr-pill").forEach((btn) => {
-    const on = irrSel.includes(btn.dataset.irr);
-    btn.classList.toggle("active", on);
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
-  });
-
   document.getElementById("topicFilter").value = state.filter.topic;
   document.getElementById("minLen").value = state.filter.minLen;
   document.getElementById("maxLen").value = state.filter.maxLen;
@@ -663,7 +648,6 @@ function updateSectionBadges() {
   if (state.filter.phrase !== "ALL") adv++;
   if (state.filter.symbol !== "keep") adv++;
   if (state.filter.spelling !== "ALL") adv++;
-  if (Array.isArray(state.filter.irregular) && state.filter.irregular.length) adv++;
 
   let pro = 0;
   if (state.filter.keyword.trim()) pro++;
@@ -806,23 +790,6 @@ function updateOptionCounts(pool, compiledCache) {
     if (c) c.textContent = cnt.toLocaleString();
   });
 
-  // Irregular verb counts (master pill + 4 patterns)
-  const irrBase = pool.filter((w) => matchWord(w, state.filter, "irregular", compiledCache));
-  const irrCounts = { AAA: 0, ABB: 0, ABA: 0, ABC: 0 };
-  let irrTotal = 0;
-  irrBase.forEach((w) => {
-    if (w.is_irregular) {
-      irrTotal++;
-      if (irrCounts[w.irr_pattern] !== undefined) irrCounts[w.irr_pattern]++;
-    }
-  });
-  const irrMasterCnt = document.querySelector("#irrOnlyToggleBtn .cnt");
-  if (irrMasterCnt) irrMasterCnt.textContent = irrTotal.toLocaleString();
-  document.querySelectorAll("#irregularFilterGroup .irr-pill").forEach((btn) => {
-    const c = btn.querySelector(".cnt");
-    if (c) c.textContent = (irrCounts[btn.dataset.irr] ?? 0).toLocaleString();
-  });
-
   // Topic
   const topicBase = pool.filter((w) => matchWord(w, state.filter, "topic", compiledCache));
   const tCounts = {};
@@ -895,9 +862,7 @@ function renderExportControls() {
 
   const irrCtrl = document.getElementById("irrFormControl");
   if (irrCtrl) {
-    const irrFilterOn = Array.isArray(state.filter.irregular) && state.filter.irregular.length > 0;
-    const hasIrr = irrFilterOn && state.derived.ordered.some((w) => w.is_irregular);
-    irrCtrl.hidden = !hasIrr;
+    irrCtrl.hidden = !Boolean(state.library.meta?.isIrregularDeck);
   }
 
   const hintEl = document.getElementById("plainFormatHint");
@@ -1222,19 +1187,26 @@ function renderPreview() {
   }
 
   if (state.ui.previewMode === "list") {
+    const isIrrDeck = Boolean(state.library.meta?.isIrregularDeck);
     const wrap = document.createElement("div");
     wrap.className = "word-list-wrap";
     const table = document.createElement("table");
     table.className = "word-table";
     const colgroup = document.createElement("colgroup");
-    colgroup.innerHTML = '<col style="width:58px"><col style="width:30%"><col style="width:18%"><col style="width:76px"><col style="width:94px"><col>';
+    colgroup.innerHTML = isIrrDeck
+      ? '<col style="width:54px"><col style="width:18%"><col style="width:27%"><col style="width:72px"><col style="width:80px"><col>'
+      : '<col style="width:58px"><col style="width:30%"><col style="width:18%"><col style="width:76px"><col style="width:94px"><col>';
     table.appendChild(colgroup);
     const thead = document.createElement("thead");
     const lenSort = state.format.sort === "len_asc" ? "↑" : (state.format.sort === "len_desc" ? "↓" : "↕");
     const lenActive = state.format.sort === "len_asc" || state.format.sort === "len_desc" ? " is-active" : "";
     const freqSort = state.format.sort === "freq_desc" ? "↓" : (state.format.sort === "freq_asc" ? "↑" : "↕");
     const freqActive = state.format.sort === "freq_desc" || state.format.sort === "freq_asc" ? " is-active" : "";
-    thead.innerHTML = `<tr><th>#</th><th>词条</th><th>词性</th><th><button type="button" class="th-sort-btn${lenActive}" data-sort-col="len" title="点击按词长升序/降序切换">长度 <span class="th-sort-arrow">${lenSort}</span></button></th><th>级别</th><th><button type="button" class="th-sort-btn${freqActive}" data-sort-col="freq" title="点击按日常词频高频/低频切换">标注 <span class="th-sort-arrow">${freqSort}</span></button></th></tr>`;
+    const col2Title = isIrrDeck ? "原形" : "词条";
+    const col3Title = isIrrDeck ? "过去式 / 过去分词" : "词性";
+    const col5Title = isIrrDeck ? "规律" : "级别";
+    const col6Title = isIrrDeck ? "收录词库与标注" : "标注";
+    thead.innerHTML = `<tr><th>#</th><th>${col2Title}</th><th>${col3Title}</th><th><button type="button" class="th-sort-btn${lenActive}" data-sort-col="len" title="点击按词长升序/降序切换">长度 <span class="th-sort-arrow">${lenSort}</span></button></th><th>${col5Title}</th><th><button type="button" class="th-sort-btn${freqActive}" data-sort-col="freq" title="点击按日常词频高频/低频切换">${col6Title} <span class="th-sort-arrow">${freqSort}</span></button></th></tr>`;
     table.appendChild(thead);
 
     const tbody = document.createElement("tbody");
@@ -1247,17 +1219,27 @@ function renderPreview() {
       const tdWord = document.createElement("td");
       tdWord.className = "word-cell";
       tdWord.dataset.copyWord = w.word;
-      tdWord.title = "点击复制该词条";
+      tdWord.title = w.is_irregular
+        ? `点击复制 · 不规则动词 (${w.irr_pattern} 型：${w.word} → ${w.irr_past} → ${w.irr_pp})`
+        : "点击复制该词条";
       tdWord.textContent = w.word;
 
-      const tdPos = document.createElement("td");
-      w.pos.forEach((p) => {
-        const t = document.createElement("span");
-        t.className = "tag tag-pos";
-        t.textContent = p;
-        t.style.marginRight = "4px";
-        tdPos.appendChild(t);
-      });
+      const tdCol3 = document.createElement("td");
+      if (isIrrDeck) {
+        const span = document.createElement("span");
+        span.className = "irr-forms-cell";
+        span.textContent = `${w.irr_past} / ${w.irr_pp}`;
+        span.title = `${w.word} → ${w.irr_past} → ${w.irr_pp}`;
+        tdCol3.appendChild(span);
+      } else {
+        w.pos.forEach((p) => {
+          const t = document.createElement("span");
+          t.className = "tag tag-pos";
+          t.textContent = p;
+          t.style.marginRight = "4px";
+          tdCol3.appendChild(t);
+        });
+      }
 
       const tdLen = document.createElement("td");
       tdLen.textContent = String(w.length);
@@ -1271,12 +1253,21 @@ function renderPreview() {
       const tdMeta = document.createElement("td");
       const metaWrap = document.createElement("div");
       metaWrap.className = "cell-tags";
+      if (isIrrDeck && Array.isArray(w.in_decks) && w.in_decks.length) {
+        w.in_decks.forEach((dk) => {
+          const dt = document.createElement("span");
+          dt.className = "tag tag-deck";
+          dt.textContent = dk.label;
+          dt.title = `已收录于「${dk.label}」词库${dk.level ? "（" + dk.level + "）" : ""}`;
+          metaWrap.appendChild(dt);
+        });
+      }
       appendMetaTags(metaWrap, w);
       const tagTexts = Array.from(metaWrap.children).map((el) => el.title || el.textContent).filter(Boolean);
       if (tagTexts.length) metaWrap.title = tagTexts.join(" · ");
       tdMeta.appendChild(metaWrap);
 
-      tr.append(tdIdx, tdWord, tdPos, tdLen, tdLvl, tdMeta);
+      tr.append(tdIdx, tdWord, tdCol3, tdLen, tdLvl, tdMeta);
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);
@@ -1339,13 +1330,6 @@ function appendMetaTags(parent, w) {
     t.title = [w.us_uk_pair, w.us_uk_note].filter(Boolean).join(" · ");
     t.textContent = isInspect && w.us_uk_pair ? `${w.us_uk_pair}${w.us_uk_note ? " · " + w.us_uk_note : ""}` : (w.us_uk_type === "grammar" ? "语法" : "英美");
     parent.appendChild(t);
-  }
-  if (w.is_irregular && Array.isArray(state.filter.irregular) && state.filter.irregular.length > 0) {
-    const ir = document.createElement("span");
-    ir.className = "tag tag-irr";
-    ir.title = `不规则动词 (${w.irr_pattern} 型)：${w.word} → ${w.irr_past} → ${w.irr_pp}`;
-    ir.textContent = `${w.irr_pattern} · ${w.irr_past} / ${w.irr_pp}`;
-    parent.appendChild(ir);
   }
   if (w.has_symbol) {
     const s = document.createElement("span");
@@ -1637,6 +1621,10 @@ function mountDeckData(rawData, deckMeta, isInitial = false) {
   state.library.records = rawData.map((item, i) => normalizeWordRecord(item, i)).filter((w) => w.word);
   state.library.status = "ready";
 
+  if (!deckMeta.isIrregularDeck && state.format.irregularForm !== "base") {
+    state.format.irregularForm = "base";
+  }
+  state.filter.irregular = [];
   updateHeaderMeta(deckMeta);
   populateLevelsForDeck(deckMeta);
   populateTopics("");
@@ -1757,38 +1745,6 @@ document.getElementById("topicFilter").addEventListener("change", (e) => {
       onFilterChanged();
     };
   });
-});
-
-document.getElementById("irrOnlyToggleBtn").onclick = () => {
-  const isOn = Array.isArray(state.filter.irregular) && state.filter.irregular.length > 0;
-  if (isOn) {
-    state.filter.irregular = [];
-    state.format.irregularForm = "base";
-  } else {
-    state.filter.irregular = ["AAA", "ABB", "ABA", "ABC"];
-  }
-  markPresetCustomized();
-  onFilterChanged();
-};
-
-document.querySelectorAll("#irregularFilterGroup .irr-pill").forEach((btn) => {
-  btn.onclick = () => {
-    const pat = btn.dataset.irr;
-    if (!Array.isArray(state.filter.irregular)) state.filter.irregular = [];
-    // If all 4 are active (initial master toggle), clicking one pattern narrows directly to that pattern
-    if (state.filter.irregular.length === 4) {
-      state.filter.irregular = [pat];
-    } else {
-      const idx = state.filter.irregular.indexOf(pat);
-      if (idx >= 0) state.filter.irregular.splice(idx, 1);
-      else state.filter.irregular.push(pat);
-    }
-    if (state.filter.irregular.length === 0) {
-      state.format.irregularForm = "base";
-    }
-    markPresetCustomized();
-    onFilterChanged();
-  };
 });
 
 document.querySelectorAll("#irrFormControl button[data-irr-form]").forEach((btn) => {
@@ -2484,7 +2440,18 @@ function syncAllNotionSelects() {
 function renderNotionMenuOptions(entry) {
   const { select, menu } = entry;
   const frag = document.createDocumentFragment();
+  let lastGroup = null;
   Array.from(select.options).forEach((opt, idx) => {
+    const parentGroup = opt.parentElement && opt.parentElement.tagName === "OPTGROUP"
+      ? opt.parentElement.label
+      : null;
+    if (parentGroup && parentGroup !== lastGroup) {
+      lastGroup = parentGroup;
+      const gEl = document.createElement("div");
+      gEl.className = "notion-select-group-label";
+      gEl.textContent = parentGroup;
+      frag.appendChild(gEl);
+    }
     const parsed = parseNotionOptionText(opt.textContent);
     const btn = document.createElement("button");
     btn.type = "button";
@@ -2777,11 +2744,25 @@ async function initApp() {
 
     const selector = document.getElementById("deckSelector");
     selector.innerHTML = "";
-    (state.library.manifest.decks || []).forEach((d) => {
-      const opt = document.createElement("option");
-      opt.value = d.id;
-      opt.textContent = d.name;
-      selector.appendChild(opt);
+    const decks = state.library.manifest.decks || [];
+    const grouped = new Map();
+    decks.forEach((d) => {
+      const g = d.group || "";
+      if (!grouped.has(g)) grouped.set(g, []);
+      grouped.get(g).push(d);
+    });
+    grouped.forEach((list, groupName) => {
+      const host = groupName ? document.createElement("optgroup") : selector;
+      if (groupName) {
+        host.label = groupName;
+        selector.appendChild(host);
+      }
+      list.forEach((d) => {
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = d.name;
+        host.appendChild(opt);
+      });
     });
 
     const targetDeck = urlCfg.deck || saved.deckId || state.library.manifest.defaultDeck || state.library.manifest.decks[0]?.id;

@@ -961,7 +961,6 @@ details:not([open]) > summary .chevron {
 /* Zero-CLS Fixed-Column Grids for Sidebar Filter Pill Groups (counts never cause row reflow) */
 #levelFilterGroup,
 #spellingFilterGroup,
-#irregularFilterGroup,
 #phraseFilterGroup,
 #symbolFilterGroup {
   display: grid;
@@ -979,29 +978,12 @@ details:not([open]) > summary .chevron {
 #levelFilterGroup .pill-btn,
 #posFilterGroup .pill-btn,
 #freqFilterGroup .pill-btn,
-#spellingFilterGroup .pill-btn,
-#irregularFilterGroup .pill-btn {
+#spellingFilterGroup .pill-btn {
   width: 100%;
   justify-content: space-between;
   padding: 4px 8px;
   min-width: 0;
   white-space: nowrap;
-}
-
-.irr-patterns-wrap {
-  margin-top: 6px;
-  padding-left: 8px;
-  border-left: 2px solid var(--border);
-}
-
-.irr-patterns-wrap[hidden] {
-  display: none;
-}
-
-#irregularFilterGroup .pill-btn {
-  min-height: 25px;
-  padding: 2px 7px;
-  font-size: 0.72rem;
 }
 
 #phraseFilterGroup .pill-btn,
@@ -1720,6 +1702,17 @@ details:not([open]) > summary .chevron {
   font-family: var(--font-mono);
 }
 
+.tag-deck {
+  background: var(--tag-gray-bg);
+  color: var(--muted);
+}
+
+.irr-forms-cell {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text);
+}
+
 /* Plain Text View & Contextual Format Bar */
 .plain-format-bar {
   display: flex;
@@ -2429,6 +2422,21 @@ dialog.app-dialog::backdrop {
 
 .notion-select-menu[hidden] {
   display: none;
+}
+
+.notion-select-group-label {
+  padding: 6px 9px 3px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.notion-select-group-label:not(:first-child) {
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+  padding-top: 7px;
 }
 
 .notion-select-option {

@@ -2,6 +2,31 @@
   "defaultDeck": "cet46",
   "decks": [
     {
+      "id": "compulsory2022",
+      "name": "义务教育英语新课标 (2022年版)",
+      "shortName": "2022 新课标",
+      "badge": "义务教育 2022",
+      "file": "./vocab/compulsory2022.json",
+      "source": "《义务教育英语课程标准（2022年版）》附录3 分级词汇表",
+      "description": "收录 2022 版新课标二级（小学 520 词）、三级增量（初中 1125 词）及附表拓展（数词/月份星期/地理/缩写/节日文化 161 词），共 1,806 词；原表无词性，已优先按 CEFR-J / Oxford 学习者教学词性收口参考。",
+      "hasHeadwordFlag": false,
+      "levels": [
+        {
+          "value": "二级",
+          "label": "二级（小学）"
+        },
+        {
+          "value": "三级",
+          "label": "三级（初中）"
+        },
+        {
+          "value": "附表拓展",
+          "label": "附表拓展"
+        }
+      ],
+      "group": "中国大陆教育大纲"
+    },
+    {
       "id": "cet46",
       "name": "大学英语四、六级 (CET-4 / CET-6)",
       "shortName": "CET-4/6",
@@ -24,7 +49,8 @@
         "rawHeadwords": 5377,
         "rawCells": 7888,
         "paperHeadwords": 5418
-      }
+      },
+      "group": "中国大陆教育大纲"
     },
     {
       "id": "oxford5000_uk",
@@ -58,7 +84,8 @@
           "value": "C1",
           "label": "C1（高级学术）"
         }
-      ]
+      ],
+      "group": "国际通用分级词表"
     },
     {
       "id": "oxford5000_us",
@@ -92,7 +119,8 @@
           "value": "C1",
           "label": "C1（高级学术）"
         }
-      ]
+      ],
+      "group": "国际通用分级词表"
     },
     {
       "id": "cefr_j",
@@ -120,29 +148,38 @@
           "value": "B2",
           "label": "B2（中高级）"
         }
-      ]
+      ],
+      "group": "国际通用分级词表"
     },
     {
-      "id": "compulsory2022",
-      "name": "义务教育英语新课标 (2022年版)",
-      "shortName": "2022 新课标",
-      "badge": "义务教育 2022",
-      "file": "./vocab/compulsory2022.json",
-      "source": "《义务教育英语课程标准（2022年版）》附录3 分级词汇表",
-      "description": "收录 2022 版新课标二级（小学 520 词）、三级增量（初中 1125 词）及附表拓展（数词/月份星期/地理/缩写/节日文化 161 词），共 1,806 词；原表无词性，已优先按 CEFR-J / Oxford 学习者教学词性收口参考。",
-      "hasHeadwordFlag": false,
+      "id": "irregular_verbs",
+      "group": "语法专题词库",
+      "name": "英语不规则动词专项 (AAA–ABC)",
+      "shortName": "不规则动词",
+      "badge": "语法专项",
+      "file": "./vocab/irregular_verbs.json",
+      "source": "综合 2022 义务教育新课标、CET-4/6、Oxford 5000 与 CEFR-J 常用不规则动词",
+      "description": "收录 201 个高频与进阶不规则动词，按 AAA (30) / ABB (88) / ABA (4) / ABC (79) 四大变形规律分级；逐词标注在 2022 新课标（核心 108 词）、CET-4/6、Oxford 与 CEFR-J 中的收录情况，并在「复制预览」中提供原形 / 三态对照 / 展开全形态 3 种导出。",
+      "hasHeadwordFlag": true,
+      "headwordAllLabel": "全部不规则动词 (201)",
+      "headwordOnlyLabel": "仅 2022 新课标核心 (108 词)",
+      "isIrregularDeck": true,
       "levels": [
         {
-          "value": "二级",
-          "label": "二级（小学）"
+          "value": "AAA",
+          "label": "AAA（三形同）"
         },
         {
-          "value": "三级",
-          "label": "三级（初中）"
+          "value": "ABB",
+          "label": "ABB（后两同）"
         },
         {
-          "value": "附表拓展",
-          "label": "附表拓展"
+          "value": "ABA",
+          "label": "ABA（首尾同）"
+        },
+        {
+          "value": "ABC",
+          "label": "ABC（三形异）"
         }
       ]
     }
