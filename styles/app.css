@@ -21,6 +21,8 @@
   --accent-border: rgba(35, 131, 226, 0.28);
   --active-pill: #37352F;
   --active-pill-text: #FFFFFF;
+  --active-pill-border: #37352F;
+  --tab-indicator: #37352F;
   --success-bg: #DBEDDB;
   --success-text: #1E6034;
   --warn-bg: #FDECC8;
@@ -39,32 +41,34 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #191919;
-  --panel: #191919;
-  --panel-subtle: #202020;
-  --bg-hover: #2C2C2C;
-  --text: #E6E6E4;
-  --muted: #9B9A97;
-  --border: #2F2F2F;
-  --border-strong: #3E3E3E;
-  --primary: #2383E2;
-  --primary-hover: #3B95EC;
+  --bg: #18181B;
+  --panel: #25252A;
+  --panel-subtle: #1F1F23;
+  --bg-hover: #2F2F36;
+  --text: #ECECEF;
+  --muted: #9898A2;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --primary: #2F81F7;
+  --primary-hover: #4493F8;
   --primary-text: #FFFFFF;
-  --accent: #529CCA;
-  --accent-dim: #1F2E3B;
-  --accent-border: rgba(82, 156, 202, 0.38);
-  --active-pill: #E6E6E4;
-  --active-pill-text: #191919;
-  --success-bg: #1E322C;
-  --success-text: #6DC5B5;
-  --warn-bg: #382B1B;
-  --warn-text: #F2B463;
-  --danger-bg: #3B2220;
-  --danger-text: #FF8F87;
-  --purple-bg: #2D2238;
-  --purple-text: #C5A6F0;
-  --tag-gray-bg: #2C2C2C;
-  --focus-ring: 0 0 0 2px rgba(82, 156, 202, 0.42);
+  --accent: #6CB4FF;
+  --accent-dim: rgba(47, 129, 247, 0.16);
+  --accent-border: rgba(108, 180, 255, 0.38);
+  --active-pill: rgba(47, 129, 247, 0.18);
+  --active-pill-text: #79C0FF;
+  --active-pill-border: rgba(108, 180, 255, 0.46);
+  --tab-indicator: #6CB4FF;
+  --success-bg: rgba(46, 160, 67, 0.18);
+  --success-text: #56D364;
+  --warn-bg: rgba(210, 153, 34, 0.20);
+  --warn-text: #F0B754;
+  --danger-bg: rgba(248, 81, 73, 0.18);
+  --danger-text: #FF8C85;
+  --purple-bg: rgba(163, 113, 247, 0.20);
+  --purple-text: #C9A8FF;
+  --tag-gray-bg: rgba(255, 255, 255, 0.08);
+  --focus-ring: 0 0 0 2px rgba(108, 180, 255, 0.40);
 }
 
 *, *::before, *::after {
@@ -155,6 +159,8 @@ body {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
   padding: 14px 16px 18px;
   display: flex;
   flex-direction: column;
@@ -880,7 +886,7 @@ details:not([open]) > summary .chevron {
 
 .pill-btn.active {
   background: var(--active-pill);
-  border-color: var(--active-pill);
+  border-color: var(--active-pill-border);
   color: var(--active-pill-text);
 }
 
@@ -1015,7 +1021,7 @@ details:not([open]) > summary .chevron {
 .affix-tab-btn[aria-selected="true"] {
   color: var(--text);
   font-weight: 600;
-  border-bottom-color: var(--active-pill);
+  border-bottom-color: var(--tab-indicator);
 }
 
 .affix-tab-cnt {
@@ -1067,7 +1073,7 @@ details:not([open]) > summary .chevron {
 }
 
 .kpi-card {
-  background: var(--bg);
+  background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   padding: 13px 16px 14px;
@@ -1351,7 +1357,7 @@ details:not([open]) > summary .chevron {
 .view-btn[aria-selected="true"] {
   color: var(--text);
   font-weight: 600;
-  border-bottom-color: var(--active-pill);
+  border-bottom-color: var(--tab-indicator);
 }
 
 .view-btn[aria-selected="true"] .icon {
@@ -1503,7 +1509,7 @@ details:not([open]) > summary .chevron {
 }
 
 .word-chip {
-  background: var(--bg);
+  background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 5px;
   padding: 0 11px;
@@ -1639,6 +1645,8 @@ details:not([open]) > summary .chevron {
   font-size: 0.875rem;
   resize: none;
   line-height: 1.6;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 .empty-state {
@@ -2380,6 +2388,39 @@ dialog.app-dialog::backdrop {
   height: 14px;
   flex-shrink: 0;
   color: var(--accent);
+}
+
+[data-theme="dark"] .btn:not(.btn-primary):not(.btn-danger-outline),
+[data-theme="dark"] .preset-btn:not(.active),
+[data-theme="dark"] .pill-btn:not(.active),
+[data-theme="dark"] .alpha-btn:not(.active),
+[data-theme="dark"] .affix-chip:not(.active),
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea,
+[data-theme="dark"] .notion-select-trigger,
+[data-theme="dark"] .notion-select-menu,
+[data-theme="dark"] .status-banner,
+[data-theme="dark"] dialog.app-dialog {
+  background: var(--panel);
+}
+
+[data-theme="dark"] .alpha-btn.active,
+[data-theme="dark"] .affix-chip.active,
+[data-theme="dark"] .preset-btn.active,
+[data-theme="dark"] .overview-tab[aria-selected="true"],
+[data-theme="dark"] .mode-toggle button[aria-pressed="true"],
+[data-theme="dark"] .font-btn.active {
+  border-color: var(--active-pill-border);
+}
+
+[data-theme="dark"] .alpha-btn.active,
+[data-theme="dark"] .affix-chip.active {
+  border: 1px solid var(--active-pill-border);
+}
+
+[data-theme="dark"] dialog.app-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
 }
 
 @media (max-width: 600px) {
