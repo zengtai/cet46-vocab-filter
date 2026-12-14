@@ -1165,10 +1165,19 @@ details:not([open]) > summary .chevron {
   opacity: 0.72;
 }
 
-/* ===== Notion Database Preview Area ===== */
+/* ===== Notion Database Preview Area (Consistent Stage Height Across All 3 Views) ===== */
 .database-section {
+  --preview-stage-h: clamp(420px, calc(100vh - 430px), 620px);
   display: flex;
   flex-direction: column;
+}
+
+#previewContent {
+  min-height: var(--preview-stage-h);
+}
+
+.database-section[data-active-view="text"] #previewContent {
+  min-height: calc(var(--preview-stage-h) - 56px);
 }
 
 .preview-header {
@@ -1375,7 +1384,8 @@ details:not([open]) > summary .chevron {
 }
 
 .plain-textarea {
-  height: 260px;
+  height: calc(var(--preview-stage-h) - 66px);
+  min-height: 280px;
   margin-top: 10px;
   padding: 12px;
   font-family: var(--font-mono);

@@ -24,7 +24,7 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.0.1";
+} from "./core.js?v=2.0.2";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.0.0";
@@ -983,9 +983,20 @@ function renderActiveFilters() {
   document.getElementById("sidebarResetBtn").disabled = disabled;
 }
 
+function getPreviewPageSize(mode) {
+  if (window.innerWidth < 960) return mode === "list" ? 15 : 30;
+  const stageH = Math.max(420, Math.min(620, window.innerHeight - 430));
+  if (mode === "list") {
+    return Math.max(8, Math.floor((stageH - 40) / 45));
+  }
+  return Math.max(24, Math.floor((stageH - 20) / 48) * 4);
+}
+
 function renderPreview() {
   const container = document.getElementById("previewContent");
   const pager = document.getElementById("previewPager");
+  const dbSection = container.closest(".database-section");
+  if (dbSection) dbSection.setAttribute("data-active-view", state.ui.previewMode);
   const words = state.derived.ordered;
 
   if (state.library.status === "loading") {
@@ -1023,12 +1034,13 @@ function renderPreview() {
     return;
   }
 
-  // Paginated List / Grid (50 items per page, RES-03)
-  const totalPages = Math.max(1, Math.ceil(words.length / PAGE_SIZE));
+  // Paginated List / Grid (auto-sized to match viewport stage height with zero scrollbar)
+  const pageSize = getPreviewPageSize(state.ui.previewMode);
+  const totalPages = Math.max(1, Math.ceil(words.length / pageSize));
   if (state.ui.previewPage > totalPages) state.ui.previewPage = totalPages;
   if (state.ui.previewPage < 1) state.ui.previewPage = 1;
-  const start = (state.ui.previewPage - 1) * PAGE_SIZE;
-  const pageItems = words.slice(start, start + PAGE_SIZE);
+  const start = (state.ui.previewPage - 1) * pageSize;
+  const pageItems = words.slice(start, start + pageSize);
 
   pager.hidden = totalPages <= 1;
   document.getElementById("pageIndicator").textContent = `第 ${state.ui.previewPage} / ${totalPages} 页（共 ${words.length.toLocaleString()} 词）`;
