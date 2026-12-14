@@ -1,31 +1,28 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-design="notion">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>英语词库筛选器 (English Vocab Filter) · CET-4/6、Oxford 3000/5000、CEFR-J 多维筛选与导出</title>
-  <meta name="description" content="纯静态多词库英语词汇多维筛选与导出工具，内置大学英语四六级 (CET-4/6 · 8,006 词)、Oxford 3000 & 5000 (英式/美式各 4,952 词)、CEFR-J Ver1.6 (7,025 词)，支持级别、日常使用频次、英美拼写与语法分层、WordNet 词性与场景主题、首字母/词性/词缀多选及分组导出。" />
+  <meta name="description" content="纯静态多词库英语词汇工作台，内置大学英语四六级 (CET-4/6 · 8,006 词)、Oxford 3000 & 5000 (英式/美式各 4,952 词)、CEFR-J Ver1.6 (7,025 词)，支持级别/词性/词缀多选、日常使用频次、英美拼写与语法分层、场景主题、任务预设、分享链接及多格式导出。" />
   <meta name="keywords" content="英语词库筛选,CET-4,CET-6,四六级词汇表,Oxford 3000,Oxford 5000,CEFR-J,CEFR词表,英美拼写差异,日常词频筛选,词缀筛选,打印词表,打字练习自定义文本,english-vocab-filter" />
   <meta name="author" content="zengtai" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://zengtai.github.io/english-vocab-filter/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23181b23'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23eab308'%3EVF%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232383E2'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23FFFFFF'%3EVF%3C/text%3E%3C/svg%3E" />
 
-  <!-- Open Graph / 社交分享元信息 -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:site_name" content="English Vocab Filter" />
-  <meta property="og:title" content="英语词库筛选器 (English Vocab Filter) · CET-4/6 & Oxford 3000/5000 多维筛选" />
-  <meta property="og:description" content="纯静态、零后端的多词库英语词汇筛选工具：内置 CET-4/6 与 Oxford 3000/5000（英美双版），支持日常词频、英美拼写与语法分层、场景主题、多选组合筛选与分组导出。" />
+  <meta property="og:title" content="英语词库筛选器 (English Vocab Filter) · 多词库词汇工作台" />
+  <meta property="og:description" content="纯静态、零后端的多词库英语词汇工作台：内置 CET-4/6、Oxford 3000/5000（英美双版）与 CEFR-J，支持日常词频、英美拼写与语法分层、任务预设、分享链接与多格式导出。" />
   <meta property="og:url" content="https://zengtai.github.io/english-vocab-filter/" />
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="English Vocab Filter · 多词库英语词汇筛选与导出工具" />
-  <meta name="twitter:description" content="内置 CET-4/6 (8,006 词) 与 Oxford 3000/5000 英美双版 (各 4,952 词)，支持词频/词性/主题/词缀多选筛选与多格式导出。" />
+  <meta name="twitter:title" content="English Vocab Filter · 多词库英语词汇工作台" />
+  <meta name="twitter:description" content="内置 CET-4/6、Oxford 3000/5000 英美双版与 CEFR-J，支持词频/词性/主题/词缀多选筛选、预设方案与多格式导出。" />
 
-  <!-- 结构化数据（SEO & GEO：面向搜索引擎与 AI 检索优化） -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -33,1538 +30,625 @@
         {
           "@type": "WebApplication",
           "name": "英语词库筛选器 (English Vocab Filter)",
-          "alternateName": ["English Vocab Filter", "CET46 Vocab Filter", "Oxford 3000/5000 词库筛选器"],
+          "alternateName": ["English Vocab Filter", "CET46 Vocab Filter", "Oxford 3000/5000 词库筛选器", "CEFR-J 词库筛选器"],
           "url": "https://zengtai.github.io/english-vocab-filter/",
           "applicationCategory": "EducationalApplication",
           "operatingSystem": "Web",
           "inLanguage": ["zh-CN", "en"],
           "isAccessibleForFree": true,
-          "softwareVersion": "1.3.0",
+          "softwareVersion": "2.0.0",
           "codeRepository": "https://github.com/zengtai/english-vocab-filter",
-          "description": "纯静态多词库英语词汇多维筛选与导出工具，内置《全国大学英语四、六级考试大纲（2016年修订版）》8,006 词以及牛津官方 Oxford 3000 & 5000 英式/美式 CEFR A1–C1 词库（各 4,952 词），适用于背词复习、打印词表、出题组卷及打字练习自定义文本等多种学习场景。",
+          "description": "纯静态多词库英语词汇工作台，内置 CET-4/6 (8,006 词)、Oxford 3000 & 5000 英式/美式 (各 4,952 词)、CEFR-J Ver1.6 (7,025 词)，适用于背词复习、打印词表、出题组卷及打字练习自定义文本等多种学习场景。",
           "featureList": [
-            "多词库按需切换：CET-4/6 (8,006 词)、Oxford 3000 & 5000 英式版 (4,952 词)、American Oxford 3000 & 5000 美式版 (4,952 词)、CEFR-J Ver1.6 (7,025 词)",
-            "首字母、词性、词缀标签支持多选组合筛选",
-            "英美拼写与语法四层分类（纯拼写/词性语法/语义分化/风格习惯）及偏好美式/英式一键过滤",
-            "日常使用频次四档筛选（核心超高频/日常常用/中频进阶/低频生僻）及高频优先/词长排序",
-            "WordNet 词性与高精度场景主题实时交叉筛选",
-            "特殊符号与重音词保留/仅显示/过滤/剥离转纯字母",
-            "按组分页、随机定量抽样、全部转小写及空格/换行文本导出与 .txt 下载",
-            "深浅色主题与 4 档全局字号缩放（适配 2K 高分屏）"
+            "多词库按需切换：CET-4/6 (8,006 词)、Oxford 3000 & 5000 英式/美式 (各 4,952 词)、CEFR-J Ver1.6 (7,025 词)",
+            "Notion 风格桌面双栏工作台与移动端双视图响应式布局",
+            "级别、词性、首字母、词缀标签多选组合筛选",
+            "英美拼写与语法四层分类及偏好美式/英式一键过滤",
+            "日常使用频次四档筛选与高频优先/词长排序",
+            "任务预设、自定义方案管理（含行内二次确认删除）、本地自动保存与可复现随机种子分享链接",
+            "列表/网格/纯文本三视图预览与 UTF-8 .txt 导出"
           ]
         },
         {
           "@type": "Dataset",
-          "name": "English Vocab Filter 多词库结构化词表集 (CET-4/6 & Oxford 3000/5000)",
-          "description": "包含 CET-4/6 (2016修订版，8,006 词)、Oxford 3000 & 5000 英式版 (4,952 词) 与 American Oxford 3000 & 5000 美式版 (4,952 词)，统一增强了日常使用频次 (wordfreq Zipf)、词性、15 场景主题、特殊符号及英美拼写语法分层标注。",
+          "name": "English Vocab Filter 多词库结构化词表集 (CET-4/6, Oxford 3000/5000, CEFR-J)",
+          "description": "包含 CET-4/6 (2016修订版，8,006 词)、Oxford 3000 & 5000 英式/美式版 (各 4,952 词) 与 CEFR-J Ver1.6 (7,025 词)，统一增强了日常使用频次 (wordfreq Zipf)、词性、15 场景主题、特殊符号及英美拼写语法分层标注。",
           "url": "https://zengtai.github.io/english-vocab-filter/",
-          "version": "1.3.0",
-          "inLanguage": "en",
-          "variableMeasured": ["word", "level", "is_headword", "pos", "topics", "has_symbol", "is_us_uk", "us_uk_type", "us_uk_region", "zipf", "freq_tier"]
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "目前内置了哪些英语词库？如何切换？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "内置 3 套权威词库：大学英语四、六级 CET-4/6（8,006 词）、Oxford 3000 & 5000 英式版（4,952 词，CEFR A1–C1）与 American Oxford 3000 & 5000 美式版（4,952 词，CEFR A1–C1）。在页面顶栏「词库」下拉框即可一键按需切换，也支持 ?deck= 链接参数直达。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "CET-4/6 词库为什么是 8,006 词，且 CET-6 是否包含四级词？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "2016 版四六级大纲正文实录 5,377 行主词头，展开派生词与变体并纠偏印刷瑕疵后共 8,006 词；严格按四级优先去重，CET-6 仅含 1,716 个六级新增增量词。在「词条类型」中可一键切回仅看主词头。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "筛选出来的单词可以导出用于哪些场景？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "支持一键复制空格或换行分隔文本及下载 .txt 文件，可直接用于整理打印背诵词表、制作词汇听写或练习题、导入记忆卡片工具，或粘贴到支持自定义文本的打字练习网站进行拼写练习。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "如何区分常用词和生僻词，以及英美拼写差异？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "所有词库均基于 wordfreq 多语料库标注了 Zipf 日常使用频次，支持按核心超高频、日常常用、中频进阶、低频生僻筛选与排序；英美差异词区分为纯拼写、词性语法、语义分化与风格习惯四类，支持一键偏好美式或偏好英式。"
-              }
-            }
-          ]
+          "version": "2.0.0",
+          "inLanguage": "en"
         }
       ]
     }
   </script>
-  <style>
-    :root {
-      color-scheme: light;
-      --font-scale: 1;
-      --bg: #f6f7f9;
-      --panel: #ffffff;
-      --border: #dfe3ea;
-      --text: #181c25;
-      --muted: #5c6578;
-      --accent: #c88a00;
-      --accent-btn: #eab308;
-      --accent-dim: rgba(234, 179, 8, 0.15);
-      --tag-bg: #f1f3f7;
-      --pos-color: #2563eb;
-      --danger-bg: #fef2f2;
-      --danger-border: #fecaca;
-      --danger-text: #b91c1c;
-      --info-bg: #eff6ff;
-      --info-border: #bfdbfe;
-      --info-text: #1d4ed8;
-      --shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
-    }
 
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --bg: #0f1117;
-      --panel: #181b23;
-      --border: #2a2f3d;
-      --text: #e6e8ee;
-      --muted: #98a1b5;
-      --accent: #e2b714;
-      --accent-btn: #e2b714;
-      --accent-dim: rgba(226, 183, 20, 0.16);
-      --tag-bg: #232836;
-      --pos-color: #7aa2f7;
-      --danger-bg: rgba(185, 28, 28, 0.16);
-      --danger-border: rgba(248, 113, 113, 0.35);
-      --danger-text: #fca5a5;
-      --info-bg: rgba(37, 99, 235, 0.16);
-      --info-border: rgba(96, 165, 250, 0.35);
-      --info-text: #93c5fd;
-      --shadow: none;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      transition: background-color 0.2s, color 0.2s;
-      overflow-x: hidden;
-    }
-
-    .container {
-      max-width: clamp(1120px, 88vw, 1380px);
-      margin: 0 auto;
-      padding: 24px 18px 60px;
-    }
-
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: calc(20px * var(--font-scale, 1));
-      margin: 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .badge {
-      font-size: calc(12px * var(--font-scale, 1));
-      background: var(--accent-dim);
-      color: var(--accent);
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-weight: 700;
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .header-brand {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .deck-switcher {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 8px;
-    }
-
-    .deck-switcher label {
-      font-size: calc(12px * var(--font-scale, 1));
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .deck-switcher select {
-      border: none;
-      background: transparent;
-      padding: 3px 4px;
-      font-size: calc(13px * var(--font-scale, 1));
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .font-size-control {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 6px;
-    }
-
-    .font-size-label {
-      font-size: calc(12px * var(--font-scale, 1));
-      color: var(--muted);
-      font-weight: 600;
-      padding: 0 4px;
-    }
-
-    .font-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text);
-      padding: 4px 8px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: calc(12px * var(--font-scale, 1));
-      font-weight: 600;
-      transition: 0.15s;
-    }
-
-    .font-btn:hover {
-      background: var(--tag-bg);
-    }
-
-    .font-btn.active {
-      background: var(--accent-btn);
-      color: #111111;
-      font-weight: 700;
-    }
-
-    .file-upload-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--accent-btn);
-      color: #111111;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: calc(13px * var(--font-scale, 1));
-      font-weight: 700;
-      cursor: pointer;
-      transition: opacity 0.15s;
-    }
-
-    .file-upload-btn:hover {
-      opacity: 0.9;
-    }
-
-    .file-upload-btn[hidden] {
-      display: none;
-    }
-
-    /* 状态提示条 */
-    .status-banner {
-      display: none;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: calc(13px * var(--font-scale, 1));
-      margin-bottom: 14px;
-      border: 1px solid var(--info-border);
-      background: var(--info-bg);
-      color: var(--info-text);
-    }
-
-    .status-banner.visible {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .status-banner.error {
-      border-color: var(--danger-border);
-      background: var(--danger-bg);
-      color: var(--danger-text);
-    }
-
-    /* 词库与大纲差异说明折叠面板（原生 details，支持键盘无障碍） */
-    details.notice-box {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    details.notice-box summary.notice-header {
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 16px;
-      cursor: pointer;
-      user-select: none;
-      font-size: calc(13px * var(--font-scale, 1));
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    details.notice-box summary.notice-header::-webkit-details-marker {
-      display: none;
-    }
-
-    details.notice-box summary.notice-header:hover {
-      background: var(--tag-bg);
-    }
-
-    .notice-toggle-hint {
-      font-size: calc(12px * var(--font-scale, 1));
-      color: var(--pos-color);
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-
-    details.notice-box[open] .notice-toggle-hint::after {
-      content: "收起说明 ▴";
-    }
-
-    details.notice-box:not([open]) .notice-toggle-hint::after {
-      content: "点击展开说明 ▾";
-    }
-
-    .notice-body {
-      padding: 12px 16px 16px;
-      border-top: 1px solid var(--border);
-      font-size: calc(13px * var(--font-scale, 1));
-      color: var(--muted);
-    }
-
-    .notice-tabs-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .notice-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .notice-tab {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 5px 11px;
-      border-radius: 99px;
-      font-size: calc(12px * var(--font-scale, 1));
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .notice-tab:hover {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    .notice-tab[aria-selected="true"] {
-      background: var(--accent-btn);
-      border-color: var(--accent-btn);
-      color: #111111;
-      font-weight: 700;
-    }
-
-    .notice-pager {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: calc(12px * var(--font-scale, 1));
-      color: var(--muted);
-    }
-
-    .notice-panel[hidden] {
-      display: none;
-    }
-
-    .viz-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      align-items: start;
-    }
-
-    .viz-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
-    }
-
-    .viz-title {
-      font-size: calc(12px * var(--font-scale, 1));
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .viz-title span.sub {
-      font-weight: 500;
-      color: var(--muted);
-      font-size: calc(11px * var(--font-scale, 1));
-    }
-
-    .bar-row {
-      margin-bottom: 9px;
-    }
-
-    .bar-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .bar-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: calc(12px * var(--font-scale, 1));
-      margin-bottom: 4px;
-      color: var(--text);
-    }
-
-    .bar-label span.num {
-      font-family: "JetBrains Mono", Consolas, monospace;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .bar-track {
-      height: 8px;
-      background: var(--tag-bg);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 99px;
-      background: var(--accent-btn);
-      transition: width 0.25s ease;
-    }
-
-    .bar-fill.blue {
-      background: var(--pos-color);
-    }
-
-    .bar-fill.muted {
-      background: var(--muted);
-      opacity: 0.65;
-    }
-
-    .stacked-bar {
-      display: flex;
-      height: 12px;
-      border-radius: 99px;
-      overflow: hidden;
-      background: var(--tag-bg);
-      margin: 8px 0 8px;
-    }
-
-    .stacked-seg-c4 {
-      background: var(--pos-color);
-    }
-
-    .stacked-seg-c6 {
-      background: var(--accent-btn);
-    }
-
-    .legend-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: calc(12px * var(--font-scale, 1));
-      color: var(--text);
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .legend-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 2px;
-      display: inline-block;
-    }
-
-    .mini-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
-    }
-
-    .mini-kpi {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
-
-    .mini-kpi .kpi-num {
-      font-size: calc(18px * var(--font-scale, 1));
-      font-weight: 800;
-      color: var(--accent);
-      font-family: "JetBrains Mono", Consolas, monospace;
-      line-height: 1.2;
-    }
-
-    .mini-kpi .kpi-name {
-      font-size: calc(12px * var(--font-scale, 1));
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 2px;
-    }
-
-    .mini-kpi .kpi-ex {
-      font-size: calc(11px * var(--font-scale, 1));
-      color: var(--muted);
-      margin-top: 4px;
-      line-height: 1.4;
-    }
-
-    .notice-takeaway {
-      margin-top: 10px;
-      font-size: calc(12px * var(--font-scale, 1));
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .notice-takeaway strong {
-      color: var(--text);
-    }
-
-    .notice-body code {
-      font-family: "JetBrains Mono", Consolas, monospace;
-      font-size: calc(11px * var(--font-scale, 1));
-      background: var(--tag-bg);
-      padding: 1px 5px;
-      border-radius: 4px;
-      color: var(--text);
-    }
-
-    .controls-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .field label {
-      font-size: calc(12px * var(--font-scale, 1));
-      color: var(--muted);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    select,
-    input[type="text"],
-    input[type="number"] {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 10px;
-      border-radius: 6px;
-      font-size: calc(14px * var(--font-scale, 1));
-      outline: none;
-      transition: border-color 0.15s;
-      max-width: 100%;
-    }
-
-    select:focus,
-    input:focus {
-      border-color: var(--accent);
-    }
-
-    .range-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .range-row input {
-      width: 100%;
-      min-width: 0;
-    }
-
-    .alpha-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .alpha-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      min-width: 32px;
-      padding: 5px 8px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: calc(13px * var(--font-scale, 1));
-      font-family: inherit;
-      font-weight: 600;
-      text-align: center;
-      transition: 0.15s;
-    }
-
-    .alpha-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .alpha-btn.active {
-      background: var(--accent-btn);
-      color: #111111;
-      border-color: var(--accent-btn);
-      font-weight: 700;
-    }
-
-    /* 词性多选胶囊组 */
-    .pos-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .pos-pill {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 5px 9px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: calc(12px * var(--font-scale, 1));
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: 0.15s;
-    }
-
-    .pos-pill .cnt {
-      font-size: calc(11px * var(--font-scale, 1));
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .pos-pill:hover {
-      border-color: var(--accent);
-    }
-
-    .pos-pill.active {
-      background: var(--accent-btn);
-      color: #111111;
-      border-color: var(--accent-btn);
-      font-weight: 700;
-    }
-
-    .pos-pill.active .cnt {
-      color: #222222;
-    }
-
-    /* 前后缀快捷筛选面板 */
-    .affix-panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .affix-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: calc(12px * var(--font-scale, 1));
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .affix-header-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--pos-color);
-      font-size: calc(12px * var(--font-scale, 1));
-      font-weight: 600;
-      cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-
-    .link-btn:hover {
-      background: var(--tag-bg);
-    }
-
-    .affix-group {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .affix-group:last-child {
-      margin-bottom: 0;
-    }
-
-    .affix-group.collapsed-group {
-      display: none;
-    }
-
-    .affix-panel.expanded .affix-group.collapsed-group {
-      display: flex;
-    }
-
-    .affix-group-title {
-      flex: 0 0 calc(68px * var(--font-scale, 1));
-      font-size: calc(12px * var(--font-scale, 1));
-      color: var(--muted);
-      font-weight: 600;
-      padding-top: 4px;
-    }
-
-    .affix-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .affix-chip {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 3px 9px;
-      border-radius: 99px;
-      font-size: calc(12px * var(--font-scale, 1));
-      font-family: "JetBrains Mono", Consolas, monospace;
-      cursor: pointer;
-      transition: 0.15s;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .affix-chip span.hint {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: calc(11px * var(--font-scale, 1));
-      color: var(--muted);
-    }
-
-    .affix-chip:hover {
-      border-color: var(--accent);
-    }
-
-    .affix-chip.active {
-      background: var(--accent-btn);
-      color: #111111;
-      border-color: var(--accent-btn);
-      font-weight: 700;
-    }
-
-    .affix-chip.active span.hint {
-      color: #222222;
-    }
-
-    /* 分组复习与打字导出控制条 */
-    .export-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .export-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      font-size: calc(13px * var(--font-scale, 1));
-    }
-
-    .export-controls select,
-    .export-controls input[type="number"] {
-      padding: 5px 8px;
-      font-size: calc(13px * var(--font-scale, 1));
-    }
-
-    .export-controls input[type="number"] {
-      width: 72px;
-    }
-
-    .batch-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .batch-nav[hidden] {
-      display: none;
-    }
-
-    .batch-indicator {
-      font-size: calc(12px * var(--font-scale, 1));
-      color: var(--muted);
-      font-weight: 600;
-      min-width: 76px;
-      text-align: center;
-    }
-
-    .checkbox-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      color: var(--text);
-      font-size: calc(13px * var(--font-scale, 1));
-      user-select: none;
-    }
-
-    .action-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    /* 当前已启用筛选汇总与重置条 */
-    .active-filters-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-      font-size: calc(12px * var(--font-scale, 1));
-    }
-
-    .active-filters-list {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .active-filters-label {
-      color: var(--muted);
-      font-weight: 600;
-      margin-right: 2px;
-    }
-
-    .active-filters-empty {
-      color: var(--muted);
-    }
-
-    .filter-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--accent-dim);
-      border: 1px solid var(--accent);
-      color: var(--text);
-      padding: 3px 8px;
-      border-radius: 99px;
-      font-size: calc(12px * var(--font-scale, 1));
-      font-weight: 600;
-    }
-
-    .filter-pill-remove {
-      background: none;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      padding: 0 2px;
-      font-size: calc(13px * var(--font-scale, 1));
-      line-height: 1;
-      font-weight: 700;
-    }
-
-    .filter-pill-remove:hover {
-      color: var(--danger-text);
-    }
-
-    .stats {
-      font-size: calc(14px * var(--font-scale, 1));
-      color: var(--muted);
-    }
-
-    .stats strong {
-      color: var(--accent);
-      font-size: calc(16px * var(--font-scale, 1));
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    button.btn {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: calc(13px * var(--font-scale, 1));
-      font-weight: 600;
-      transition: 0.15s;
-    }
-
-    button.btn:hover:not(:disabled) {
-      border-color: var(--accent);
-    }
-
-    button.btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    button.btn-sm {
-      padding: 4px 10px;
-      font-size: calc(12px * var(--font-scale, 1));
-    }
-
-    button.btn-primary {
-      background: var(--accent-btn);
-      color: #111111;
-      border-color: var(--accent-btn);
-      font-weight: 700;
-    }
-
-    button.btn-primary:hover {
-      opacity: 0.9;
-    }
-
-    .output-box {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    textarea {
-      width: 100%;
-      height: 150px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-family: "JetBrains Mono", Consolas, monospace;
-      font-size: calc(13px * var(--font-scale, 1));
-      padding: 12px;
-      border-radius: 6px;
-      resize: vertical;
-      outline: none;
-    }
-
-    textarea:focus {
-      border-color: var(--accent);
-    }
-
-    .preview-meta {
-      margin-top: 12px;
-      font-size: calc(12px * var(--font-scale, 1));
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .word-cards {
-      margin-top: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      max-height: 380px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .word-chip {
-      background: var(--tag-bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: calc(13px * var(--font-scale, 1));
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .word-chip .word-text {
-      font-weight: 600;
-    }
-
-    .word-chip .lvl {
-      font-size: calc(10px * var(--font-scale, 1));
-      padding: 1px 5px;
-      border-radius: 3px;
-      background: rgba(128, 128, 128, 0.14);
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .word-chip.cet6 .lvl {
-      background: var(--accent-dim);
-      color: var(--accent);
-    }
-
-    .word-chip .pos {
-      font-size: calc(11px * var(--font-scale, 1));
-      color: var(--pos-color);
-      font-weight: 500;
-    }
-
-    .word-chip .sym-tag {
-      font-size: calc(10px * var(--font-scale, 1));
-      padding: 0 4px;
-      border-radius: 3px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-
-    .word-chip .variant-tag {
-      font-size: calc(10px * var(--font-scale, 1));
-      padding: 1px 5px;
-      border-radius: 3px;
-      background: var(--info-bg);
-      border: 1px solid var(--info-border);
-      color: var(--info-text);
-      font-weight: 600;
-    }
-
-    .word-chip .variant-tag.grammar {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger-text);
-    }
-
-    .word-chip .variant-tag.semantic {
-      background: var(--accent-dim);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .word-chip .variant-note {
-      font-size: calc(11px * var(--font-scale, 1));
-      color: var(--muted);
-    }
-
-    .word-chip .freq-tag {
-      font-size: calc(10px * var(--font-scale, 1));
-      padding: 0 4px;
-      border-radius: 3px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-
-    .word-chip .freq-tag.core {
-      background: rgba(22, 163, 74, 0.12);
-      border-color: rgba(22, 163, 74, 0.35);
-      color: #15803d;
-      font-weight: 600;
-    }
-
-    [data-theme="dark"] .word-chip .freq-tag.core {
-      color: #86efac;
-    }
-
-    .word-chip .freq-tag.rare {
-      background: rgba(147, 51, 234, 0.12);
-      border-color: rgba(147, 51, 234, 0.35);
-      color: #7e22ce;
-      font-weight: 600;
-    }
-
-    [data-theme="dark"] .word-chip .freq-tag.rare {
-      color: #d8b4fe;
-    }
-
-    input[type="file"] {
-      display: none;
-    }
-
-    dialog.feedback-dialog {
-      background: var(--panel);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0;
-      width: min(520px, 92vw);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-    }
-
-    dialog.feedback-dialog::backdrop {
-      background: rgba(15, 17, 23, 0.55);
-      backdrop-filter: blur(2px);
-    }
-
-    .dialog-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .dialog-head h2 {
-      margin: 0;
-      font-size: calc(16px * var(--font-scale, 1));
-    }
-
-    .dialog-body {
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      font-size: calc(13px * var(--font-scale, 1));
-    }
-
-    .dialog-body textarea {
-      height: 110px;
-      font-family: inherit;
-    }
-
-    .dialog-hint {
-      font-size: calc(12px * var(--font-scale, 1));
-      color: var(--muted);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
-    }
-
-    .dialog-foot {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 8px;
-      padding: 12px 18px;
-      border-top: 1px solid var(--border);
-    }
-
-    footer.site-footer {
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: calc(12px * var(--font-scale, 1));
-      color: var(--muted);
-    }
-
-    footer.site-footer a {
-      color: var(--pos-color);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    footer.site-footer a:hover {
-      text-decoration: underline;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    @media (max-width: 640px) {
-      .container {
-        padding: 16px 12px 48px;
-      }
-
-      .affix-group {
-        flex-direction: column;
-        gap: 6px;
-      }
-
-      .affix-group-title {
-        flex: none;
-        padding-top: 0;
-      }
-    }
-  </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("vocab_filter_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+        var s = localStorage.getItem("vocab_filter_font_scale");
+        if (s === "1" || s === "1.125" || s === "1.25" || s === "1.5") {
+          document.documentElement.style.setProperty("--font-scale", s);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles/app.css" />
 </head>
 
-<body>
-  <div class="container">
-    <header>
-      <div class="header-brand">
-        <h1>
-          <span id="siteTitleText">CET-4/6 词汇筛选器</span>
-          <span class="badge" id="deckBadge">2016 大纲 · 8,006 词</span>
-        </h1>
-        <div class="deck-switcher" id="deckSwitcherWrap">
-          <label for="deckSelector">词库</label>
-          <select id="deckSelector" aria-label="切换词库">
-            <option value="cet46">大学英语四、六级 (CET-4 / CET-6)</option>
-          </select>
-        </div>
-      </div>
-      <div class="header-actions">
-        <div class="font-size-control" role="group" aria-label="字号大小">
-          <span class="font-size-label">字号</span>
-          <button type="button" class="font-btn" data-scale="1" title="标准 (100%)">标准</button>
-          <button type="button" class="font-btn" data-scale="1.15" title="偏大 (115%)">大</button>
-          <button type="button" class="font-btn" data-scale="1.3" title="大号 · 适合 2K 屏 (130%)">超大</button>
-          <button type="button" class="font-btn" data-scale="1.45" title="特大 (145%)">特大</button>
-        </div>
-        <button type="button" class="btn" id="themeToggleBtn" title="切换浅色/深色主题">🌙 深色模式</button>
-        <button type="button" class="btn" id="feedbackOpenBtn" title="反馈词条错误或功能建议">🐛 反馈/报错</button>
-        <input type="file" id="fileInput" accept=".json" />
-      </div>
-    </header>
-
-    <main>
-    <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
-      <span id="statusText"></span>
-      <label for="fileInput" class="file-upload-btn" id="fallbackUploadBtn" hidden>📂 手动选择词库 JSON</label>
+<body data-mobile-view="filters">
+  <!-- 移动端顶部栏 (<960px) -->
+  <header class="mobile-header">
+    <div class="mobile-brand">
+      <svg class="icon icon-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span class="mobile-brand-title">英语词库筛选器</span>
+      <span class="tag tag-lvl" id="mobileDeckTag">CET-4/6</span>
     </div>
-
-    <!-- 词库与官方大纲差异说明（分页 + 数据可视化图表） -->
-    <details class="notice-box" id="noticeBox">
-      <summary class="notice-header">
-        <span>📊 词库数据概览与官方大纲差异说明（共 4 页）</span>
-        <span class="notice-toggle-hint" aria-hidden="true"></span>
-      </summary>
-      <div class="notice-body">
-        <div class="notice-tabs-bar">
-          <div class="notice-tabs" role="tablist" aria-label="数据说明分页">
-            <button type="button" class="notice-tab" role="tab" aria-selected="true" data-notice-page="0">1. 词量与口径</button>
-            <button type="button" class="notice-tab" role="tab" aria-selected="false" data-notice-page="1">2. 英美拼写</button>
-            <button type="button" class="notice-tab" role="tab" aria-selected="false" data-notice-page="2">3. 特殊符号</button>
-            <button type="button" class="notice-tab" role="tab" aria-selected="false" data-notice-page="3">4. 词性标签</button>
-          </div>
-          <div class="notice-pager">
-            <button type="button" class="btn btn-sm" id="noticePrevBtn">◀</button>
-            <span id="noticePageIndicator">1 / 4</span>
-            <button type="button" class="btn btn-sm" id="noticeNextBtn">▶</button>
-          </div>
-        </div>
-
-        <!-- 第 1 页：词量与分级分布（动态渲染） -->
-        <div class="notice-panel" role="tabpanel" data-notice-panel="0">
-          <div class="viz-grid" id="overviewTab1"></div>
-        </div>
-
-        <!-- 第 2 页：英美拼写与语法分层（动态渲染） -->
-        <div class="notice-panel" role="tabpanel" data-notice-panel="1" hidden>
-          <div class="viz-card" id="overviewTab2"></div>
-        </div>
-
-        <!-- 第 3 页：特殊符号与重音词明细（动态渲染） -->
-        <div class="notice-panel" role="tabpanel" data-notice-panel="2" hidden>
-          <div id="overviewTab3"></div>
-        </div>
-
-        <!-- 第 4 页：词性标签来源与实时分布 -->
-        <div class="notice-panel" role="tabpanel" data-notice-panel="3" hidden>
-          <div class="viz-card">
-            <div class="viz-title">WordNet 自动词性分布 <span class="sub">一词可含多词性 · 实时统计</span></div>
-            <div id="posChartContainer"></div>
-            <div class="notice-takeaway">
-              <strong>说明：</strong>官方大纲不含词性与主题；标签由 <strong>NLTK WordNet</strong> 自动映射，部分虚词（介词/连词/代词）归入 <code>other</code>，一词多义词可能仅覆盖主要义项，仅供参考。
-            </div>
-          </div>
-        </div>
-      </div>
-    </details>
-
-    <div class="alpha-bar" id="alphaBar" aria-label="首字母筛选"></div>
-
-    <div class="controls-grid">
-      <div class="field" id="levelField">
-        <label>级别 (Level · 支持多选)</label>
-        <div class="pos-pills" id="levelFilterGroup" role="group" aria-label="级别多选"></div>
-      </div>
-
-      <div class="field" id="headwordField">
-        <label for="headwordFilter">词条类型 (Entry Type)</label>
-        <select id="headwordFilter">
-          <option value="ALL">全部 (含派生词与变体)</option>
-          <option value="HEAD">仅主词头 (核心词)</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="phraseFilter">单词 / 短语 (Word / Phrase)</label>
-        <select id="phraseFilter">
-          <option value="ALL">全部（单词 + 短语）</option>
-          <option value="WORD_ONLY">仅单词（不含空格）</option>
-          <option value="PHRASE_ONLY">仅短语（含空格多词）</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="symbolFilter">特殊符号词条 (Symbols &amp; Accents)</label>
-        <select id="symbolFilter">
-          <option value="keep">保留原词 (默认 · 含 - / ' / 重音)</option>
-          <option value="only">仅显示含符号词 (含 - / ' / 空格 / 重音)</option>
-          <option value="exclude">过滤含符号词 (仅纯英文字母)</option>
-          <option value="strip">剥离符号并转纯字母 (自动去重)</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="spellingFilter">英美拼写与语法 (US / UK)</label>
-        <select id="spellingFilter">
-          <option value="ALL">全部词条（保留英美双拼）</option>
-          <option value="ONLY_US">偏好美式（过滤纯英式变体）</option>
-          <option value="ONLY_UK">偏好英式（过滤纯美式变体）</option>
-          <option value="US_UK">仅看全部英美差异词</option>
-          <option value="US_UK_SPELLING">↳ 仅纯拼写变体（同义可互换）</option>
-          <option value="US_UK_GRAMMAR">↳ 仅词性语法区分（n. / v.）</option>
-          <option value="US_UK_SEMANTIC">↳ 仅语义语境分化（特定义项）</option>
-          <option value="US_UK_STYLE">↳ 仅风格习惯变体</option>
-          <option value="NORMAL">排除所有英美差异词</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label>词性 (Part of Speech · 支持多选)</label>
-        <div class="pos-pills" id="posFilterGroup" role="group" aria-label="词性多选"></div>
-      </div>
-
-      <div class="field">
-        <label for="freqFilter">日常使用频次 (Usage Frequency)</label>
-        <select id="freqFilter">
-          <option value="ALL">全部频次</option>
-          <option value="PRACTICAL">⭐ 实用高频合集（核心 + 常用）</option>
-          <option value="core">↳ 核心超高频（Zipf ≥ 5.0）</option>
-          <option value="common">↳ 日常常用词（Zipf 4.0–5.0）</option>
-          <option value="medium">中频进阶词（Zipf 3.0–4.0）</option>
-          <option value="rare">低频 / 生僻词（Zipf &lt; 3.0）</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="topicFilter">场景主题 (Scene Topic)</label>
-        <select id="topicFilter">
-          <option value="ALL">全部主题</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label>单词长度 (字母数 Min - Max)</label>
-        <div class="range-row">
-          <input type="number" id="minLen" min="1" max="25" value="1" aria-label="最小词长" />
-          <span>~</span>
-          <input type="number" id="maxLen" min="1" max="25" value="22" aria-label="最大词长" />
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="searchFilter">自定义关键词 / 正则 (可与下方词缀叠加)</label>
-        <input type="text" id="searchFilter" placeholder="输入自定义关键词或正则，如 ^re.*tion$" />
-      </div>
+    <div class="mobile-header-actions">
+      <button type="button" class="btn-util" id="mobileThemeToggleBtn" title="切换浅色/深色模式">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span>深色</span>
+      </button>
+      <button type="button" class="btn-util" id="mobileHelpBtn" title="使用帮助">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+        <span>帮助</span>
+      </button>
     </div>
+  </header>
 
-    <!-- 分类整理的前后缀快捷选择面板 -->
-    <div class="affix-panel" id="affixPanel">
-      <div class="affix-header">
-        <span>⚡ 常用前后缀 &amp; 指法模式快捷筛选（支持多选，按并集 OR 匹配；可与上方自定义正则叠加）</span>
-        <div class="affix-header-actions">
-          <button type="button" class="link-btn" id="clearAffixBtn">清空匹配</button>
-          <button type="button" class="link-btn" id="toggleAffixMoreBtn">展开更多词缀 ▾</button>
-        </div>
-      </div>
-      <div id="affixGroupsContainer"></div>
-    </div>
-
-    <!-- 学习分组与盲打导出设置 -->
-    <div class="export-bar">
-      <div class="export-controls">
-        <label for="exportMode"><strong>导出范围：</strong></label>
-        <select id="exportMode">
-          <option value="all">全部命中词</option>
-          <option value="batch">按组分页复习</option>
-          <option value="sample">随机抽取定量词</option>
-        </select>
-
-        <span class="batch-nav" id="batchSizeWrap" hidden>
-          <label for="batchSize">每组/抽样</label>
-          <input type="number" id="batchSize" min="10" max="2000" step="10" value="100" />
-          <span>词</span>
-        </span>
-
-        <span class="batch-nav" id="batchPager" hidden>
-          <button type="button" class="btn btn-sm" id="prevBatchBtn">◀ 上一组</button>
-          <span class="batch-indicator" id="batchIndicator">第 1 / 1 组</span>
-          <button type="button" class="btn btn-sm" id="nextBatchBtn">下一组 ▶</button>
-        </span>
-
-        <span class="batch-nav" id="resampleWrap" hidden>
-          <button type="button" class="btn btn-sm" id="resampleBtn">🎲 换一批</button>
-        </span>
-      </div>
-
-      <div class="export-controls">
-        <label for="sortOrder"><strong>排序：</strong></label>
-        <select id="sortOrder">
-          <option value="default">默认字母序</option>
-          <option value="freq_desc">高频优先 ↓</option>
-          <option value="freq_asc">生僻优先 ↑</option>
-          <option value="len_asc">短词优先 ↑</option>
-          <option value="len_desc">长词优先 ↓</option>
-        </select>
-
-        <label class="checkbox-label" title="将 TV、BBQ、I、Celsius 等含大写词条转为纯小写">
-          <input type="checkbox" id="lowercaseToggle" />
-          <span>全部转小写</span>
-        </label>
-      </div>
-    </div>
-
-    <!-- 当前已启用筛选说明与一键重置 -->
-    <div class="active-filters-bar" id="activeFiltersBar" aria-live="polite">
-      <div class="active-filters-list" id="activeFiltersList">
-        <span class="active-filters-label">当前筛选：</span>
-        <span class="active-filters-empty">默认全量（未启用过滤条件）</span>
-      </div>
-      <button type="button" class="btn btn-sm" id="resetFiltersBtn" disabled>🔄 重置全部筛选</button>
-    </div>
-
-    <div class="action-bar">
-      <div class="stats">
-        词库可用 <strong id="totalCount">0</strong> 词 · 当前筛选命中 <strong id="matchCount">0</strong> 词 · 本次导出 <strong id="exportCount">0</strong> 词
-      </div>
-      <div class="btn-group">
-        <button type="button" class="btn" id="shuffleBtn">🔀 打乱当前导出顺序</button>
-        <button type="button" class="btn" id="sepToggleBtn">分隔符：空格</button>
-        <button type="button" class="btn btn-primary" id="copyBtn">📋 复制文本</button>
-        <button type="button" class="btn" id="downloadBtn">💾 下载 .txt</button>
-      </div>
-    </div>
-
-    <div class="output-box">
-      <textarea id="mtOutput" readonly placeholder="正在自动加载词库清单 ./vocab/manifest.json..."></textarea>
-      <div class="preview-meta" id="previewMeta"></div>
-      <div class="word-cards" id="previewGrid"></div>
-    </div>
-    </main>
-
-    <noscript>
-      <div class="status-banner visible error" style="margin-top: 14px;">
-        本工具为纯静态前端应用，需要启用浏览器 JavaScript 以加载并筛选《全国大学英语四、六级考试大纲（2016年修订版）》8,006 词结构化词库（CET-4 6,290 词 + CET-6 增量 1,716 词）。
-      </div>
-    </noscript>
-
-    <footer class="site-footer">
-      <div id="footerSourceText">English Vocab Filter v1.3.0 · 仅供学习与教学参考</div>
-      <div class="footer-links">
-        <a href="https://github.com/zengtai/english-vocab-filter" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-        <a href="https://github.com/zengtai/english-vocab-filter/issues" target="_blank" rel="noopener noreferrer">反馈与纠错 (Issues)</a>
-      </div>
-    </footer>
+  <!-- 移动端双视图分段切换 (<960px, LAY-02) -->
+  <div class="mobile-view-tabs" role="tablist" aria-label="移动端视图切换">
+    <button type="button" class="mobile-tab-btn" role="tab" id="mobileTabFilters" aria-selected="true">筛选条件</button>
+    <button type="button" class="mobile-tab-btn" role="tab" id="mobileTabResults" aria-selected="false">结果预览 (<span id="mobileTabCount">—</span>)</button>
   </div>
 
-  <!-- GitHub 反馈 / 报错弹窗 -->
-  <dialog class="feedback-dialog" id="feedbackDialog" aria-labelledby="feedbackTitle">
+  <!-- Notion 双栏应用外壳 (Desktop >=960px: 左侧 300px 通高暖灰侧边栏 + 右侧纯白文档画布) -->
+  <div class="app-shell">
+    <!-- 左栏：Notion 暖米灰侧边栏 -->
+    <aside class="sidebar" aria-label="词库与筛选条件">
+      <!-- 工作区标识 -->
+      <div class="sidebar-brand">
+        <svg class="icon icon-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span class="sidebar-brand-name">English Vocab Filter</span>
+        <span class="tag tag-lvl">v2.0</span>
+      </div>
+
+      <!-- 词库选择 -->
+      <section class="sidebar-block" aria-labelledby="deckCardTitle">
+        <div class="field">
+          <label id="deckCardTitle" for="deckSelector">当前词库</label>
+          <select id="deckSelector" aria-label="切换词库">
+            <option value="cet46">加载词库清单中…</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- 快捷方案与配置 (PRE-01 & SAV-02) -->
+      <details class="filter-section" id="presetSection" open>
+        <summary>
+          <span class="summary-title">
+            <span class="chevron" aria-hidden="true">▾</span>
+            <span>快捷方案</span>
+          </span>
+        </summary>
+        <div class="section-body">
+          <div class="preset-grid" role="group" aria-label="快捷任务预设">
+            <button type="button" class="preset-btn" data-preset="exam_high">
+              <strong>考试高频词</strong>
+              <span>高频实用核心词</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="daily_50">
+              <strong>每日 50 词</strong>
+              <span>随机抽样 50 词</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="typing_drill">
+              <strong>短词拼写</strong>
+              <span>4–8 字符 · 100 词</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="affix_study">
+              <strong>词缀记忆</strong>
+              <span>展开词缀自由组合</span>
+            </button>
+          </div>
+          <div class="preset-status" id="presetStatus" hidden></div>
+
+          <div class="scheme-actions">
+            <button type="button" class="btn btn-sm" id="shareLinkBtn" title="复制包含筛选与随机种子的可复现链接">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg>
+              <span>分享链接</span>
+            </button>
+            <button type="button" class="btn btn-sm" id="schemesOpenBtn" title="管理自定义方案及 JSON 导入导出">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              <span>方案管理</span>
+            </button>
+          </div>
+        </div>
+      </details>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- 基础筛选（默认展开，LAY-03） -->
+      <details class="filter-section" id="basicSection" open>
+        <summary>
+          <span class="summary-title">
+            <span class="chevron" aria-hidden="true">▾</span>
+            <span>基础筛选</span>
+          </span>
+          <span class="active-count-badge" id="basicActiveBadge" hidden>0</span>
+        </summary>
+        <div class="section-body">
+          <div class="field" id="levelField">
+            <span class="field-label">词表级别（多选）</span>
+            <div class="pill-group" id="levelFilterGroup" role="group" aria-label="级别多选"></div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">词性（多选）</span>
+            <div class="pill-group" id="posFilterGroup" role="group" aria-label="词性多选"></div>
+          </div>
+
+          <div class="field" id="freqField">
+            <label for="freqFilter">日常使用频次</label>
+            <select id="freqFilter">
+              <option value="ALL">全部频次</option>
+              <option value="PRACTICAL">实用高频合集（核心 + 常用）</option>
+              <option value="core">↳ 核心超高频（Zipf ≥ 5.0）</option>
+              <option value="common">↳ 日常常用词（Zipf 4.0–5.0）</option>
+              <option value="medium">中频进阶词（Zipf 3.0–4.0）</option>
+              <option value="rare">低频 / 生僻词（Zipf &lt; 3.0）</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="topicFilter">场景主题（支持关键词过滤）</label>
+            <input type="search" id="topicSearch" class="topic-search-input" placeholder="搜索主题，如：学术 / 金融…" aria-label="搜索场景主题" />
+            <select id="topicFilter">
+              <option value="ALL">全部主题</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <span class="field-label">单词长度（字符数 Min – Max）</span>
+            <div class="range-row">
+              <input type="number" id="minLen" min="1" max="30" placeholder="最小" aria-label="最小词长" />
+              <span class="range-tilde">~</span>
+              <input type="number" id="maxLen" min="1" max="30" placeholder="最大" aria-label="最大词长" />
+            </div>
+            <div class="field-error" id="lengthError" role="alert" hidden></div>
+          </div>
+        </div>
+      </details>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- 进阶筛选（默认折叠，LAY-03） -->
+      <details class="filter-section" id="advancedSection">
+        <summary>
+          <span class="summary-title">
+            <span class="chevron" aria-hidden="true">▾</span>
+            <span>进阶筛选（首字母 / 形态 / 英美）</span>
+          </span>
+          <span class="active-count-badge" id="advancedActiveBadge" hidden>0</span>
+        </summary>
+        <div class="section-body">
+          <div class="field">
+            <span class="field-label">首字母索引（A–Z · 支持多选）</span>
+            <div class="alpha-grid" id="alphaBar" role="group" aria-label="首字母多选"></div>
+          </div>
+
+          <div class="field" id="headwordField">
+            <label for="headwordFilter">词条类型</label>
+            <select id="headwordFilter">
+              <option value="ALL">全部（含派生词与变体）</option>
+              <option value="HEAD">仅主词头（核心词）</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="phraseFilter">单词 / 短语形态</label>
+            <select id="phraseFilter">
+              <option value="ALL">全部（单词 + 短语）</option>
+              <option value="WORD_ONLY">仅单词（不含空格）</option>
+              <option value="PHRASE_ONLY">仅短语（含空格多词）</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="symbolFilter">特殊符号与变音符 (- / ' / é)</label>
+            <select id="symbolFilter">
+              <option value="keep">保留原词（默认 · 含符号与重音）</option>
+              <option value="only">仅显示含符号词（含 - / ' / 空格 / 重音）</option>
+              <option value="exclude">过滤含符号词（仅纯英文字母）</option>
+              <option value="strip">剥离符号并转纯字母（自动去重）</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="spellingFilter">英美拼写与语法分层 (US / UK)</label>
+            <select id="spellingFilter">
+              <option value="ALL">全部词条（保留英美双拼）</option>
+              <option value="ONLY_US">偏好美式（过滤纯英式变体）</option>
+              <option value="ONLY_UK">偏好英式（过滤纯美式变体）</option>
+              <option value="US_UK">仅看全部英美差异词</option>
+              <option value="US_UK_SPELLING">↳ 仅纯拼写变体（同义可互换）</option>
+              <option value="US_UK_GRAMMAR">↳ 仅词性语法区分（n. / v.）</option>
+              <option value="US_UK_SEMANTIC">↳ 仅语义语境分化（特定义项）</option>
+              <option value="US_UK_STYLE">↳ 仅风格习惯变体</option>
+              <option value="NORMAL">排除所有英美差异词</option>
+            </select>
+          </div>
+        </div>
+      </details>
+
+      <!-- 专业与语言学筛选：关键词/正则 + 词缀（默认折叠，LAY-03） -->
+      <details class="filter-section" id="proSection">
+        <summary>
+          <span class="summary-title">
+            <span class="chevron" aria-hidden="true">▾</span>
+            <span>专业筛选（关键词 / 正则 / 词缀）</span>
+          </span>
+          <span class="active-count-badge" id="proActiveBadge" hidden>0</span>
+        </summary>
+        <div class="section-body">
+          <div class="field">
+            <div class="field-head">
+              <label for="searchFilter">关键词匹配模式</label>
+              <div class="mode-toggle" role="group" aria-label="匹配模式切换">
+                <button type="button" id="modeLiteralBtn" aria-pressed="true">普通</button>
+                <button type="button" id="modeRegexBtn" aria-pressed="false">正则</button>
+              </div>
+            </div>
+            <input type="text" id="searchFilter" placeholder="输入字母片段或切换正则，如 ^un.*tion$" />
+            <div class="field-error" id="keywordError" role="alert" hidden></div>
+          </div>
+
+          <div class="field pro-field-divider">
+            <div class="field-head">
+              <span class="field-label">词缀快捷标签（多选 OR）</span>
+              <button type="button" class="link-danger-dashed" id="clearAffixBtn">清空</button>
+            </div>
+            <div class="affix-tabs" id="affixTabs" role="tablist" aria-label="词缀分类切换"></div>
+            <div class="affix-container" id="affixGroupsContainer"></div>
+          </div>
+
+          <div class="field pro-field-divider">
+            <div class="field-head">
+              <span class="field-label">指法专项（多选 OR）</span>
+              <button type="button" class="link-danger-dashed" id="clearTypingBtn">清空</button>
+            </div>
+            <div class="pill-group" id="typingDrillsContainer" role="group" aria-label="指法专项多选"></div>
+          </div>
+        </div>
+      </details>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- 左侧重置操作 -->
+      <button type="button" class="btn btn-sm btn-danger-outline" id="sidebarResetBtn" disabled>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>重置全部筛选条件</span>
+      </button>
+
+      <input type="file" id="fileInput" accept=".json" />
+      <input type="file" id="schemeImportInput" accept=".json" />
+    </aside>
+
+    <!-- 右栏：Notion 纯白文档画布 -->
+    <div class="workspace-pane">
+      <!-- 顶部极简 Notion 工具条 (48px) -->
+      <header class="top-header">
+        <div class="top-breadcrumb">
+          <span class="crumb-root">词库工作台</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current" id="deckBadge">加载中…</span>
+        </div>
+
+        <div class="header-actions">
+          <div class="font-control" role="group" aria-label="字号大小">
+            <span class="font-control-label">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg>
+              <span>字号</span>
+            </span>
+            <button type="button" class="font-btn" data-scale="1" title="标准 (100%)">标准</button>
+            <button type="button" class="font-btn" data-scale="1.125" title="偏大 (112.5%)">大</button>
+            <button type="button" class="font-btn" data-scale="1.25" title="大号 · 适合 2K 屏 (125%)">超大</button>
+            <button type="button" class="font-btn" data-scale="1.5" title="特大 (150%)">特大</button>
+          </div>
+          <button type="button" class="btn-util" id="themeToggleBtn" title="切换浅色/深色模式">
+            <svg class="icon" id="themeToggleIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span id="themeToggleText">深色模式</span>
+          </button>
+          <button type="button" class="btn-util" id="helpOpenBtn" title="使用帮助与统计口径说明">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+            <span>帮助</span>
+          </button>
+          <button type="button" class="btn-util" id="feedbackOpenBtn" title="反馈词条错误或功能建议">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>反馈</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 文档主体 -->
+      <main class="workspace-main">
+        <!-- 页面标题区 -->
+        <div class="doc-header">
+          <h1 id="siteTitleText">英语词库筛选工作台</h1>
+          <p class="doc-subtitle" id="siteSubtitle">按级别、词性、日常使用频次与语言学特征快速筛选词表，一键复制或导出 UTF-8 纯文本。</p>
+        </div>
+
+        <!-- 全局状态与提示条 -->
+        <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
+          <span id="statusText"></span>
+          <div class="status-actions">
+            <button type="button" class="btn btn-sm" id="retryLoadBtn" hidden>重试加载</button>
+            <label for="fileInput" class="file-upload-btn" id="fallbackUploadBtn" hidden>手动选择词库 JSON</label>
+          </div>
+        </div>
+
+        <!-- 3 列 KPI 指标条 (RES-01) -->
+        <div class="kpi-strip" aria-live="polite">
+          <div class="kpi-card">
+            <span class="kpi-label">当前词库总数</span>
+            <span class="kpi-value" id="kpiTotal">—</span>
+            <span class="kpi-sub" id="kpiDeckSub">等待加载</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">筛选命中词数</span>
+            <span class="kpi-value" id="kpiMatched">—</span>
+            <span class="kpi-sub" id="kpiCoverage">覆盖比例 —</span>
+          </div>
+          <div class="kpi-card kpi-focus">
+            <span class="kpi-label">即将导出词数</span>
+            <span class="kpi-value" id="kpiExported">—</span>
+            <span class="kpi-sub" id="kpiExportSub">全部命中</span>
+          </div>
+        </div>
+
+        <!-- 已启用筛选条（桌面端悬停该行时渐进显隐“清空全部”虚线链接，FLT-07） -->
+        <div class="active-filters-bar" id="activeFiltersBar" aria-live="polite">
+          <div class="active-filters-list" id="activeFiltersList">
+            <span class="active-filters-label">已启用筛选：</span>
+            <span class="kpi-sub">默认全量（未启用过滤条件）</span>
+          </div>
+          <button type="button" class="link-danger-dashed clear-all-hover" id="resetFiltersBtn" disabled>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>清空全部</span>
+          </button>
+        </div>
+
+        <!-- 去盒化导出与抽样工具条 (EXP-01~05) -->
+        <div class="export-toolbar">
+          <div class="export-row">
+            <div class="export-group">
+              <select id="exportMode" aria-label="导出范围">
+                <option value="all">全部命中</option>
+                <option value="batch">固定分组</option>
+                <option value="sample">随机抽样</option>
+              </select>
+
+              <span class="inline-ctrl" id="batchSizeWrap" hidden>
+                <input type="number" id="batchSize" min="1" max="10000" value="100" aria-label="每组或抽样词数" />
+                <span class="unit-label">词</span>
+              </span>
+
+              <span class="inline-ctrl" id="batchPager" hidden>
+                <button type="button" class="btn btn-sm" id="prevBatchBtn">上一组</button>
+                <span class="kpi-sub" id="batchIndicator">第 1 / 1 组</span>
+                <button type="button" class="btn btn-sm" id="nextBatchBtn">下一组</button>
+              </span>
+
+              <select id="sortOrder" aria-label="排序方式">
+                <option value="default">排序 · 默认基准</option>
+                <option value="freq_desc">排序 · 高频优先 ↓</option>
+                <option value="freq_asc">排序 · 生僻优先 ↑</option>
+                <option value="len_asc">排序 · 短词优先 ↑</option>
+                <option value="len_desc">排序 · 长词优先 ↓</option>
+              </select>
+
+              <span class="inline-ctrl" id="resampleWrap" hidden>
+                <button type="button" class="link-accent-dashed" id="resampleBtn" title="使用新随机种子重新抽样">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                  <span>换一批</span>
+                </button>
+                <span class="kpi-sub" id="seedDisplay" title="固定种子用于分享链接复现同一批随机词"></span>
+              </span>
+
+              <button type="button" class="link-accent-dashed" id="shuffleBtn" title="仅打乱当前导出词表的排列顺序，不重选成员">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
+                <span>打乱顺序</span>
+              </button>
+            </div>
+
+            <div class="export-ctas">
+              <button type="button" class="btn" id="downloadBtn" disabled>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span>下载 .txt</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="copyBtn" disabled>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span id="copyBtnLabel">复制词表</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-error" id="countError" role="alert" hidden></div>
+          <div class="export-notice" id="exportNotice" hidden></div>
+        </div>
+
+        <!-- Notion Database 词表预览区（词汇详情 / 词卡浏览 / 复制预览，每页 50 条） -->
+        <section class="database-section" aria-label="词表预览">
+          <div class="preview-header">
+            <div class="view-switcher" role="tablist" aria-label="预览视图切换">
+              <button type="button" class="view-btn" role="tab" data-preview="list" aria-selected="true">词汇详情</button>
+              <button type="button" class="view-btn" role="tab" data-preview="grid" aria-selected="false">词卡浏览</button>
+              <button type="button" class="view-btn" role="tab" data-preview="text" aria-selected="false">复制预览</button>
+            </div>
+
+            <div class="pager-bar" id="previewPager">
+              <span id="pageIndicator">第 1 / 1 页</span>
+              <button type="button" class="btn btn-sm" id="prevPageBtn">上一页</button>
+              <button type="button" class="btn btn-sm" id="nextPageBtn">下一页</button>
+            </div>
+          </div>
+
+          <!-- 复制预览专属文本格式栏（方案 3：仅在「复制预览」视图显示，所见即所得） -->
+          <div class="plain-format-bar" id="plainFormatBar" hidden>
+            <div class="plain-format-controls">
+              <span class="field-label">分隔方式</span>
+              <div class="mode-toggle" role="group" aria-label="导出分隔方式">
+                <button type="button" id="sepSpaceBtn" aria-pressed="true">空格</button>
+                <button type="button" id="sepNewlineBtn" aria-pressed="false">换行</button>
+              </div>
+              <label class="checkbox-label" title="将大写词条转为纯小写">
+                <input type="checkbox" id="lowercaseToggle" />
+                <span>全部转小写</span>
+              </label>
+            </div>
+            <span class="plain-format-hint" id="plainFormatHint">与「复制词表」及「下载 .txt」内容完全一致</span>
+          </div>
+
+          <div id="previewContent"></div>
+        </section>
+
+        <!-- 按需展开的 4 页词库数据概览 (RES-05) -->
+        <details class="overview-box" id="overviewBox">
+          <summary>
+            <span class="summary-title">
+              <span class="chevron" aria-hidden="true">▾</span>
+              <span>当前词库统计概览与来源说明（4 页图表）</span>
+            </span>
+          </summary>
+          <div class="overview-body">
+            <div class="overview-tabs" role="tablist" aria-label="词库概览分页">
+              <button type="button" class="overview-tab" role="tab" aria-selected="true" data-ov-page="0">1. 词量与分级</button>
+              <button type="button" class="overview-tab" role="tab" aria-selected="false" data-ov-page="1">2. 英美拼写</button>
+              <button type="button" class="overview-tab" role="tab" aria-selected="false" data-ov-page="2">3. 特殊符号</button>
+              <button type="button" class="overview-tab" role="tab" aria-selected="false" data-ov-page="3">4. 词性分布</button>
+            </div>
+            <div data-ov-panel="0"><div class="viz-grid" id="overviewTab1"></div></div>
+            <div data-ov-panel="1" hidden><div class="viz-card" id="overviewTab2"></div></div>
+            <div data-ov-panel="2" hidden><div id="overviewTab3"></div></div>
+            <div data-ov-panel="3" hidden>
+              <div class="viz-card">
+                <div class="viz-title">词性标签分布 <span class="sub">一词可含多标签，比例合计可能超过 100%</span></div>
+                <div id="posChartContainer"></div>
+                <div class="notice-takeaway" id="posSourceNote">
+                  注：CET-4/6 词性由 NLTK WordNet 自动映射；Oxford 与 CEFR-J 优先保留原表官方词性。部分虚词归入 other，仅供参考。
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <noscript>
+          <div class="status-banner visible error">
+            本工具为纯静态前端应用，需要启用浏览器 JavaScript 以加载并筛选内置英语词库。
+          </div>
+        </noscript>
+
+        <!-- 页面底部 -->
+        <footer class="site-footer">
+          <div id="footerSourceText">English Vocab Filter v2.0.0 · 仅供学习与教学参考</div>
+          <div class="footer-links">
+            <a href="https://github.com/zengtai/english-vocab-filter" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+            <a href="https://github.com/zengtai/english-vocab-filter/blob/main/DATA_AUDIT_REPORT.md" target="_blank" rel="noopener noreferrer">数据审计报告</a>
+            <a href="https://github.com/zengtai/english-vocab-filter/issues" target="_blank" rel="noopener noreferrer">反馈与纠错 (Issues)</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- 移动端底部固定操作栏 (<960px, LAY-02) -->
+  <div class="mobile-bottom-bar" id="mobileBottomBar">
+    <div class="mobile-bar-filters">
+      <div class="mobile-hit-summary">
+        <strong>命中 <span id="mobileHitNum">—</span> 词</strong>
+      </div>
+      <button type="button" class="btn btn-primary" id="mobileGoResultsBtn">查看结果与导出 →</button>
+    </div>
+    <div class="mobile-bar-results">
+      <button type="button" class="btn" id="mobileBackFiltersBtn">← 调条件</button>
+      <div class="mobile-result-ctas">
+        <button type="button" class="btn" id="mobileDownloadBtn" disabled>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span>下载</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="mobileCopyBtn" disabled>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span>复制词表</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 方案管理弹窗 (P2 SAV-02 · 含行内二次确认删除) -->
+  <dialog class="app-dialog" id="schemesDialog" aria-labelledby="schemesTitle">
     <div class="dialog-head">
-      <h2 id="feedbackTitle">🐛 反馈 / 报错</h2>
-      <button type="button" class="btn btn-sm" id="feedbackCloseBtn" aria-label="关闭">✕</button>
+      <h2 id="schemesTitle">自定义筛选方案管理</h2>
+      <button type="button" class="btn btn-sm" id="schemesCloseBtn" aria-label="关闭">× 关闭</button>
+    </div>
+    <div class="dialog-body">
+      <div class="field">
+        <label for="newSchemeName">保存当前筛选与导出配置为方案</label>
+        <div class="inline-form-row">
+          <input type="text" id="newSchemeName" placeholder="输入新方案名称，如：六级考前冲刺…" maxlength="40" />
+          <button type="button" class="btn btn-primary" id="saveSchemeBtn">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>
+            <span>保存当前</span>
+          </button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="field-label">已保存方案</span>
+        <div id="savedSchemesList" class="saved-schemes-list"></div>
+      </div>
+      <div class="dialog-hint">支持导出配置为 JSON 文件备份，或从 JSON 导入（导入时严格校验类型与范围，绝不执行输入内容）。</div>
+    </div>
+    <div class="dialog-foot">
+      <label for="schemeImportInput" class="btn btn-sm">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+        <span>导入 JSON</span>
+      </label>
+      <button type="button" class="btn btn-sm" id="exportSchemeJsonBtn">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <span>导出配置 JSON</span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- 帮助与口径说明弹窗 -->
+  <dialog class="app-dialog" id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-head">
+      <h2 id="helpTitle">使用说明与匹配规则</h2>
+      <button type="button" class="btn btn-sm" id="helpCloseBtn" aria-label="关闭">× 关闭</button>
+    </div>
+    <div class="dialog-body">
+      <div class="dialog-hint">
+        <strong>1. 筛选逻辑：</strong>同一多选类别内部为 <strong>或 (OR)</strong>（如同时选 <code>n.</code> 和 <code>v.</code>）；不同筛选维度之间为 <strong>且 (AND)</strong>；留空或选“全部”表示不限。
+      </div>
+      <div class="dialog-hint">
+        <strong>2. 计数口径：</strong><code>N</code> = 当前词库经符号规则归一化后的可筛选总量；<code>M</code> = 满足全部有效筛选条件的命中数；<code>E</code> = 当前分组/抽样实际导出的词数（恒满足 <code>0 ≤ E ≤ M ≤ N</code>）。
+      </div>
+      <div class="dialog-hint">
+        <strong>3. 格式与抽样独立：</strong>随机抽样后修改排序、全小写或分隔符<strong>不会重新抽样</strong>；纯文本预览、剪贴板复制与 <code>.txt</code> 下载共用同一序列化输出。
+      </div>
+      <div class="dialog-hint">
+        <strong>4. 分享复现：</strong>点击「分享链接」会附带词库版本与随机种子，他人打开可精确复现同一批筛选和抽样结果。
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-primary" id="helpCloseFootBtn">知道了</button>
+    </div>
+  </dialog>
+
+  <!-- GitHub 反馈 / 报错弹窗 -->
+  <dialog class="app-dialog" id="feedbackDialog" aria-labelledby="feedbackTitle">
+    <div class="dialog-head">
+      <h2 id="feedbackTitle">反馈 / 报错</h2>
+      <button type="button" class="btn btn-sm" id="feedbackCloseBtn" aria-label="关闭">× 关闭</button>
     </div>
     <div class="dialog-body">
       <div class="field">
@@ -1578,1585 +662,24 @@
       </div>
       <div class="field">
         <label for="fbWord">相关单词（可选）</label>
-        <input type="text" id="fbWord" placeholder="例如：practice / jewelery / sing" />
+        <input type="text" id="fbWord" placeholder="例如：practice / jewelry / sing" />
       </div>
       <div class="field">
         <label for="fbDetail">问题描述或建议</label>
-        <textarea id="fbDetail" placeholder="请简述遇到的问题、期望结果或改进建议..."></textarea>
+        <textarea id="fbDetail" placeholder="请简述遇到的问题、期望结果或改进建议…"></textarea>
       </div>
-      <div class="dialog-hint" id="fbEnvPreview">提交时将自动附带当前筛选条件与词库版本，便于快速定位问题。</div>
+      <div class="dialog-hint" id="fbContextPreview"></div>
     </div>
     <div class="dialog-foot">
-      <button type="button" class="btn" id="fbCopyBtn">📋 复制反馈内容</button>
+      <button type="button" class="btn" id="fbCopyBtn">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        <span>复制反馈内容</span>
+      </button>
       <button type="button" class="btn btn-primary" id="fbSubmitGithubBtn">前往 GitHub 提交 Issue ↗</button>
     </div>
   </dialog>
 
-  <script>
-    // GitHub 仓库地址（用于一键跳转提交反馈与报错 Issue）
-    const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
-    const APP_VERSION = "v1.3.0";
-
-    let deckManifest = null;
-    let currentDeck = null;
-    const deckCache = new Map();
-    let allWords = [];
-    let filteredWords = [];
-    let exportedWords = [];
-    const selectedLetters = new Set();
-    const selectedLevels = new Set();
-    const selectedPos = new Set();
-    const selectedAffixPatterns = new Set();
-    const affixLabelByPattern = new Map();
-    let useNewline = false;
-    let currentBatch = 1;
-    let currentSampleIndices = null;
-
-    // 常见前后缀与键位模式配置（按使用频率与场景分组）
-    const AFFIX_GROUPS = [
-      {
-        title: "高频前缀",
-        collapsed: false,
-        items: [
-          { label: "un-", hint: "否定", pattern: "^un.{2,}" },
-          { label: "re-", hint: "再/回", pattern: "^re.{3,}" },
-          { label: "in-/im-", hint: "否定/向内", pattern: "^(in|im).{3,}" },
-          { label: "dis-", hint: "否定/分离", pattern: "^dis.{2,}" },
-          { label: "con-/com-", hint: "共同", pattern: "^(con|com).{2,}" },
-          { label: "pre-", hint: "预先", pattern: "^pre.{2,}" },
-          { label: "pro-", hint: "向前/支持", pattern: "^pro.{2,}" },
-          { label: "ex-", hint: "向外", pattern: "^ex.{2,}" },
-          { label: "de-", hint: "向下/去除", pattern: "^de.{3,}" },
-          { label: "inter-", hint: "相互", pattern: "^inter" },
-          { label: "over-", hint: "过度", pattern: "^over.{2,}" },
-          { label: "sub-", hint: "在下方", pattern: "^sub.{2,}" },
-          { label: "trans-", hint: "跨越/转换", pattern: "^trans" },
-          { label: "mis-", hint: "错误", pattern: "^mis.{2,}" },
-        ],
-      },
-      {
-        title: "高频后缀",
-        collapsed: false,
-        items: [
-          { label: "-tion/-sion", hint: "名词", pattern: "(tion|sion)$" },
-          { label: "-ment", hint: "名词", pattern: ".{2,}ment$" },
-          { label: "-ity/-ty", hint: "名词", pattern: ".{2,}(ity|ty)$" },
-          { label: "-ness", hint: "名词", pattern: ".{2,}ness$" },
-          { label: "-ance/-ence", hint: "名词", pattern: ".{2,}(ance|ence)$" },
-          { label: "-able/-ible", hint: "形容词", pattern: ".{2,}(able|ible)$" },
-          { label: "-ive", hint: "形容词", pattern: ".{2,}ive$" },
-          { label: "-al", hint: "形容词", pattern: ".{3,}al$" },
-          { label: "-ous", hint: "形容词", pattern: ".{2,}ous$" },
-          { label: "-ful/-less", hint: "形容词", pattern: ".{2,}(ful|less)$" },
-          { label: "-ly", hint: "副词", pattern: ".{3,}ly$" },
-          { label: "-ize/-ise/-ate", hint: "动词", pattern: ".{2,}(ize|ise|ate)$" },
-          { label: "-ing", hint: "动/形", pattern: ".{3,}ing$" },
-          { label: "-ed", hint: "动/形", pattern: ".{3,}ed$" },
-        ],
-      },
-      {
-        title: "进阶词缀",
-        collapsed: true,
-        items: [
-          { label: "auto-", hint: "自动", pattern: "^auto" },
-          { label: "bio-/multi-", hint: "生物/多", pattern: "^(bio|multi)" },
-          { label: "super-", hint: "超级", pattern: "^super" },
-          { label: "counter-", hint: "对抗", pattern: "^counter.{2,}" },
-          { label: "micro-/macro-", hint: "微/宏", pattern: "^(micro|macro)" },
-          { label: "under-", hint: "不足/在下", pattern: "^under.{2,}" },
-          { label: "out-", hint: "向外/超过", pattern: "^out.{2,}" },
-          { label: "-er/-or", hint: "人/物", pattern: ".{3,}(er|or)$" },
-          { label: "-ist/-ism", hint: "主义/者", pattern: ".{2,}(ist|ism)$" },
-          { label: "-ship/-hood", hint: "状态/关系", pattern: ".{2,}(ship|hood)$" },
-          { label: "-ology", hint: "学科", pattern: "ology$" },
-          { label: "-ward(s)", hint: "方向", pattern: ".{2,}wards?$" },
-        ],
-      },
-      {
-        title: "指法专项",
-        collapsed: true,
-        items: [
-          { label: "含连字符/符号", hint: "特殊词条", pattern: "[^a-zA-Z]" },
-          { label: "双写字母", hint: "连击", pattern: "([a-z])\\1" },
-          { label: "纯左手词", hint: "左手肌肉记忆", pattern: "^[qwertasdfgzxcvb]+$" },
-          { label: "纯右手词", hint: "右手肌肉记忆", pattern: "^[yuiophjklnm]+$" },
-          { label: "三连元音", hint: "元音组合", pattern: "[aeiou]{3,}" },
-          { label: "含 qu", hint: "常见组合", pattern: "qu" },
-        ],
-      },
-    ];
-
-    const statusBanner = document.getElementById("statusBanner");
-    const statusText = document.getElementById("statusText");
-    const fallbackUploadBtn = document.getElementById("fallbackUploadBtn");
-    function setStatus(message, isError = false, showUpload = false) {
-      if (!message) {
-        statusText.textContent = "";
-        statusBanner.className = "status-banner";
-        fallbackUploadBtn.hidden = true;
-        return;
-      }
-      statusText.textContent = message;
-      statusBanner.className = "status-banner visible" + (isError ? " error" : "");
-      fallbackUploadBtn.hidden = !showUpload;
-    }
-
-    // 渲染前后缀快捷标签
-    const searchInput = document.getElementById("searchFilter");
-    const affixGroupsContainer = document.getElementById("affixGroupsContainer");
-
-    AFFIX_GROUPS.forEach((group) => {
-      const row = document.createElement("div");
-      row.className = "affix-group" + (group.collapsed ? " collapsed-group" : "");
-
-      const title = document.createElement("div");
-      title.className = "affix-group-title";
-      title.textContent = group.title;
-
-      const chipsWrap = document.createElement("div");
-      chipsWrap.className = "affix-chips";
-
-      group.items.forEach((item) => {
-        affixLabelByPattern.set(item.pattern, item.label);
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "affix-chip";
-        chip.dataset.pattern = item.pattern;
-        chip.setAttribute("aria-pressed", "false");
-
-        const labelText = document.createTextNode(item.label);
-        const hintSpan = document.createElement("span");
-        hintSpan.className = "hint";
-        hintSpan.textContent = item.hint;
-        chip.appendChild(labelText);
-        chip.appendChild(hintSpan);
-
-        chip.onclick = () => {
-          if (selectedAffixPatterns.has(item.pattern)) {
-            selectedAffixPatterns.delete(item.pattern);
-          } else {
-            selectedAffixPatterns.add(item.pattern);
-          }
-          syncAffixActiveState();
-          applyFilters();
-        };
-        chipsWrap.appendChild(chip);
-      });
-
-      row.appendChild(title);
-      row.appendChild(chipsWrap);
-      affixGroupsContainer.appendChild(row);
-    });
-
-    function syncAffixActiveState() {
-      document.querySelectorAll(".affix-chip").forEach((chip) => {
-        const isActive = selectedAffixPatterns.has(chip.dataset.pattern);
-        chip.classList.toggle("active", isActive);
-        chip.setAttribute("aria-pressed", isActive ? "true" : "false");
-      });
-    }
-
-    document.getElementById("clearAffixBtn").onclick = () => {
-      selectedAffixPatterns.clear();
-      searchInput.value = "";
-      syncAffixActiveState();
-      applyFilters();
-    };
-
-    const affixPanel = document.getElementById("affixPanel");
-    const toggleAffixMoreBtn = document.getElementById("toggleAffixMoreBtn");
-    toggleAffixMoreBtn.onclick = () => {
-      const expanded = affixPanel.classList.toggle("expanded");
-      toggleAffixMoreBtn.textContent = expanded ? "收起部分词缀 ▴" : "展开更多词缀 ▾";
-    };
-
-    // 0. 数据说明分页切换 + WordNet 词性分布图渲染
-    let noticePageIdx = 0;
-    const noticeTabs = Array.from(document.querySelectorAll(".notice-tab"));
-    const noticePanels = Array.from(document.querySelectorAll(".notice-panel"));
-    const noticePageIndicator = document.getElementById("noticePageIndicator");
-    const noticePrevBtn = document.getElementById("noticePrevBtn");
-    const noticeNextBtn = document.getElementById("noticeNextBtn");
-
-    function setNoticePage(idx) {
-      const total = noticePanels.length;
-      noticePageIdx = Math.max(0, Math.min(total - 1, idx));
-      noticeTabs.forEach((tab, i) => {
-        tab.setAttribute("aria-selected", i === noticePageIdx ? "true" : "false");
-      });
-      noticePanels.forEach((panel, i) => {
-        panel.hidden = i !== noticePageIdx;
-      });
-      noticePageIndicator.textContent = `${noticePageIdx + 1} / ${total}`;
-      noticePrevBtn.disabled = noticePageIdx === 0;
-      noticeNextBtn.disabled = noticePageIdx === total - 1;
-    }
-
-    noticeTabs.forEach((tab) => {
-      tab.onclick = () => setNoticePage(parseInt(tab.dataset.noticePage, 10) || 0);
-    });
-    noticePrevBtn.onclick = () => setNoticePage(noticePageIdx - 1);
-    noticeNextBtn.onclick = () => setNoticePage(noticePageIdx + 1);
-    setNoticePage(0);
-
-    function renderPosOverviewChart() {
-      const container = document.getElementById("posChartContainer");
-      if (!container || !allWords.length) return;
-      const counts = { "n.": 0, "v.": 0, "adj.": 0, "adv.": 0, other: 0 };
-      allWords.forEach((w) => {
-        (w.pos || []).forEach((p) => {
-          if (counts[p] !== undefined) counts[p]++;
-        });
-      });
-      const rows = [
-        { key: "n.", label: "名词 (n.)", cls: "blue" },
-        { key: "v.", label: "动词 (v.)", cls: "" },
-        { key: "adj.", label: "形容词 (adj.)", cls: "blue" },
-        { key: "adv.", label: "副词 (adv.)", cls: "" },
-        { key: "other", label: "其他 / 虚词 (other)", cls: "muted" },
-      ];
-      const maxVal = Math.max(1, ...rows.map((r) => counts[r.key]));
-      const frag = document.createDocumentFragment();
-      rows.forEach((r) => {
-        const val = counts[r.key];
-        const pct = ((val / allWords.length) * 100).toFixed(1);
-        const widthPct = ((val / maxVal) * 100).toFixed(1);
-
-        const row = document.createElement("div");
-        row.className = "bar-row";
-
-        const lbl = document.createElement("div");
-        lbl.className = "bar-label";
-        const nameSpan = document.createElement("span");
-        nameSpan.textContent = r.label;
-        const numSpan = document.createElement("span");
-        numSpan.className = "num";
-        numSpan.textContent = `${val.toLocaleString()} (${pct}%)`;
-        lbl.appendChild(nameSpan);
-        lbl.appendChild(numSpan);
-
-        const track = document.createElement("div");
-        track.className = "bar-track";
-        const fill = document.createElement("div");
-        fill.className = "bar-fill" + (r.cls ? " " + r.cls : "");
-        fill.style.width = `${widthPct}%`;
-        track.appendChild(fill);
-
-        row.appendChild(lbl);
-        row.appendChild(track);
-        frag.appendChild(row);
-      });
-      container.replaceChildren(frag);
-    }
-
-    function makeBarRow(labelText, numText, widthPct, fillCls = "") {
-      const row = document.createElement("div");
-      row.className = "bar-row";
-      const lbl = document.createElement("div");
-      lbl.className = "bar-label";
-      const nameSpan = document.createElement("span");
-      nameSpan.textContent = labelText;
-      const numSpan = document.createElement("span");
-      numSpan.className = "num";
-      numSpan.textContent = numText;
-      lbl.appendChild(nameSpan);
-      lbl.appendChild(numSpan);
-      const track = document.createElement("div");
-      track.className = "bar-track";
-      const fill = document.createElement("div");
-      fill.className = "bar-fill" + (fillCls ? " " + fillCls : "");
-      fill.style.width = `${Math.max(1.5, Math.min(100, widthPct)).toFixed(1)}%`;
-      track.appendChild(fill);
-      row.appendChild(lbl);
-      row.appendChild(track);
-      return row;
-    }
-
-    function renderDeckOverviewCharts() {
-      if (!allWords.length) return;
-      const deck = currentDeck || { name: "自定义词库", source: "手动加载 JSON", description: "", levels: [] };
-
-      // 第 1 页：词量与分级分布
-      const tab1 = document.getElementById("overviewTab1");
-      if (tab1) {
-        const frag1 = document.createDocumentFragment();
-        const cardLeft = document.createElement("div");
-        cardLeft.className = "viz-card";
-        const titleLeft = document.createElement("div");
-        titleLeft.className = "viz-title";
-        titleLeft.textContent = "词库构成概览";
-        const subLeft = document.createElement("span");
-        subLeft.className = "sub";
-        subLeft.textContent = deck.shortName || deck.name;
-        titleLeft.appendChild(subLeft);
-        cardLeft.appendChild(titleLeft);
-
-        if (deck.meta && deck.meta.rawHeadwords) {
-          const total = allWords.length;
-          cardLeft.appendChild(makeBarRow(
-            `原始主词头${deck.meta.paperHeadwords ? `（纸面标称 ${deck.meta.paperHeadwords.toLocaleString()}）` : ""}`,
-            deck.meta.rawHeadwords.toLocaleString(),
-            (deck.meta.rawHeadwords / total) * 100,
-            "muted"
-          ));
-          if (deck.meta.rawCells) {
-            cardLeft.appendChild(makeBarRow("含同行派生词（原始单元格）", deck.meta.rawCells.toLocaleString(), (deck.meta.rawCells / total) * 100, "blue"));
-          }
-          cardLeft.appendChild(makeBarRow("清洗展开后最终词库", total.toLocaleString(), 100, ""));
-        } else {
-          cardLeft.appendChild(makeBarRow("当前词库总词数", allWords.length.toLocaleString(), 100, ""));
-          const hwCount = allWords.filter((w) => w.is_headword).length;
-          if (hwCount && hwCount < allWords.length) {
-            cardLeft.appendChild(makeBarRow("主词头词数", hwCount.toLocaleString(), (hwCount / allWords.length) * 100, "blue"));
-          }
-        }
-        const srcNote = document.createElement("div");
-        srcNote.className = "notice-takeaway";
-        srcNote.textContent = `数据来源：${deck.source || deck.name}${deck.description ? " · " + deck.description : ""}`;
-        cardLeft.appendChild(srcNote);
-        frag1.appendChild(cardLeft);
-
-        const cardRight = document.createElement("div");
-        cardRight.className = "viz-card";
-        const titleRight = document.createElement("div");
-        titleRight.className = "viz-title";
-        titleRight.textContent = "分级词数分布";
-        const subRight = document.createElement("span");
-        subRight.className = "sub";
-        subRight.textContent = `共 ${allWords.length.toLocaleString()} 词`;
-        titleRight.appendChild(subRight);
-        cardRight.appendChild(titleRight);
-
-        const lvlCounts = {};
-        allWords.forEach((w) => {
-          lvlCounts[w.level] = (lvlCounts[w.level] || 0) + 1;
-        });
-        const lvlList = (deck.levels && deck.levels.length)
-          ? deck.levels
-          : Object.keys(lvlCounts).sort().map((v) => ({ value: v, label: v }));
-        const maxLvl = Math.max(1, ...lvlList.map((l) => lvlCounts[l.value] || 0));
-        lvlList.forEach((l, i) => {
-          const cnt = lvlCounts[l.value] || 0;
-          const pct = ((cnt / allWords.length) * 100).toFixed(1);
-          cardRight.appendChild(makeBarRow(l.label, `${cnt.toLocaleString()} (${pct}%)`, (cnt / maxLvl) * 100, i % 2 === 0 ? "blue" : ""));
-        });
-        frag1.appendChild(cardRight);
-        tab1.replaceChildren(frag1);
-      }
-
-      // 第 2 页：英美拼写与语法分层
-      const tab2 = document.getElementById("overviewTab2");
-      if (tab2) {
-        const usUkWords = allWords.filter((w) => w.is_us_uk);
-        const typeCounts = { spelling: 0, style: 0, semantic: 0, grammar: 0 };
-        usUkWords.forEach((w) => {
-          if (typeCounts[w.us_uk_type] !== undefined) typeCounts[w.us_uk_type]++;
-        });
-        const frag2 = document.createDocumentFragment();
-        const t2 = document.createElement("div");
-        t2.className = "viz-title";
-        t2.textContent = "英美拼写 / 语法 / 语义分层";
-        const s2 = document.createElement("span");
-        s2.className = "sub";
-        s2.textContent = `当前词库共 ${usUkWords.length} 词`;
-        t2.appendChild(s2);
-        frag2.appendChild(t2);
-
-        const base = Math.max(1, usUkWords.length);
-        frag2.appendChild(makeBarRow("纯拼写变体（同义同词性，如 color/colour, center/centre）", `${typeCounts.spelling} 词`, (typeCounts.spelling / base) * 100, ""));
-        frag2.appendChild(makeBarRow("风格/习惯变体（如 toward/towards, advisor/adviser）", `${typeCounts.style} 词`, (typeCounts.style / base) * 100, "blue"));
-        frag2.appendChild(makeBarRow("语义语境分化（如 check/cheque, story/storey, meter/metre）", `${typeCounts.semantic} 词`, (typeCounts.semantic / base) * 100, ""));
-        frag2.appendChild(makeBarRow("词性语法区分（英式严分 n./v.：practice/practise, license/licence）", `${typeCounts.grammar} 词`, (typeCounts.grammar / base) * 100, "muted"));
-
-        const tip2 = document.createElement("div");
-        tip2.className = "notice-takeaway";
-        tip2.textContent = "用法：在下方「英美拼写与语法」中可一键切换偏好美式或偏好英式，也可按上述 4 类单独筛查对照。";
-        frag2.appendChild(tip2);
-        tab2.replaceChildren(frag2);
-      }
-
-      // 第 3 页：特殊符号与重音词明细
-      const tab3 = document.getElementById("overviewTab3");
-      if (tab3) {
-        const syms = allWords.filter((w) => w.has_symbol).map((w) => w.word);
-        const hyphens = syms.filter((w) => w.includes("-"));
-        const accents = syms.filter((w) => /[^\x00-\x7F]/.test(w));
-        const apostrophes = syms.filter((w) => w.includes("'"));
-        const spaces = syms.filter((w) => w.includes(" "));
-
-        const kpis = [
-          { num: `${hyphens.length} 词`, name: "连字符复合词 (-)", ex: hyphens.slice(0, 5).join("、") + (hyphens.length > 5 ? " 等" : "") },
-          { num: `${accents.length} 词`, name: "重音外来词", ex: accents.join("、") || "无" },
-          { num: `${apostrophes.length} 词`, name: "含撇号词 (')", ex: apostrophes.join("、") || "无" },
-          { num: `${spaces.length} 词`, name: "含空格短语", ex: spaces.slice(0, 8).join("、") + (spaces.length > 8 ? " 等" : "") || "无" },
-        ];
-
-        const grid3 = document.createElement("div");
-        grid3.className = "mini-kpi-grid";
-        kpis.forEach((k) => {
-          const box = document.createElement("div");
-          box.className = "mini-kpi";
-          const n = document.createElement("div");
-          n.className = "kpi-num";
-          n.textContent = k.num;
-          const nm = document.createElement("div");
-          nm.className = "kpi-name";
-          nm.textContent = k.name;
-          const ex = document.createElement("div");
-          ex.className = "kpi-ex";
-          ex.textContent = k.ex;
-          box.appendChild(n);
-          box.appendChild(nm);
-          box.appendChild(ex);
-          grid3.appendChild(box);
-        });
-
-        const note3 = document.createElement("div");
-        note3.className = "notice-takeaway";
-        note3.textContent = `当前词库含特殊符号共 ${syms.length} 词（去重统计）。可在「特殊符号词条」中选择保留 / 仅显示 / 过滤 / 剥离转纯字母。`;
-        tab3.replaceChildren(grid3, note3);
-      }
-
-      renderPosOverviewChart();
-    }
-
-    // 1. 主题与字号切换逻辑
-    const fontBtns = Array.from(document.querySelectorAll(".font-btn"));
-    function setFontScale(scale) {
-      const val = ["1", "1.15", "1.3", "1.45"].includes(String(scale)) ? String(scale) : "1";
-      document.documentElement.style.setProperty("--font-scale", val);
-      fontBtns.forEach((btn) => btn.classList.toggle("active", btn.dataset.scale === val));
-      localStorage.setItem("vocab_filter_font_scale", val);
-    }
-    fontBtns.forEach((btn) => {
-      btn.onclick = () => setFontScale(btn.dataset.scale);
-    });
-    setFontScale(localStorage.getItem("vocab_filter_font_scale") || "1");
-
-    const themeToggleBtn = document.getElementById("themeToggleBtn");
-    function setTheme(theme) {
-      if (theme === "dark") {
-        document.documentElement.setAttribute("data-theme", "dark");
-        themeToggleBtn.textContent = "☀️ 浅色模式";
-      } else {
-        document.documentElement.removeAttribute("data-theme");
-        themeToggleBtn.textContent = "🌙 深色模式";
-      }
-      localStorage.setItem("vocab_filter_theme", theme);
-    }
-    setTheme(localStorage.getItem("vocab_filter_theme") || "light");
-    themeToggleBtn.onclick = () => {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      setTheme(isDark ? "light" : "dark");
-    };
-
-    // 2. 初始化首字母多选栏（支持多选，点“全部”清空）
-    const alphaBar = document.getElementById("alphaBar");
-    const letters = ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
-    function syncAlphaActiveState() {
-      document.querySelectorAll(".alpha-btn").forEach((btn) => {
-        const ch = btn.dataset.letter;
-        const isActive = ch === "ALL" ? selectedLetters.size === 0 : selectedLetters.has(ch);
-        btn.classList.toggle("active", isActive);
-        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
-      });
-    }
-    letters.forEach((ch) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.dataset.letter = ch;
-      btn.className = "alpha-btn" + (ch === "ALL" ? " active" : "");
-      btn.setAttribute("aria-pressed", ch === "ALL" ? "true" : "false");
-      btn.textContent = ch === "ALL" ? "全部" : ch;
-      btn.title = ch === "ALL" ? "清空首字母限制" : `点击多选/取消首字母 ${ch}`;
-      btn.onclick = () => {
-        if (ch === "ALL") {
-          selectedLetters.clear();
-        } else if (selectedLetters.has(ch)) {
-          selectedLetters.delete(ch);
-        } else {
-          selectedLetters.add(ch);
-        }
-        syncAlphaActiveState();
-        applyFilters();
-      };
-      alphaBar.appendChild(btn);
-    });
-
-    // 2.5 初始化词性多选胶囊组
-    const POS_OPTIONS = [
-      { value: "ALL", label: "全部" },
-      { value: "n.", label: "n." },
-      { value: "v.", label: "v." },
-      { value: "adj.", label: "adj." },
-      { value: "adv.", label: "adv." },
-      { value: "other", label: "other" },
-    ];
-    const posFilterGroup = document.getElementById("posFilterGroup");
-    function syncPosActiveState() {
-      document.querySelectorAll("#posFilterGroup .pos-pill").forEach((btn) => {
-        const val = btn.dataset.pos;
-        const isActive = val === "ALL" ? selectedPos.size === 0 : selectedPos.has(val);
-        btn.classList.toggle("active", isActive);
-        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
-      });
-    }
-    POS_OPTIONS.forEach((opt) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.dataset.pos = opt.value;
-      btn.className = "pos-pill" + (opt.value === "ALL" ? " active" : "");
-      btn.setAttribute("aria-pressed", opt.value === "ALL" ? "true" : "false");
-      btn.appendChild(document.createTextNode(opt.label));
-      const cntSpan = document.createElement("span");
-      cntSpan.className = "cnt";
-      cntSpan.textContent = "0";
-      btn.appendChild(cntSpan);
-      btn.onclick = () => {
-        if (opt.value === "ALL") {
-          selectedPos.clear();
-        } else if (selectedPos.has(opt.value)) {
-          selectedPos.delete(opt.value);
-        } else {
-          selectedPos.add(opt.value);
-        }
-        syncPosActiveState();
-        applyFilters();
-      };
-      posFilterGroup.appendChild(btn);
-    });
-
-    // 规范化词条对象（兼容新旧 JSON 字段结构）
-    function normalizeWordRecord(item) {
-      const word = String(item.word || "").trim();
-      const hasSymbol = typeof item.has_symbol === "boolean"
-        ? item.has_symbol
-        : /[^a-zA-Z]/.test(word);
-      const posArr = Array.isArray(item.pos) ? item.pos : [];
-      return {
-        ...item,
-        word,
-        has_symbol: hasSymbol,
-        is_phrase: word.includes(" "),
-        is_us_uk: Boolean(item.is_us_uk),
-        us_uk_type: item.us_uk_type || "",
-        us_uk_region: item.us_uk_region || "",
-        us_uk_pair: item.us_uk_pair || "",
-        us_uk_note: item.us_uk_note || "",
-        zipf: typeof item.zipf === "number" ? item.zipf : 0,
-        freq_tier: item.freq_tier || "medium",
-        first: (item.first || word.charAt(0) || "").toUpperCase(),
-        length: typeof item.length === "number" ? item.length : word.length,
-        pos: posArr,
-        topics: Array.isArray(item.topics) ? item.topics : [],
-      };
-    }
-
-    // 3. 多词库加载与动态级别多选胶囊渲染
-    function syncLevelActiveState() {
-      document.querySelectorAll("#levelFilterGroup .level-pill").forEach((btn) => {
-        const val = btn.dataset.level;
-        const isActive = val === "ALL" ? selectedLevels.size === 0 : selectedLevels.has(val);
-        btn.classList.toggle("active", isActive);
-        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
-      });
-    }
-
-    function populateLevelsForDeck(deckMeta) {
-      const group = document.getElementById("levelFilterGroup");
-      const levelField = document.getElementById("levelField");
-      const headwordField = document.getElementById("headwordField");
-
-      selectedLevels.clear();
-      const discovered = Array.from(new Set(allWords.map((w) => w.level))).sort();
-      const levels = (deckMeta && Array.isArray(deckMeta.levels) && deckMeta.levels.length)
-        ? deckMeta.levels
-        : discovered.map((v) => ({ value: v, label: v }));
-
-      const frag = document.createDocumentFragment();
-      const pillDefs = [{ value: "ALL", short: "全部", title: "清空级别限制" }].concat(
-        levels.map((lv) => ({ value: lv.value, short: lv.value, title: lv.label }))
-      );
-
-      pillDefs.forEach((def) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.dataset.level = def.value;
-        btn.className = "pos-pill level-pill" + (def.value === "ALL" ? " active" : "");
-        btn.setAttribute("aria-pressed", def.value === "ALL" ? "true" : "false");
-        btn.title = def.title;
-        btn.appendChild(document.createTextNode(def.short));
-        const cntSpan = document.createElement("span");
-        cntSpan.className = "cnt";
-        cntSpan.textContent = "0";
-        btn.appendChild(cntSpan);
-        btn.onclick = () => {
-          if (def.value === "ALL") {
-            selectedLevels.clear();
-          } else if (selectedLevels.has(def.value)) {
-            selectedLevels.delete(def.value);
-          } else {
-            selectedLevels.add(def.value);
-          }
-          syncLevelActiveState();
-          applyFilters();
-        };
-        frag.appendChild(btn);
-      });
-      group.replaceChildren(frag);
-
-      levelField.hidden = levels.length <= 1;
-      const showHeadword = deckMeta ? Boolean(deckMeta.hasHeadwordFlag) : allWords.some((w) => w.is_headword === false);
-      headwordField.hidden = !showHeadword;
-      const hwSel = document.getElementById("headwordFilter");
-      if (hwSel && hwSel.options.length >= 2) {
-        hwSel.options[0].textContent = deckMeta?.headwordAllLabel || "全部 (含派生词与变体)";
-        hwSel.options[1].textContent = deckMeta?.headwordOnlyLabel || "仅主词头 (核心词)";
-      }
-      if (!showHeadword) {
-        hwSel.value = "ALL";
-      }
-    }
-
-    function updateDeckHeaderUI(deckMeta) {
-      const shortName = deckMeta?.shortName || "自定义词库";
-      const badgePrefix = deckMeta?.badge ? `${deckMeta.badge} · ` : "";
-      document.getElementById("siteTitleText").textContent = `${shortName} 词汇筛选器`;
-      document.getElementById("deckBadge").textContent = `${badgePrefix}${allWords.length.toLocaleString()} 词`;
-      const src = deckMeta?.source || deckMeta?.name || "自定义导入词库";
-      document.getElementById("footerSourceText").textContent = `English Vocab Filter ${APP_VERSION} · 数据基准：${src} · 仅供学习与教学参考`;
-    }
-
-    function loadVocabData(data, deckMeta = null) {
-      if (!Array.isArray(data) || data.length === 0) {
-        setStatus("词库 JSON 格式无效或为空，请选择正确的词库 JSON 文件。", true, true);
-        return;
-      }
-      currentDeck = deckMeta || {
-        id: "custom",
-        name: "自定义词库",
-        shortName: "自定义",
-        badge: "本地导入",
-        source: "用户手动加载 JSON",
-        hasHeadwordFlag: false,
-        levels: [],
-      };
-      allWords = data.map(normalizeWordRecord).filter((w) => w.word);
-      setStatus("");
-      updateDeckHeaderUI(currentDeck);
-      populateLevelsForDeck(currentDeck);
-      populateTopics();
-      renderDeckOverviewCharts();
-      resetAllFilters();
-    }
-
-    async function selectDeckById(deckId) {
-      if (!deckManifest || !Array.isArray(deckManifest.decks)) return;
-      const deckMeta = deckManifest.decks.find((d) => d.id === deckId) || deckManifest.decks[0];
-      if (!deckMeta) return;
-
-      const selector = document.getElementById("deckSelector");
-      selector.value = deckMeta.id;
-
-      // 同步 URL ?deck= 参数，便于分享直达
-      try {
-        const url = new URL(location.href);
-        url.searchParams.set("deck", deckMeta.id);
-        history.replaceState(null, "", url.toString());
-      } catch {}
-
-      if (deckCache.has(deckMeta.id)) {
-        loadVocabData(deckCache.get(deckMeta.id), deckMeta);
-        return;
-      }
-
-      setStatus(`正在加载词库「${deckMeta.name}」...`);
-      try {
-        const res = await fetch(deckMeta.file);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        deckCache.set(deckMeta.id, data);
-        loadVocabData(data, deckMeta);
-      } catch (err) {
-        setStatus(`加载词库「${deckMeta.name}」失败（${err.message}），可点击右侧按钮手动选择 JSON 文件。`, true, true);
-      }
-    }
-
-    document.getElementById("deckSelector").addEventListener("change", (e) => {
-      selectDeckById(e.target.value);
-    });
-
-    document.getElementById("fileInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          loadVocabData(JSON.parse(ev.target.result), null);
-        } catch (err) {
-          setStatus("解析所选 JSON 文件失败：" + err.message, true, true);
-        }
-      };
-      reader.readAsText(file);
-    });
-
-    window.addEventListener("DOMContentLoaded", async () => {
-      setStatus("正在加载词库清单 ./vocab/manifest.json ...");
-      try {
-        const res = await fetch("./vocab/manifest.json");
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        deckManifest = await res.json();
-        const selector = document.getElementById("deckSelector");
-        selector.innerHTML = "";
-        (deckManifest.decks || []).forEach((d) => {
-          const opt = document.createElement("option");
-          opt.value = d.id;
-          opt.textContent = d.name;
-          selector.appendChild(opt);
-        });
-        const params = new URLSearchParams(location.search);
-        const requested = params.get("deck") || deckManifest.defaultDeck || (deckManifest.decks[0] && deckManifest.decks[0].id);
-        await selectDeckById(requested);
-      } catch (err) {
-        const isFileProto = location.protocol === "file:";
-        setStatus(
-          isFileProto
-            ? "当前为本地 file:// 直接打开，浏览器安全策略限制自动读取 JSON。可点击右侧按钮手动加载 vocab/cet46.json，或用本地 HTTP 服务打开。"
-            : `未能自动加载 ./vocab/manifest.json（${err.message}），可点击右侧按钮手动选择词库 JSON 文件。`,
-          true,
-          true
-        );
-        document.getElementById("mtOutput").placeholder = "未能自动加载内置词库，请点击上方提示条中的按钮手动选择 vocab/cet46.json...";
-      }
-    });
-
-    // 4. 初始化主题下拉选项（中英分组 + 兼容旧 JSON）
-    const TOPIC_LABELS = {
-      nature_bio: "🌿 自然与生物",
-      emotion_mind: "💭 情感与心理",
-      politics_law: "⚖️ 政治、法律与军事",
-      time_quantity: "⏱️ 时间与度量",
-      health: "🏥 医疗与身体",
-      transport_geo: "✈️ 交通、出行与地理",
-      science_tech: "💻 科技、数理与器械",
-      food_dining: "🍽️ 饮食与烹饪",
-      business_finance: "💼 经济、金融与商业",
-      home_building: "🏠 建筑与居家",
-      education_academic: "🎓 教育、语言与学术",
-      arts_media: "🎨 艺术、文学与传媒",
-      society_people: "👥 人物、家庭与社会",
-      sports_leisure: "⚽ 运动与竞赛",
-      clothing_appearance: "👕 服装与穿戴",
-      general: "📘 通用高频 / 抽象词",
-    };
-
-    const TOPIC_ORDER = [
-      "nature_bio", "emotion_mind", "politics_law", "time_quantity", "health",
-      "transport_geo", "science_tech", "food_dining", "business_finance",
-      "home_building", "education_academic", "arts_media", "society_people",
-      "sports_leisure", "clothing_appearance",
-    ];
-
-    function getTopicLabel(key) {
-      return TOPIC_LABELS[key] || key;
-    }
-
-    function populateTopics() {
-      const topicSet = new Set();
-      allWords.forEach((w) => (w.topics || []).forEach((t) => topicSet.add(t)));
-      const sel = document.getElementById("topicFilter");
-      sel.innerHTML = '<option value="ALL">全部主题</option>';
-
-      const sceneKeys = TOPIC_ORDER.filter((k) => topicSet.has(k));
-      const extraKeys = Array.from(topicSet).filter((k) => k !== "general" && !TOPIC_ORDER.includes(k)).sort();
-
-      if (sceneKeys.length || extraKeys.length) {
-        const sceneGroup = document.createElement("optgroup");
-        sceneGroup.label = "具体场景主题（高精度）";
-        [...sceneKeys, ...extraKeys].forEach((t) => {
-          const opt = document.createElement("option");
-          opt.value = t;
-          opt.textContent = getTopicLabel(t);
-          sceneGroup.appendChild(opt);
-        });
-        sel.appendChild(sceneGroup);
-      }
-
-      if (topicSet.has("general")) {
-        const genGroup = document.createElement("optgroup");
-        genGroup.label = "通用词条";
-        const opt = document.createElement("option");
-        opt.value = "general";
-        opt.textContent = getTopicLabel("general");
-        genGroup.appendChild(opt);
-        sel.appendChild(genGroup);
-      }
-    }
-
-    // 特殊符号处理辅助函数：将重音、连字符、撇号、空格剥离为纯 ASCII 字母
-    function stripWordSymbols(word) {
-      return word
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-zA-Z]/g, "");
-    }
-
-    // 生成经过特殊符号规则与大小写规则处理后的候选词池
-    function getSymbolProcessedPool() {
-      const mode = document.getElementById("symbolFilter").value;
-      const toLower = document.getElementById("lowercaseToggle").checked;
-
-      let pool;
-      if (mode === "keep") {
-        pool = allWords;
-      } else if (mode === "only") {
-        pool = allWords.filter((item) => item.has_symbol);
-      } else if (mode === "exclude") {
-        pool = allWords.filter((item) => !item.has_symbol);
-      } else {
-        const seen = new Set();
-        pool = [];
-        for (const item of allWords) {
-          const cleanWord = item.has_symbol ? stripWordSymbols(item.word) : item.word;
-          if (!cleanWord) continue;
-          const key = cleanWord.toLowerCase();
-          if (seen.has(key)) continue;
-          seen.add(key);
-          pool.push({
-            ...item,
-            word: cleanWord,
-            first: cleanWord.charAt(0).toUpperCase(),
-            length: cleanWord.length,
-            has_symbol: false,
-            is_phrase: false,
-          });
-        }
-      }
-
-      if (!toLower) return pool;
-      return pool.map((item) => ({
-        ...item,
-        word: item.word.toLowerCase(),
-      }));
-    }
-
-    function matchesSpellingRule(item, rule) {
-      if (rule === "ALL") return true;
-      if (rule === "ONLY_US") return item.us_uk_region !== "UK";
-      if (rule === "ONLY_UK") return item.us_uk_region !== "US";
-      if (rule === "US_UK") return item.is_us_uk;
-      if (rule === "US_UK_SPELLING") return item.is_us_uk && item.us_uk_type === "spelling";
-      if (rule === "US_UK_GRAMMAR") return item.is_us_uk && item.us_uk_type === "grammar";
-      if (rule === "US_UK_SEMANTIC") return item.is_us_uk && item.us_uk_type === "semantic";
-      if (rule === "US_UK_STYLE") return item.is_us_uk && item.us_uk_type === "style";
-      if (rule === "NORMAL") return !item.is_us_uk;
-      return true;
-    }
-
-    function matchesFreqRule(item, rule) {
-      if (rule === "ALL") return true;
-      if (rule === "PRACTICAL") return item.freq_tier === "core" || item.freq_tier === "common";
-      return item.freq_tier === rule;
-    }
-
-    // 5. 筛选逻辑（同维度多选为 OR，跨维度为 AND）
-    function matchWord(item, ignoreKey = "") {
-      const head = document.getElementById("headwordFilter").value;
-      const phrase = document.getElementById("phraseFilter").value;
-      const spelling = document.getElementById("spellingFilter").value;
-      const freq = document.getElementById("freqFilter").value;
-      const topic = document.getElementById("topicFilter").value;
-      const minL = parseInt(document.getElementById("minLen").value, 10) || 1;
-      const maxL = parseInt(document.getElementById("maxLen").value, 10) || 99;
-      const kw = searchInput.value.trim();
-
-      if (selectedLetters.size > 0 && !selectedLetters.has(item.first)) return false;
-      if (ignoreKey !== "level" && selectedLevels.size > 0 && !selectedLevels.has(item.level)) return false;
-      if (head === "HEAD" && !item.is_headword) return false;
-      if (ignoreKey !== "phrase") {
-        if (phrase === "WORD_ONLY" && item.is_phrase) return false;
-        if (phrase === "PHRASE_ONLY" && !item.is_phrase) return false;
-      }
-      if (ignoreKey !== "spelling" && !matchesSpellingRule(item, spelling)) return false;
-      if (ignoreKey !== "freq" && !matchesFreqRule(item, freq)) return false;
-      if (ignoreKey !== "pos" && selectedPos.size > 0 && !(item.pos || []).some((p) => selectedPos.has(p))) return false;
-      if (ignoreKey !== "topic" && topic !== "ALL" && !(item.topics || []).includes(topic)) return false;
-      if (item.length < minL || item.length > maxL) return false;
-
-      if (selectedAffixPatterns.size > 0) {
-        let hitAffix = false;
-        for (const pat of selectedAffixPatterns) {
-          if (new RegExp(pat, "i").test(item.word)) {
-            hitAffix = true;
-            break;
-          }
-        }
-        if (!hitAffix) return false;
-      }
-
-      if (kw) {
-        try {
-          if (!new RegExp(kw, "i").test(item.word)) return false;
-        } catch {
-          if (!item.word.toLowerCase().includes(kw.toLowerCase())) return false;
-        }
-      }
-      return true;
-    }
-
-    // 6. 动态下拉计数
-    function updateDropdownCounts(basePool) {
-      const levelBase = basePool.filter((w) => matchWord(w, "level"));
-      const levelCounts = { ALL: levelBase.length };
-      levelBase.forEach((w) => {
-        levelCounts[w.level] = (levelCounts[w.level] || 0) + 1;
-      });
-      document.querySelectorAll("#levelFilterGroup .level-pill").forEach((btn) => {
-        const cntEl = btn.querySelector(".cnt");
-        if (cntEl) cntEl.textContent = levelCounts[btn.dataset.level] ?? 0;
-      });
-
-      const phraseBase = basePool.filter((w) => matchWord(w, "phrase"));
-      const phraseCount = phraseBase.filter((w) => w.is_phrase).length;
-      const wordOnlyCount = phraseBase.length - phraseCount;
-      const phraseLabels = {
-        ALL: `全部（单词 + 短语） (${phraseBase.length})`,
-        WORD_ONLY: `仅单词（不含空格） (${wordOnlyCount})`,
-        PHRASE_ONLY: `仅短语（含空格多词） (${phraseCount})`,
-      };
-      const phraseSel = document.getElementById("phraseFilter");
-      Array.from(phraseSel.options).forEach((opt) => {
-        if (phraseLabels[opt.value]) opt.textContent = phraseLabels[opt.value];
-      });
-
-      const spellingBase = basePool.filter((w) => matchWord(w, "spelling"));
-      const spellingBaseLabels = {
-        ALL: "全部词条（保留英美双拼）",
-        ONLY_US: "偏好美式（过滤纯英式变体）",
-        ONLY_UK: "偏好英式（过滤纯美式变体）",
-        US_UK: "仅看全部英美差异词",
-        US_UK_SPELLING: "↳ 仅纯拼写变体（同义可互换）",
-        US_UK_GRAMMAR: "↳ 仅词性语法区分（n. / v.）",
-        US_UK_SEMANTIC: "↳ 仅语义语境分化（特定义项）",
-        US_UK_STYLE: "↳ 仅风格习惯变体",
-        NORMAL: "排除所有英美差异词",
-      };
-      const spellingSel = document.getElementById("spellingFilter");
-      Array.from(spellingSel.options).forEach((opt) => {
-        const count = spellingBase.filter((w) => matchesSpellingRule(w, opt.value)).length;
-        if (spellingBaseLabels[opt.value]) {
-          opt.textContent = `${spellingBaseLabels[opt.value]} (${count})`;
-        }
-      });
-
-      const freqBase = basePool.filter((w) => matchWord(w, "freq"));
-      const freqBaseLabels = {
-        ALL: "全部频次",
-        PRACTICAL: "⭐ 实用高频合集（核心 + 常用）",
-        core: "↳ 核心超高频（Zipf ≥ 5.0）",
-        common: "↳ 日常常用词（Zipf 4.0–5.0）",
-        medium: "中频进阶词（Zipf 3.0–4.0）",
-        rare: "低频 / 生僻词（Zipf < 3.0）",
-      };
-      const freqSel = document.getElementById("freqFilter");
-      Array.from(freqSel.options).forEach((opt) => {
-        const count = freqBase.filter((w) => matchesFreqRule(w, opt.value)).length;
-        if (freqBaseLabels[opt.value]) {
-          opt.textContent = `${freqBaseLabels[opt.value]} (${count})`;
-        }
-      });
-
-      const posBase = basePool.filter((w) => matchWord(w, "pos"));
-      const posCounts = { ALL: posBase.length, "n.": 0, "v.": 0, "adj.": 0, "adv.": 0, other: 0 };
-      posBase.forEach((w) => {
-        (w.pos || []).forEach((p) => {
-          if (posCounts[p] !== undefined) posCounts[p]++;
-        });
-      });
-
-      document.querySelectorAll("#posFilterGroup .pos-pill").forEach((btn) => {
-        const cntEl = btn.querySelector(".cnt");
-        if (cntEl) cntEl.textContent = posCounts[btn.dataset.pos] ?? 0;
-      });
-
-      const topicBase = basePool.filter((w) => matchWord(w, "topic"));
-      const topicCounts = {};
-      topicBase.forEach((w) => {
-        (w.topics || []).forEach((t) => {
-          topicCounts[t] = (topicCounts[t] || 0) + 1;
-        });
-      });
-
-      const topicSel = document.getElementById("topicFilter");
-      Array.from(topicSel.options).forEach((opt) => {
-        if (opt.value === "ALL") {
-          opt.textContent = `全部主题 (${topicBase.length})`;
-        } else {
-          const count = topicCounts[opt.value] || 0;
-          opt.textContent = `${getTopicLabel(opt.value)} (${count})`;
-        }
-      });
-    }
-
-    // 7. 分组/抽样导出切片计算
-    function buildExportSlice(resetSample = false) {
-      const mode = document.getElementById("exportMode").value;
-      const size = Math.max(10, Math.min(2000, parseInt(document.getElementById("batchSize").value, 10) || 100));
-
-      const batchSizeWrap = document.getElementById("batchSizeWrap");
-      const batchPager = document.getElementById("batchPager");
-      const resampleWrap = document.getElementById("resampleWrap");
-
-      batchSizeWrap.hidden = mode === "all";
-      batchPager.hidden = mode !== "batch";
-      resampleWrap.hidden = mode !== "sample";
-
-      if (mode === "all") {
-        exportedWords = filteredWords.slice();
-        return;
-      }
-
-      if (mode === "batch") {
-        const totalBatches = Math.max(1, Math.ceil(filteredWords.length / size));
-        if (currentBatch > totalBatches) currentBatch = totalBatches;
-        if (currentBatch < 1) currentBatch = 1;
-        const start = (currentBatch - 1) * size;
-        exportedWords = filteredWords.slice(start, start + size);
-
-        document.getElementById("batchIndicator").textContent = `第 ${currentBatch} / ${totalBatches} 组`;
-        document.getElementById("prevBatchBtn").disabled = currentBatch <= 1;
-        document.getElementById("nextBatchBtn").disabled = currentBatch >= totalBatches;
-        return;
-      }
-
-      // mode === "sample"
-      if (resetSample || !currentSampleIndices) {
-        const idxArr = filteredWords.map((_, i) => i);
-        for (let i = idxArr.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [idxArr[i], idxArr[j]] = [idxArr[j], idxArr[i]];
-        }
-        currentSampleIndices = idxArr.slice(0, Math.min(size, idxArr.length));
-      }
-      exportedWords = currentSampleIndices
-        .filter((i) => i < filteredWords.length)
-        .map((i) => filteredWords[i]);
-    }
-
-    function resetAllFilters() {
-      selectedLetters.clear();
-      syncAlphaActiveState();
-      selectedLevels.clear();
-      syncLevelActiveState();
-      selectedPos.clear();
-      syncPosActiveState();
-      selectedAffixPatterns.clear();
-      syncAffixActiveState();
-      document.getElementById("headwordFilter").value = "ALL";
-      document.getElementById("phraseFilter").value = "ALL";
-      document.getElementById("symbolFilter").value = "keep";
-      document.getElementById("spellingFilter").value = "ALL";
-      document.getElementById("freqFilter").value = "ALL";
-      document.getElementById("topicFilter").value = "ALL";
-      document.getElementById("minLen").value = "1";
-      document.getElementById("maxLen").value = "22";
-      searchInput.value = "";
-      document.getElementById("exportMode").value = "all";
-      document.getElementById("batchSize").value = "100";
-      document.getElementById("sortOrder").value = "default";
-      document.getElementById("lowercaseToggle").checked = false;
-      applyFilters();
-    }
-
-    function renderActiveFilters() {
-      const listEl = document.getElementById("activeFiltersList");
-      const resetBtn = document.getElementById("resetFiltersBtn");
-      const activeItems = [];
-
-      if (selectedLetters.size > 0) {
-        const sorted = Array.from(selectedLetters).sort();
-        activeItems.push({
-          label: `首字母: ${sorted.join(", ")}`,
-          clear: () => {
-            selectedLetters.clear();
-            syncAlphaActiveState();
-          },
-        });
-      }
-
-      if (selectedLevels.size > 0) {
-        const ordered = (currentDeck?.levels || []).map((l) => l.value).filter((v) => selectedLevels.has(v));
-        const extra = Array.from(selectedLevels).filter((v) => !ordered.includes(v)).sort();
-        activeItems.push({
-          label: `级别: ${[...ordered, ...extra].join(" / ")}`,
-          clear: () => {
-            selectedLevels.clear();
-            syncLevelActiveState();
-          },
-        });
-      }
-
-      const head = document.getElementById("headwordFilter").value;
-      if (head !== "ALL") {
-        activeItems.push({
-          label: `词条类型: ${currentDeck?.headwordOnlyLabel || "仅主词头"}`,
-          clear: () => { document.getElementById("headwordFilter").value = "ALL"; },
-        });
-      }
-
-      const phrase = document.getElementById("phraseFilter").value;
-      if (phrase !== "ALL") {
-        activeItems.push({
-          label: `形态: ${phrase === "PHRASE_ONLY" ? "仅短语" : "仅单词"}`,
-          clear: () => { document.getElementById("phraseFilter").value = "ALL"; },
-        });
-      }
-
-      const sym = document.getElementById("symbolFilter").value;
-      if (sym !== "keep") {
-        const symNames = {
-          only: "仅显示含符号词",
-          exclude: "过滤含符号词",
-          strip: "剥离符号转纯字母",
-        };
-        activeItems.push({
-          label: `特殊符号: ${symNames[sym] || sym}`,
-          clear: () => { document.getElementById("symbolFilter").value = "keep"; },
-        });
-      }
-
-      const sp = document.getElementById("spellingFilter").value;
-      if (sp !== "ALL") {
-        const spNames = {
-          ONLY_US: "偏好美式",
-          ONLY_UK: "偏好英式",
-          US_UK: "仅看英美差异词",
-          US_UK_SPELLING: "仅纯拼写变体",
-          US_UK_GRAMMAR: "仅词性语法区分",
-          US_UK_SEMANTIC: "仅语义语境分化",
-          US_UK_STYLE: "仅风格习惯变体",
-          NORMAL: "排除英美差异词",
-        };
-        activeItems.push({
-          label: `英美拼写: ${spNames[sp] || sp}`,
-          clear: () => { document.getElementById("spellingFilter").value = "ALL"; },
-        });
-      }
-
-      const freq = document.getElementById("freqFilter").value;
-      if (freq !== "ALL") {
-        const freqNames = {
-          PRACTICAL: "实用高频（核心+常用）",
-          core: "核心超高频",
-          common: "日常常用词",
-          medium: "中频进阶词",
-          rare: "低频/生僻词",
-        };
-        activeItems.push({
-          label: `频次: ${freqNames[freq] || freq}`,
-          clear: () => { document.getElementById("freqFilter").value = "ALL"; },
-        });
-      }
-
-      if (selectedPos.size > 0) {
-        const posOrder = ["n.", "v.", "adj.", "adv.", "other"];
-        const chosen = posOrder.filter((p) => selectedPos.has(p));
-        activeItems.push({
-          label: `词性: ${chosen.join(" / ")}`,
-          clear: () => {
-            selectedPos.clear();
-            syncPosActiveState();
-          },
-        });
-      }
-
-      const topic = document.getElementById("topicFilter").value;
-      if (topic !== "ALL") {
-        activeItems.push({
-          label: `主题: ${getTopicLabel(topic)}`,
-          clear: () => { document.getElementById("topicFilter").value = "ALL"; },
-        });
-      }
-
-      const minL = parseInt(document.getElementById("minLen").value, 10) || 1;
-      const maxL = parseInt(document.getElementById("maxLen").value, 10) || 22;
-      if (minL !== 1 || maxL !== 22) {
-        activeItems.push({
-          label: `词长: ${minL} ~ ${maxL}`,
-          clear: () => {
-            document.getElementById("minLen").value = "1";
-            document.getElementById("maxLen").value = "22";
-          },
-        });
-      }
-
-      if (selectedAffixPatterns.size > 0) {
-        const labels = Array.from(selectedAffixPatterns).map((p) => affixLabelByPattern.get(p) || p);
-        activeItems.push({
-          label: `词缀: ${labels.join(" / ")}`,
-          clear: () => {
-            selectedAffixPatterns.clear();
-            syncAffixActiveState();
-          },
-        });
-      }
-
-      const kw = searchInput.value.trim();
-      if (kw) {
-        activeItems.push({
-          label: `自定义匹配: ${kw}`,
-          clear: () => {
-            searchInput.value = "";
-          },
-        });
-      }
-
-      const expMode = document.getElementById("exportMode").value;
-      if (expMode !== "all") {
-        const size = parseInt(document.getElementById("batchSize").value, 10) || 100;
-        const expLabel = expMode === "batch" ? `按组分页 (${size}词/组)` : `随机抽取 (${size}词)`;
-        activeItems.push({
-          label: `导出: ${expLabel}`,
-          clear: () => {
-            document.getElementById("exportMode").value = "all";
-            document.getElementById("batchSize").value = "100";
-          },
-        });
-      }
-
-      const sortVal = document.getElementById("sortOrder").value;
-      if (sortVal !== "default") {
-        const sortNames = {
-          freq_desc: "高频优先",
-          freq_asc: "生僻优先",
-          len_asc: "短词优先",
-          len_desc: "长词优先",
-        };
-        activeItems.push({
-          label: `排序: ${sortNames[sortVal] || sortVal}`,
-          clear: () => { document.getElementById("sortOrder").value = "default"; },
-        });
-      }
-
-      if (document.getElementById("lowercaseToggle").checked) {
-        activeItems.push({
-          label: "全部转小写",
-          clear: () => { document.getElementById("lowercaseToggle").checked = false; },
-        });
-      }
-
-      const frag = document.createDocumentFragment();
-      const labelSpan = document.createElement("span");
-      labelSpan.className = "active-filters-label";
-      labelSpan.textContent = activeItems.length ? `已启用 ${activeItems.length} 项筛选：` : "当前筛选：";
-      frag.appendChild(labelSpan);
-
-      if (!activeItems.length) {
-        const emptySpan = document.createElement("span");
-        emptySpan.className = "active-filters-empty";
-        emptySpan.textContent = "默认全量（未启用过滤条件）";
-        frag.appendChild(emptySpan);
-      } else {
-        activeItems.forEach((item) => {
-          const pill = document.createElement("span");
-          pill.className = "filter-pill";
-          pill.appendChild(document.createTextNode(item.label));
-
-          const rmBtn = document.createElement("button");
-          rmBtn.type = "button";
-          rmBtn.className = "filter-pill-remove";
-          rmBtn.title = `取消「${item.label}」`;
-          rmBtn.setAttribute("aria-label", `取消 ${item.label}`);
-          rmBtn.textContent = "×";
-          rmBtn.onclick = () => {
-            item.clear();
-            applyFilters();
-          };
-          pill.appendChild(rmBtn);
-          frag.appendChild(pill);
-        });
-      }
-
-      listEl.replaceChildren(frag);
-      resetBtn.disabled = activeItems.length === 0;
-    }
-
-    document.getElementById("resetFiltersBtn").onclick = resetAllFilters;
-
-    function applyFilters() {
-      const pool = getSymbolProcessedPool();
-      document.getElementById("totalCount").textContent = pool.length;
-      filteredWords = pool.filter((item) => matchWord(item));
-      const sortVal = document.getElementById("sortOrder").value;
-      if (sortVal === "freq_desc") {
-        filteredWords.sort((a, b) => b.zipf - a.zipf);
-      } else if (sortVal === "freq_asc") {
-        filteredWords.sort((a, b) => a.zipf - b.zipf);
-      } else if (sortVal === "len_asc") {
-        filteredWords.sort((a, b) => a.length - b.length || b.zipf - a.zipf);
-      } else if (sortVal === "len_desc") {
-        filteredWords.sort((a, b) => b.length - a.length || b.zipf - a.zipf);
-      }
-      updateDropdownCounts(pool);
-      currentBatch = 1;
-      currentSampleIndices = null;
-      buildExportSlice(true);
-      renderActiveFilters();
-      renderOutput();
-    }
-
-    // 8. 渲染结果（纯安全 DOM 构建，无 innerHTML 注入）
-    function renderOutput() {
-      document.getElementById("matchCount").textContent = filteredWords.length;
-      document.getElementById("exportCount").textContent = exportedWords.length;
-
-      const sep = useNewline ? "\n" : " ";
-      document.getElementById("mtOutput").value = exportedWords.map((w) => w.word).join(sep);
-
-      const previewLimit = 200;
-      const shown = exportedWords.slice(0, previewLimit);
-      const previewMeta = document.getElementById("previewMeta");
-      const spaceWords = !useNewline ? exportedWords.filter((w) => w.word.includes(" ")).map((w) => w.word) : [];
-
-      const metaParts = [];
-      if (exportedWords.length > previewLimit) {
-        metaParts.push(`下方仅预览本次导出的前 ${previewLimit} 词（上方文本框与复制/下载包含全部 ${exportedWords.length} 词）`);
-      } else {
-        metaParts.push(`下方共展示 ${exportedWords.length} 词`);
-      }
-      if (spaceWords.length > 0) {
-        metaParts.push(`含空格短语（仅 ${spaceWords.length} 词）：${spaceWords.join("、")} —— 空格分隔导出时会被拆词，如需纯单词可在上方选“过滤”或“剥离符号”。`);
-      }
-      previewMeta.textContent = metaParts.join(" · ");
-
-      const grid = document.getElementById("previewGrid");
-      const frag = document.createDocumentFragment();
-      shown.forEach((w) => {
-        const chip = document.createElement("div");
-        chip.className = "word-chip" + (w.level === "CET-6" ? " cet6" : "");
-
-        const wordSpan = document.createElement("span");
-        wordSpan.className = "word-text";
-        wordSpan.textContent = w.word;
-        chip.appendChild(wordSpan);
-
-        const posSpan = document.createElement("span");
-        posSpan.className = "pos";
-        posSpan.textContent = (w.pos || []).join("/");
-        chip.appendChild(posSpan);
-
-        if (w.is_us_uk) {
-          const typeLabelMap = {
-            spelling: "拼写",
-            grammar: "语法",
-            semantic: "义项",
-            style: "风格",
-          };
-          const spellingVal = document.getElementById("spellingFilter").value;
-          const isInspectMode = spellingVal.startsWith("US_UK");
-          const varSpan = document.createElement("span");
-          varSpan.className = "variant-tag" + (w.us_uk_type ? " " + w.us_uk_type : "");
-          const tipParts = [];
-          if (w.us_uk_pair) tipParts.push(`对照：${w.us_uk_pair}`);
-          if (w.us_uk_note) tipParts.push(w.us_uk_note);
-          varSpan.title = tipParts.join(" · ") || "英美差异词";
-          const prefix = typeLabelMap[w.us_uk_type] || "英美";
-          varSpan.textContent = isInspectMode && w.us_uk_pair ? `${prefix}: ${w.us_uk_pair}` : prefix;
-          chip.appendChild(varSpan);
-
-          if (isInspectMode && w.us_uk_note) {
-            const noteSpan = document.createElement("span");
-            noteSpan.className = "variant-note";
-            noteSpan.textContent = w.us_uk_note;
-            chip.appendChild(noteSpan);
-          }
-        }
-
-        if (w.has_symbol) {
-          const symSpan = document.createElement("span");
-          symSpan.className = "sym-tag";
-          symSpan.title = "含连字符/撇号/空格或重音符号";
-          symSpan.textContent = "符号";
-          chip.appendChild(symSpan);
-        }
-
-        if (w.freq_tier === "core" || w.freq_tier === "rare") {
-          const freqSpan = document.createElement("span");
-          freqSpan.className = "freq-tag " + w.freq_tier;
-          freqSpan.title = `日常使用词频 Zipf: ${w.zipf.toFixed(2)}（wordfreq 语料统计）`;
-          freqSpan.textContent = w.freq_tier === "core" ? "高频" : "生僻";
-          chip.appendChild(freqSpan);
-        }
-
-        const lvlSpan = document.createElement("span");
-        lvlSpan.className = "lvl";
-        lvlSpan.textContent = w.level;
-        chip.appendChild(lvlSpan);
-
-        frag.appendChild(chip);
-      });
-      grid.replaceChildren(frag);
-    }
-
-    ["headwordFilter", "phraseFilter", "symbolFilter", "spellingFilter", "freqFilter", "topicFilter", "sortOrder"].forEach((id) =>
-      document.getElementById(id).addEventListener("change", applyFilters)
-    );
-    ["minLen", "maxLen"].forEach((id) =>
-      document.getElementById(id).addEventListener("input", applyFilters)
-    );
-    document.getElementById("lowercaseToggle").addEventListener("change", applyFilters);
-
-    searchInput.addEventListener("input", () => {
-      applyFilters();
-    });
-
-    document.getElementById("exportMode").addEventListener("change", () => {
-      currentBatch = 1;
-      currentSampleIndices = null;
-      buildExportSlice(true);
-      renderActiveFilters();
-      renderOutput();
-    });
-
-    document.getElementById("batchSize").addEventListener("input", () => {
-      currentBatch = 1;
-      currentSampleIndices = null;
-      buildExportSlice(true);
-      renderActiveFilters();
-      renderOutput();
-    });
-
-    document.getElementById("prevBatchBtn").onclick = () => {
-      if (currentBatch > 1) {
-        currentBatch--;
-        buildExportSlice();
-        renderOutput();
-      }
-    };
-
-    document.getElementById("nextBatchBtn").onclick = () => {
-      currentBatch++;
-      buildExportSlice();
-      renderOutput();
-    };
-
-    document.getElementById("resampleBtn").onclick = () => {
-      buildExportSlice(true);
-      renderOutput();
-    };
-
-    document.getElementById("shuffleBtn").onclick = () => {
-      for (let i = exportedWords.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [exportedWords[i], exportedWords[j]] = [exportedWords[j], exportedWords[i]];
-      }
-      renderOutput();
-    };
-
-    document.getElementById("sepToggleBtn").onclick = (e) => {
-      useNewline = !useNewline;
-      e.target.textContent = "分隔符：" + (useNewline ? "换行" : "空格");
-      renderOutput();
-    };
-
-    document.getElementById("copyBtn").onclick = async (e) => {
-      const txt = document.getElementById("mtOutput").value;
-      if (!txt) return;
-      try {
-        await navigator.clipboard.writeText(txt);
-      } catch {
-        const ta = document.getElementById("mtOutput");
-        ta.select();
-        document.execCommand("copy");
-      }
-      const orig = e.target.textContent;
-      e.target.textContent = `✅ 已复制 ${exportedWords.length} 词`;
-      setTimeout(() => (e.target.textContent = orig), 1500);
-    };
-
-    document.getElementById("downloadBtn").onclick = () => {
-      const txt = document.getElementById("mtOutput").value;
-      if (!txt) return;
-      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      const mode = document.getElementById("exportMode").value;
-      const suffix = mode === "batch" ? `_batch${currentBatch}` : mode === "sample" ? "_sample" : "";
-      const deckSlug = currentDeck?.id || "vocab";
-      a.download = `${deckSlug}_words_${exportedWords.length}w${suffix}.txt`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    };
-
-    // 9. GitHub 反馈 / 报错弹窗逻辑
-    const feedbackDialog = document.getElementById("feedbackDialog");
-    const fbCategory = document.getElementById("fbCategory");
-    const fbWord = document.getElementById("fbWord");
-    const fbDetail = document.getElementById("fbDetail");
-    const fbEnvPreview = document.getElementById("fbEnvPreview");
-
-    function buildFeedbackPayload() {
-      const cat = fbCategory.value;
-      const word = fbWord.value.trim();
-      const detail = fbDetail.value.trim();
-      const title = `[${cat}] ${word ? word + " - " : ""}${(detail || "问题反馈").slice(0, 40)}`;
-      const filterState = [
-        `- 版本：${APP_VERSION}（词库：${currentDeck?.name || "自定义"} / ${allWords.length} 词）`,
-        `- 级别：${selectedLevels.size ? Array.from(selectedLevels).join(",") : "ALL"}`,
-        `- 词条类型 / 短语：${document.getElementById("headwordFilter").value} / ${document.getElementById("phraseFilter").value}`,
-        `- 特殊符号：${document.getElementById("symbolFilter").value}`,
-        `- 英美拼写 / 频次：${document.getElementById("spellingFilter").value} / ${document.getElementById("freqFilter").value}`,
-        `- 词性 / 主题：${selectedPos.size ? Array.from(selectedPos).join(",") : "ALL"} / ${document.getElementById("topicFilter").value}`,
-        `- 首字母 / 词缀 / 关键词：${selectedLetters.size ? Array.from(selectedLetters).sort().join(",") : "ALL"} / ${selectedAffixPatterns.size ? Array.from(selectedAffixPatterns).map((p) => affixLabelByPattern.get(p) || p).join(",") : "(无)"} / ${searchInput.value.trim() || "(无)"}`,
-        `- 当前命中 / 导出：${filteredWords.length} / ${exportedWords.length}`,
-      ].join("\n");
-
-      const body = [
-        `### 反馈类型\n${cat}`,
-        word ? `### 相关单词\n\`${word}\`` : "",
-        `### 详细说明\n${detail || "（请补充具体描述）"}`,
-        `### 当前筛选状态（自动附带）\n${filterState}`,
-      ].filter(Boolean).join("\n\n");
-
-      return { title, body };
-    }
-
-    document.getElementById("feedbackOpenBtn").onclick = () => {
-      fbEnvPreview.textContent = GITHUB_REPO_URL
-        ? `提交时将跳转到 GitHub Issues，并自动附带当前筛选条件与版本（${APP_VERSION}）。`
-        : `尚未配置 GitHub 仓库地址（index.html 中 GITHUB_REPO_URL）。建好仓库填入后即可一键跳转提交 Issue，目前可先复制反馈内容。`;
-      feedbackDialog.showModal();
-    };
-
-    document.getElementById("feedbackCloseBtn").onclick = () => feedbackDialog.close();
-    feedbackDialog.addEventListener("click", (e) => {
-      if (e.target === feedbackDialog) feedbackDialog.close();
-    });
-
-    document.getElementById("fbCopyBtn").onclick = async (e) => {
-      const { title, body } = buildFeedbackPayload();
-      const fullText = `${title}\n\n${body}`;
-      try {
-        await navigator.clipboard.writeText(fullText);
-      } catch {}
-      const orig = e.target.textContent;
-      e.target.textContent = "✅ 已复制反馈内容";
-      setTimeout(() => (e.target.textContent = orig), 1500);
-    };
-
-    document.getElementById("fbSubmitGithubBtn").onclick = () => {
-      const { title, body } = buildFeedbackPayload();
-      if (!GITHUB_REPO_URL) {
-        alert("请先在 index.html 顶部脚本中将 GITHUB_REPO_URL 设置为你的 GitHub 仓库地址（例如 https://github.com/你的用户名/仓库名），或先点击左侧「复制反馈内容」。");
-        return;
-      }
-      const base = GITHUB_REPO_URL.replace(/\/+$/, "");
-      const url = `${base}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-      feedbackDialog.close();
-    };
-  </script>
+  <script type="module" src="./js/app.js"></script>
 </body>
 
 </html>
