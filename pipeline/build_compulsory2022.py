@@ -147,26 +147,57 @@ def expand_entry(raw: str) -> list[str]:
     return [s]
 
 
+def load_learner_pos_maps() -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    """加载已内置的 CEFR-J（亚洲中小学教材语料）与 Oxford 5000 官方学习者词性作为 2022 课标词性收口参考。"""
+    cefrj_map: dict[str, list[str]] = {}
+    oxford_map: dict[str, list[str]] = {}
+    cefrj_path = VOCAB_DIR / "cefr_j.json"
+    if cefrj_path.exists():
+        for rec in json.loads(cefrj_path.read_text(encoding="utf-8")):
+            if rec.get("pos"):
+                cefrj_map[rec["word"].lower()] = rec["pos"]
+    for name in ("oxford5000_uk.json", "oxford5000_us.json"):
+        p = VOCAB_DIR / name
+        if p.exists():
+            for rec in json.loads(p.read_text(encoding="utf-8")):
+                k = rec["word"].lower()
+                if k not in oxford_map and rec.get("pos"):
+                    oxford_map[k] = rec["pos"]
+    return cefrj_map, oxford_map
+
+
 def parse_compulsory_2022() -> list[dict]:
+    cefrj_pos, oxford_pos = load_learner_pos_maps()
     dedup: dict[str, dict] = {}
 
-    def add_word(word: str, level: str, is_headword: bool):
+    def resolve_learner_pos(word: str, fallback_pos: list[str] | None = None) -> list[str] | None:
+        k = word.lower().strip()
+        if k in cefrj_pos:
+            return cefrj_pos[k]
+        if k in oxford_pos:
+            return oxford_pos[k]
+        return fallback_pos
+
+    def add_word(word: str, level: str, is_headword: bool, fallback_pos: list[str] | None = None):
         w = word.strip()
         if not w:
             return
         key = w.lower()
+        pos_override = resolve_learner_pos(w, fallback_pos)
         existing = dedup.get(key)
         if existing:
             if LEVEL_PRIORITY[level] < LEVEL_PRIORITY[existing["level"]]:
                 existing["level"] = level
             if is_headword:
                 existing["is_headword"] = True
+            if existing["pos_override"] is None and pos_override is not None:
+                existing["pos_override"] = pos_override
             return
         dedup[key] = {
             "word": w,
             "level": level,
             "is_headword": is_headword,
-            "pos_override": None,
+            "pos_override": pos_override,
         }
 
     # 1. 主词表（三级词汇表包含全部 1,600 词条，并以“二级词汇=是”标记 505 个二级词）
@@ -184,27 +215,30 @@ def parse_compulsory_2022() -> list[dict]:
     for row in read_xlsx_sheet(XLSX_PATH, "数词表")[1:]:
         for col in row[1:3]:
             for w in expand_entry(col):
-                add_word(w, "附表拓展", False)
+                add_word(w, "附表拓展", False, ["other"])
 
     for row in read_xlsx_sheet(XLSX_PATH, "月份星期")[1:]:
         if len(row) >= 2:
             for w in expand_entry(row[1]):
-                add_word(w, "附表拓展", False)
+                add_word(w, "附表拓展", False, ["n."])
 
     for row in read_xlsx_sheet(XLSX_PATH, "地理名称")[1:]:
-        for col in row[:2]:
-            for w in expand_entry(col):
-                add_word(w, "附表拓展", False)
+        if len(row) >= 1:
+            for w in expand_entry(row[0]):
+                add_word(w, "附表拓展", False, ["n."])
+        if len(row) >= 2:
+            for w in expand_entry(row[1]):
+                add_word(w, "附表拓展", False, ["adj.", "n."])
 
     for row in read_xlsx_sheet(XLSX_PATH, "机构缩写")[1:]:
         if row:
             for w in expand_entry(row[0]):
-                add_word(w, "附表拓展", False)
+                add_word(w, "附表拓展", False, ["n."])
 
     for row in read_xlsx_sheet(XLSX_PATH, "节日文化专有名词")[1:]:
         for col in row[:3]:
             for w in expand_entry(col):
-                add_word(w, "附表拓展", False)
+                add_word(w, "附表拓展", False, ["n."])
 
     records = sorted(dedup.values(), key=lambda r: r["word"].lower())
     return records
@@ -223,7 +257,7 @@ def update_manifest(total_count: int, lvl_counts: Counter):
         "description": (
             f"收录 2022 版新课标二级（小学 {lvl_counts['二级']} 词）、三级增量（初中 {lvl_counts['三级']} 词）"
             f"及附表拓展（数词/月份星期/地理/缩写/节日文化 {lvl_counts['附表拓展']} 词），共 {total_count:,} 词；"
-            "已展开英美拼写与缩写全称并清洗源表折行笔误。"
+            "原表无词性，已优先按 CEFR-J / Oxford 学习者教学词性收口参考。"
         ),
         "hasHeadwordFlag": False,
         "levels": [

@@ -379,6 +379,8 @@ def enrich_records(
 
         has_symbol = bool(re.search(r"[^a-zA-Z]", w))
         pos_list, topics_list = lookup_pos_and_topics(w)
+        if item.get("pos_override"):
+            pos_list = list(item["pos_override"])
         enriched_map[w_key] = {
             "word": w,
             "level": lvl,

@@ -24,12 +24,12 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.2.6";
-import { initThemeSwitcher } from "./themes.js?v=2.2.6";
+} from "./core.js?v=2.2.7";
+import { initThemeSwitcher } from "./themes.js?v=2.2.7";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.1.0";
-const DATA_VERSION = "2.2.6";
+const DATA_VERSION = "2.2.7";
 const STORAGE_KEY = "evf_state_v2";
 const SCHEMES_KEY = "evf_schemes_v2";
 const SECTIONS_KEY = "evf_sections_v2";
