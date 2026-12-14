@@ -74,7 +74,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.0.7" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.0.8" />
 </head>
 
 <body data-mobile-view="filters">
@@ -487,13 +487,19 @@
             <div class="view-switcher" role="tablist" aria-label="预览视图切换">
               <button type="button" class="view-btn" role="tab" data-preview="list" aria-selected="true">词汇详情</button>
               <button type="button" class="view-btn" role="tab" data-preview="grid" aria-selected="false">词卡浏览</button>
-              <button type="button" class="view-btn" role="tab" data-preview="text" aria-selected="false">复制预览</button>
             </div>
 
-            <div class="pager-bar" id="previewPager">
-              <span id="pageIndicator">第 1 / 1 页</span>
-              <button type="button" class="btn btn-sm" id="prevPageBtn">上一页</button>
-              <button type="button" class="btn btn-sm" id="nextPageBtn">下一页</button>
+            <div class="preview-header-right">
+              <div class="pager-bar" id="previewPager">
+                <span id="pageIndicator">第 1 / 1 页</span>
+                <button type="button" class="btn btn-sm" id="prevPageBtn">上一页</button>
+                <button type="button" class="btn btn-sm" id="nextPageBtn">下一页</button>
+              </div>
+              <span class="preview-header-divider" aria-hidden="true"></span>
+              <button type="button" class="view-btn view-btn-export" role="tab" data-preview="text" aria-selected="false">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+                <span>复制预览</span>
+              </button>
             </div>
           </div>
 
@@ -706,7 +712,7 @@
     </div>
   </dialog>
 
-  <script type="module" src="./js/app.js?v=2.0.7"></script>
+  <script type="module" src="./js/app.js?v=2.0.8"></script>
 </body>
 
 </html>
