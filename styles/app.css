@@ -960,6 +960,7 @@ details:not([open]) > summary .chevron {
 
 /* Zero-CLS Fixed-Column Grids for Sidebar Filter Pill Groups (counts never cause row reflow) */
 #levelFilterGroup,
+#inDeckFilterGroup,
 #spellingFilterGroup,
 #phraseFilterGroup,
 #symbolFilterGroup {
@@ -976,6 +977,7 @@ details:not([open]) > summary .chevron {
 }
 
 #levelFilterGroup .pill-btn,
+#inDeckFilterGroup .pill-btn,
 #posFilterGroup .pill-btn,
 #freqFilterGroup .pill-btn,
 #spellingFilterGroup .pill-btn {

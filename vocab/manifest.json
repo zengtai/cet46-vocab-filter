@@ -160,9 +160,7 @@
       "file": "./vocab/irregular_verbs.json",
       "source": "综合 2022 义务教育新课标、CET-4/6、Oxford 5000 与 CEFR-J 常用不规则动词",
       "description": "收录 201 个高频与进阶不规则动词，按 AAA (30) / ABB (88) / ABA (4) / ABC (79) 四大变形规律分级；逐词标注在 2022 新课标（核心 108 词）、CET-4/6、Oxford 与 CEFR-J 中的收录情况，并在「复制预览」中提供原形 / 三态对照 / 展开全形态 3 种导出。",
-      "hasHeadwordFlag": true,
-      "headwordAllLabel": "全部不规则动词 (201)",
-      "headwordOnlyLabel": "仅 2022 新课标核心 (108 词)",
+      "hasHeadwordFlag": false,
       "isIrregularDeck": true,
       "levels": [
         {

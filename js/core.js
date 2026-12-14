@@ -140,6 +140,7 @@ export function createDefaultFilter() {
     symbol: "keep",     // keep | only | exclude | strip
     spelling: "ALL",    // ALL | ONLY_US | ONLY_UK | US_UK | US_UK_SPELLING | US_UK_GRAMMAR | US_UK_SEMANTIC | US_UK_STYLE | NORMAL
     irregular: [],      // string[] subset of ["AAA", "ABB", "ABA", "ABC"]
+    inDecks: [],        // string[] deck ids for irregular_verbs deck cross-filtering
     keyword: "",        // string
     regexMode: false,   // boolean: false = literal match, true = RegExp
     affixes: [],        // string[] patterns from AFFIX_GROUPS
@@ -328,6 +329,10 @@ export function matchWord(item, filter, ignoreKey = "", compiledCache = null) {
   if (ignoreKey !== "irregular" && Array.isArray(filter.irregular) && filter.irregular.length > 0) {
     if (!item.is_irregular || !filter.irregular.includes(item.irr_pattern)) return false;
   }
+  if (ignoreKey !== "inDecks" && Array.isArray(filter.inDecks) && filter.inDecks.length > 0) {
+    const ids = (item.in_decks || []).map((d) => d.id);
+    if (!filter.inDecks.some((id) => ids.includes(id))) return false;
+  }
   if (ignoreKey !== "freq" && !matchesFreqRule(item, filter.freq)) return false;
   if (ignoreKey !== "pos" && filter.pos.length > 0 && !item.pos.some((p) => filter.pos.includes(p))) return false;
   if (ignoreKey !== "topic" && filter.topic !== "ALL" && !item.topics.includes(filter.topic)) return false;
@@ -502,6 +507,7 @@ export function migrateFiltersForDeck(filter, deckMeta, records) {
     pos: [...filter.pos],
     affixes: [...filter.affixes],
     irregular: Array.isArray(filter.irregular) ? [...filter.irregular] : [],
+    inDecks: Array.isArray(filter.inDecks) ? [...filter.inDecks] : [],
   };
   const removed = [];
 
@@ -557,6 +563,7 @@ export function encodeShareParams(deckId, filter, sample, format, deckVersion = 
   if (filter.symbol !== "keep") p.set("sym", filter.symbol);
   if (filter.spelling !== "ALL") p.set("sp", filter.spelling);
   if (Array.isArray(filter.irregular) && filter.irregular.length) p.set("irr", filter.irregular.join(","));
+  if (Array.isArray(filter.inDecks) && filter.inDecks.length) p.set("decks", filter.inDecks.join(","));
   if (filter.keyword) p.set("kw", filter.keyword);
   if (filter.regexMode) p.set("rx", "1");
   if (filter.affixes.length) p.set("affix", filter.affixes.join(";;"));
@@ -585,7 +592,7 @@ const VALID_PHRASE = new Set(["ALL", "WORD_ONLY", "PHRASE_ONLY"]);
 const VALID_MODE = new Set(["all", "batch", "sample"]);
 const VALID_SORT = new Set(["default", "freq_desc", "freq_asc", "len_asc", "len_desc"]);
 const VALID_POS = new Set(["n.", "v.", "adj.", "adv.", "other"]);
-const KNOWN_PARAMS = new Set(["v", "deck", "dv", "letters", "levels", "pos", "freq", "topic", "min", "max", "hw", "phrase", "sym", "sp", "irr", "kw", "rx", "affix", "mode", "count", "grp", "seed", "sort", "lc", "sep", "irrf"]);
+const KNOWN_PARAMS = new Set(["v", "deck", "dv", "letters", "levels", "pos", "freq", "topic", "min", "max", "hw", "phrase", "sym", "sp", "irr", "decks", "kw", "rx", "affix", "mode", "count", "grp", "seed", "sort", "lc", "sep", "irrf"]);
 
 /** Decode & strictly validate URL query params (SAV-02 / QA-09) */
 export function decodeShareParams(searchStr) {
@@ -603,7 +610,7 @@ export function decodeShareParams(searchStr) {
   const sample = createDefaultSample();
   const format = createDefaultFormat();
 
-  const checkAny = ["letters", "levels", "pos", "freq", "topic", "min", "max", "hw", "phrase", "sym", "sp", "irr", "kw", "rx", "affix", "mode", "sort", "lc", "sep", "irrf"];
+  const checkAny = ["letters", "levels", "pos", "freq", "topic", "min", "max", "hw", "phrase", "sym", "sp", "irr", "decks", "kw", "rx", "affix", "mode", "sort", "lc", "sep", "irrf"];
   if (checkAny.some((k) => p.has(k))) hasConfig = true;
 
   if (p.has("letters")) {
@@ -637,6 +644,10 @@ export function decodeShareParams(searchStr) {
   if (p.has("sp") && VALID_SP.has(p.get("sp"))) filter.spelling = p.get("sp");
   if (p.has("irr")) {
     filter.irregular = p.get("irr").split(",").map((s) => s.trim().toUpperCase()).filter((s) => VALID_IRR.has(s));
+  }
+  if (p.has("decks")) {
+    const validDecks = new Set(["compulsory2022", "cet46", "oxford5000_uk", "cefr_j"]);
+    filter.inDecks = p.get("decks").split(",").map((s) => s.trim()).filter((s) => validDecks.has(s));
   }
   if (p.has("kw")) filter.keyword = p.get("kw").slice(0, MAX_REGEX_LENGTH);
   if (p.get("rx") === "1") filter.regexMode = true;

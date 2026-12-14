@@ -24,12 +24,12 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.3.0";
-import { initThemeSwitcher } from "./themes.js?v=2.3.0";
+} from "./core.js?v=2.3.1";
+import { initThemeSwitcher } from "./themes.js?v=2.3.1";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.1.0";
-const DATA_VERSION = "2.3.0";
+const DATA_VERSION = "2.3.1";
 const STORAGE_KEY = "evf_state_v2";
 const SCHEMES_KEY = "evf_schemes_v2";
 const SECTIONS_KEY = "evf_sections_v2";
@@ -602,6 +602,13 @@ function syncControlsFromState() {
     btn.setAttribute("aria-pressed", on ? "true" : "false");
   });
 
+  const inDecksSel = Array.isArray(state.filter.inDecks) ? state.filter.inDecks : [];
+  document.querySelectorAll("#inDeckFilterGroup .indeck-pill").forEach((btn) => {
+    const on = inDecksSel.includes(btn.dataset.indeck);
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+
   document.getElementById("topicFilter").value = state.filter.topic;
   document.getElementById("minLen").value = state.filter.minLen;
   document.getElementById("maxLen").value = state.filter.maxLen;
@@ -620,7 +627,19 @@ function syncControlsFromState() {
   document.getElementById("sepNewlineBtn").setAttribute("aria-pressed", state.format.separator === "newline" ? "true" : "false");
   document.getElementById("lowercaseToggle").checked = state.format.lowercase;
   const irrFormVal = state.format.irregularForm || "base";
-  document.querySelectorAll("#irrFormControl button[data-irr-form]").forEach((btn) => {
+  document.querySelectorAll("#inDeckFilterGroup .indeck-pill").forEach((btn) => {
+  btn.onclick = () => {
+    const id = btn.dataset.indeck;
+    if (!Array.isArray(state.filter.inDecks)) state.filter.inDecks = [];
+    const idx = state.filter.inDecks.indexOf(id);
+    if (idx >= 0) state.filter.inDecks.splice(idx, 1);
+    else state.filter.inDecks.push(id);
+    markPresetCustomized();
+    onFilterChanged();
+  };
+});
+
+document.querySelectorAll("#irrFormControl button[data-irr-form]").forEach((btn) => {
     btn.setAttribute("aria-pressed", btn.dataset.irrForm === irrFormVal ? "true" : "false");
   });
   const plainBar = document.getElementById("plainFormatBar");
@@ -637,6 +656,7 @@ function syncControlsFromState() {
 function updateSectionBadges() {
   let basic = 0;
   if (state.filter.levels.length) basic++;
+  if (Array.isArray(state.filter.inDecks) && state.filter.inDecks.length) basic++;
   if (state.filter.pos.length) basic++;
   if (state.filter.freq !== "ALL") basic++;
   if (state.filter.topic !== "ALL") basic++;
@@ -790,6 +810,19 @@ function updateOptionCounts(pool, compiledCache) {
     if (c) c.textContent = cnt.toLocaleString();
   });
 
+  // In-deck scope pills (only for irregular verbs deck)
+  if (state.library.meta?.isIrregularDeck) {
+    const dkBase = pool.filter((w) => matchWord(w, state.filter, "inDecks", compiledCache));
+    const dkCounts = {};
+    dkBase.forEach((w) => {
+      (w.in_decks || []).forEach((d) => { dkCounts[d.id] = (dkCounts[d.id] || 0) + 1; });
+    });
+    document.querySelectorAll("#inDeckFilterGroup .indeck-pill").forEach((btn) => {
+      const c = btn.querySelector(".cnt");
+      if (c) c.textContent = (dkCounts[btn.dataset.indeck] ?? 0).toLocaleString();
+    });
+  }
+
   // Topic
   const topicBase = pool.filter((w) => matchWord(w, state.filter, "topic", compiledCache));
   const tCounts = {};
@@ -914,6 +947,7 @@ function hasNonDefaultFilters() {
     f.freq !== "ALL" || f.topic !== "ALL" || f.minLen !== "" || f.maxLen !== "" ||
     f.headword !== "ALL" || f.phrase !== "ALL" || f.symbol !== "keep" ||
     f.spelling !== "ALL" || (Array.isArray(f.irregular) && f.irregular.length > 0) ||
+    (Array.isArray(f.inDecks) && f.inDecks.length > 0) ||
     f.keyword.trim() || state.sample.mode !== "all" ||
     state.format.sort !== "default" || state.format.lowercase ||
     (state.format.irregularForm && state.format.irregularForm !== "base")
@@ -945,6 +979,13 @@ const SPELLING_CHIP_LABELS = {
   NORMAL: "排除英美差异",
 };
 
+const IN_DECK_LABELS = {
+  compulsory2022: "2022新课标",
+  cet46: "CET-4/6",
+  oxford5000_uk: "Oxford 5000",
+  cefr_j: "CEFR-J",
+};
+
 const SORT_CHIP_LABELS = {
   freq_desc: "高频优先",
   freq_asc: "低频优先",
@@ -957,7 +998,11 @@ function renderActiveFilters() {
   const items = [];
   const f = state.filter;
 
-  if (f.levels.length) items.push({ label: `级别: ${f.levels.join(" / ")}`, clear: () => { f.levels = []; onFilterChanged(); } });
+  if (f.levels.length) items.push({ label: `${state.library.meta?.isIrregularDeck ? "规律" : "级别"}: ${f.levels.join(" / ")}`, clear: () => { f.levels = []; onFilterChanged(); } });
+  if (Array.isArray(f.inDecks) && f.inDecks.length) {
+    const dkLbl = f.inDecks.map((id) => IN_DECK_LABELS[id] || id).join(" / ");
+    items.push({ label: `词库范围: ${dkLbl}`, clear: () => { f.inDecks = []; onFilterChanged(); } });
+  }
   if (f.pos.length) items.push({ label: `词性: ${f.pos.join(" / ")}`, clear: () => { f.pos = []; onFilterChanged(); } });
   if (f.freq !== "ALL") items.push({ label: `频次: ${FREQ_CHIP_LABELS[f.freq] || f.freq}`, clear: () => { f.freq = "ALL"; onFilterChanged(); } });
   if (f.topic !== "ALL") items.push({ label: `主题: ${getTopicLabel(f.topic)}`, clear: () => { f.topic = "ALL"; onFilterChanged(); } });
@@ -1621,10 +1666,27 @@ function mountDeckData(rawData, deckMeta, isInitial = false) {
   state.library.records = rawData.map((item, i) => normalizeWordRecord(item, i)).filter((w) => w.word);
   state.library.status = "ready";
 
-  if (!deckMeta.isIrregularDeck && state.format.irregularForm !== "base") {
-    state.format.irregularForm = "base";
+  const isIrrDeck = Boolean(deckMeta.isIrregularDeck);
+  if (!isIrrDeck) {
+    if (state.format.irregularForm !== "base") state.format.irregularForm = "base";
+    state.filter.inDecks = [];
+  } else {
+    state.filter.pos = [];
+    state.filter.phrase = "ALL";
+    state.filter.symbol = "keep";
+    state.filter.spelling = "ALL";
   }
   state.filter.irregular = [];
+
+  const levelLbl = document.getElementById("levelFieldLabel");
+  if (levelLbl) levelLbl.textContent = isIrrDeck ? "变形规律（可多选）" : "词表级别（可多选）";
+  const inDeckField = document.getElementById("inDeckField");
+  if (inDeckField) inDeckField.hidden = !isIrrDeck;
+  ["posField", "phraseField", "symbolField", "spellingField"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.hidden = isIrrDeck;
+  });
+
   updateHeaderMeta(deckMeta);
   populateLevelsForDeck(deckMeta);
   populateTopics("");
@@ -1745,6 +1807,18 @@ document.getElementById("topicFilter").addEventListener("change", (e) => {
       onFilterChanged();
     };
   });
+});
+
+document.querySelectorAll("#inDeckFilterGroup .indeck-pill").forEach((btn) => {
+  btn.onclick = () => {
+    const id = btn.dataset.indeck;
+    if (!Array.isArray(state.filter.inDecks)) state.filter.inDecks = [];
+    const idx = state.filter.inDecks.indexOf(id);
+    if (idx >= 0) state.filter.inDecks.splice(idx, 1);
+    else state.filter.inDecks.push(id);
+    markPresetCustomized();
+    onFilterChanged();
+  };
 });
 
 document.querySelectorAll("#irrFormControl button[data-irr-form]").forEach((btn) => {

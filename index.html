@@ -81,7 +81,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.3.0" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.3.1" />
 </head>
 
 <body data-mobile-view="filters">
@@ -194,11 +194,21 @@
           </summary>
           <div class="section-body">
             <div class="field" id="levelField">
-              <span class="field-label">词表级别（可多选）</span>
+              <span class="field-label" id="levelFieldLabel">词表级别（可多选）</span>
               <div class="pill-group" id="levelFilterGroup" role="group" aria-label="级别多选"></div>
             </div>
 
-            <div class="field">
+            <div class="field" id="inDeckField" hidden>
+              <span class="field-label">所属词库范围（可多选）</span>
+              <div class="pill-group" id="inDeckFilterGroup" role="group" aria-label="所属词库范围多选">
+                <button type="button" class="pill-btn indeck-pill" data-indeck="compulsory2022" aria-pressed="false" title="仅显示 2022 义务教育新课标收录的不规则动词">2022 新课标 <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn indeck-pill" data-indeck="cet46" aria-pressed="false" title="仅显示 CET-4/6 收录的不规则动词">CET-4/6 <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn indeck-pill" data-indeck="oxford5000_uk" aria-pressed="false" title="仅显示 Oxford 5000 收录的不规则动词">Oxford 5000 <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn indeck-pill" data-indeck="cefr_j" aria-pressed="false" title="仅显示 CEFR-J 收录的不规则动词">CEFR-J <span class="cnt">—</span></button>
+              </div>
+            </div>
+
+            <div class="field" id="posField">
               <span class="field-label">词性（可多选）</span>
               <div class="pill-group" id="posFilterGroup" role="group" aria-label="词性多选"></div>
             </div>
@@ -255,7 +265,7 @@
               </div>
             </div>
 
-            <div class="field">
+            <div class="field" id="phraseField">
               <span class="field-label">单词 / 短语形态</span>
               <div class="pill-group" id="phraseFilterGroup" role="group" aria-label="单词或短语">
                 <button type="button" class="pill-btn" data-phrase="WORD_ONLY" aria-pressed="false">仅单词</button>
@@ -263,7 +273,7 @@
               </div>
             </div>
 
-            <div class="field">
+            <div class="field" id="symbolField">
               <span class="field-label">特殊符号 (- / ' / é)</span>
               <div class="pill-group" id="symbolFilterGroup" role="group" aria-label="特殊符号">
                 <button type="button" class="pill-btn" data-symbol="only" aria-pressed="false">仅含符号</button>
@@ -271,7 +281,7 @@
               </div>
             </div>
 
-            <div class="field">
+            <div class="field" id="spellingField">
               <span class="field-label">英美拼写与语法 (US / UK)</span>
               <div class="pill-group" id="spellingFilterGroup" role="group" aria-label="英美拼写">
                 <button type="button" class="pill-btn spelling-pill" data-spelling="ONLY_US" aria-pressed="false" title="过滤纯英式变体">偏好美式 <span class="cnt">—</span></button>
@@ -769,7 +779,7 @@
     </div>
   </aside>
 
-  <script type="module" src="./js/app.js?v=2.3.0"></script>
+  <script type="module" src="./js/app.js?v=2.3.1"></script>
 </body>
 
 </html>
