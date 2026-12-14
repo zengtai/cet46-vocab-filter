@@ -33,7 +33,7 @@
       "badge": "2016 大纲",
       "file": "./vocab/cet46.json",
       "source": "《全国大学英语四、六级考试大纲（2016年修订版）》词汇表",
-      "description": "正文实录 5,377 主词头，展开派生词与英美变体，纠偏 7 处印刷错拼与 7 处空格粘连；六级严格按四级优先去重，仅保留增量词。",
+      "description": "正文实录 5,377 主词头，展开派生词与英美变体，纠偏 7 处印刷错拼与 7 处空格粘连；六级严格按四级优先去重，仅保留增量词；词性优先按 Oxford 5000 / CEFR-J 学习者词性收口。",
       "hasHeadwordFlag": true,
       "levels": [
         {
@@ -129,7 +129,7 @@
       "badge": "CEFR A1–B2",
       "file": "./vocab/cefr_j.json",
       "source": "Tokyo University of Foreign Studies (CEFR-J Wordlist Ver1.6 · ALL_sep)",
-      "description": "基于亚洲主流英语教材语料构建的 CEFR-J Ver1.6 词表（共 7,025 词），按最早出现级别去重并保留官方词性。",
+      "description": "基于亚洲主流英语教材语料构建的 CEFR-J Ver1.6 词表（共 7,027 词），按最早出现级别去重并保留官方词性。",
       "hasHeadwordFlag": false,
       "levels": [
         {

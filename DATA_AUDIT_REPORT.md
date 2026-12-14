@@ -1,8 +1,8 @@
 # English Vocab Filter — 词库数据清洗与全量审计报告
 
-> **文档版本**：`v2.3.0`（全 6 套内置词库均已升级为 **词元聚合 Zipf 词频** 与 **严格动词词性门禁不规则动词标注**）  
+> **文档版本**：`v2.3.1`（全 6 套内置词库均已升级为 **词元聚合 Zipf 词频**、**教学词性收口** 与 **严格动词词性门禁不规则动词标注**）  
 > **中国大陆教育大纲**：`vocab/compulsory2022.json`（1,806 词）、`vocab/cet46.json`（8,006 词）  
-> **国际通用分级词表**：`vocab/oxford5000_uk.json`（4,952 词）、`vocab/oxford5000_us.json`（4,952 词）、`vocab/cefr_j.json`（7,025 词）  
+> **国际通用分级词表**：`vocab/oxford5000_uk.json`（4,952 词）、`vocab/oxford5000_us.json`（4,952 词）、`vocab/cefr_j.json`（7,027 词）  
 > **语法专题词库**：`vocab/irregular_verbs.json`（201 词）
 
 ---
@@ -31,7 +31,8 @@
 
 ### 1.3 词性与场景主题分布
 
-- **WordNet 词性（一词可含多词性）**：`n.` (5593) · `v.` (3223) · `adj.` (2182) · `adv.` (442) · `other` (99)
+- **学习者词性收口（一词可含多词性）**：`n.` (4979) · `v.` (2139) · `adj.` (1893) · `adv.` (362) · `other` (159)
+  - 因 2016 版四六级大纲原表未标注词性，为避免纯 WordNet 成人词典引入极罕见/冷门动词义项（如把 `dog` / `father` / `school` / `table` / `milk` 标为 `v.`），已优先采用 **Oxford 5000（4,625 词）+ CEFR-J（+1,238 词）** 官方学习者词性收口（合计覆盖 **5,863 / 8,006 = 73.2%**，并定向修正 CEFR-J 中 `weep` 仅标 `n.` 的孤例为 `v.`），其余 2,143 词回退 WordNet；较纯 WordNet 原始标注清除 **1,084 个** 冷门动词标注（`v.` 从 3,223 收敛至 2,139），同时保留 `water` / `book` / `chair` / `hand` 等高阶学习者常用兼类动词。
 - **高精度场景主题（15 个具体场景 + 通用词）**：
   - `general`：6376 词
   - `nature_bio`：183 词
@@ -56,6 +57,7 @@
 
 ### 2.1 PDF 字体编码错误：连字符 `-` 误映为 `G`（21 词，已全部修复）
 `air-conditioning`, `air-conditioner`, `best-seller`, `best-selling`, `brand-new`, `cell-phone`, `clear-cut`, `easy-going`, `high-tech`, `ice-cream`, `living-room`, `middle-class`, `old-fashioned`, `second-hand`, `semi-colon`, `so-called`, `up-to-date`, `well-being`, `well-known`, `well-off`, `x-ray`
+> 注：`ice-cream`、`cell-phone` 忠实还原 2016 版四六级大纲 PDF 原表连字符写法；在 2022 义务教育新课标、Oxford 5000 与 CEFR-J 词库中则各自忠实保留现代主流开放式空格写法 `ice cream`、`cell phone`。
 
 ### 2.2 PDF 私有区编码 `\U001001b3`（2 词，已全部修复）
 - `★coup(d\U001001b3état)` → `coup d'état`（整体借词短语保护，避免拆出残片 `d'état`）
@@ -75,7 +77,7 @@
 ### 2.4 原表印刷瑕疵 / 机械括号展开导致的 7 处错拼（已全部纠偏）
 | PDF 原文 | 机械展开错词 | 纠偏后入库词条 | 原因说明 |
 | :--- | :--- | :--- | :--- |
-| `jewel(l)ery` | `jewelery` | `jewelry` + `jewellery` | 美式正确拼写为 `jewelry`，原展开漏收 `jewelry` 并误造 `jewelery` |
+| `jewel(l)ery` | `jewelery` | `jewelry` + `jewellery` | 原表印作 `jewel(l)ery` 属印刷错误（机械展开仅得错词 `jewelery` 与 `jewellery`，永远无法得到 `jewelry`）；英式、美式/加拿大主流拼写分别对应 `jewellery` 与 `jewelry`，已双双纠偏入库 |
 | `hono(u)rary` | `honourary` | `honorary` | 英美标准拼写均为 `honorary` |
 | `humo(u)rous` | `humourous` | `humorous` | 英美标准拼写均为 `humorous` |
 | `glamo(u)rous` | `glamourous` | `glamorous` | 英美标准拼写均为 `glamorous` |
@@ -102,7 +104,7 @@
 ### 2.8 英美拼写与语法分层清单（共 329 词）
 - **纯拼写变体 (`spelling`)**：269 词
 - **风格/习惯变体 (`style`)**：42 词
-- **语义/语境分化 (`semantic`)**：14 词（6 对双边词 `check/cheque`, `story/storey`, `meter/metre`, `program/programme`, `tire/tyre`, `disk/disc` + 2 个单边词 `curb`, `draft`）
+- **语义/语境分化 (`semantic`)**：14 词（6 对双边词 `check/cheque`, `story/storey`, `meter/metre`, `program/programme`, `tire/tyre`, `disk/disc` + 2 个单边词 `curb`, `draft`，四六级大纲未收录其英式对应词 `kerb`、`draught`）
 - **词性/语法区分 (`grammar`)**：4 词（`practice/practise`, `license/licence`）
 
 ---
@@ -115,7 +117,7 @@
 | 残留数字 / 孤立 `'G'` / 私有区字符 | 0 / 0 / 0 条 | **PASS** |
 | 词内异常驼峰（如 `aB`） | 0 条 | **PASS** |
 | `data/cet46_all.txt` 残留 `/ ( ) [ ] ★` 或数字 | 0 条 | **PASS** |
-| 超短词（≤2 字母，共 30 词） | `I`, `TV`, `a`, `ad`, `am`, `an`, `as`, `at`, `ax`, `be`, `by`, `do`, `go`, `he`, `hi`, `if`, `in`, `it`, `me`, `my`, `no`, `of`, `on`, `or`, `ox`, `so`, `to`, `up`, `us`, `we` | **PASS（均为合法词/缩写）** |
+| 超短词（≤2 字母，共 30 词：单字母词 2 词 + 双字母词/缩写 28 词） | 单字母：`I`, `a`；双字母：`TV`, `ad`, `am`, `an`, `as`, `at`, `ax`, `be`, `by`, `do`, `go`, `he`, `hi`, `if`, `in`, `it`, `me`, `my`, `no`, `of`, `on`, `or`, `ox`, `so`, `to`, `up`, `us`, `we` | **PASS（均为合法词/缩写）** |
 | 含大写字母词条（共 44 词） | `AIDS`, `April`, `August`, `BBQ`, `Bible`, `Biblical`, `Buddhism`, `Buddhist`, `Catholic`, `Celsius`, `Christ`, `Christian`, `Christianity`, `Christmas`, `Confucian`, `Confucianism`, `December`, `Easter`, `February`, `Friday`, `I`, `Internet`, `January`, `July`, `June`, `March`, `Marxism`, `Marxist`, `May`, `Medicare`, `Monday`, `November`, `October`, `Olympiad`, `Olympic`, `Olympics`, `Saturday`, `September`, `Sunday`, `TV`, `Thanksgiving`, `Thursday`, `Tuesday`, `Wednesday` | **PASS（专有名词/缩写）** |
 | 超长词（≥17 字母，共 1 词） | `telecommunications`(18) | **PASS（均为合法长词）** |
 | 非 WordNet 且低频（Zipf < 3.0）词条 | `compensatory`(2.89), `coup d'état`(2.57), `microwavable`(1.84), `reconciliatory`(1.53), `résumé`(2.83), `webcast`(2.97) | **PASS（均为合法正词）** |
@@ -139,7 +141,7 @@
 1. **特殊字符规范化（处理 3 词，丢弃数降为 0）**：
    - `o’clock`（弯撇号）→ `o'clock`
    - `Wi-Fi™`（商标符号）→ `Wi-Fi`
-   - `per\u202fcent`（窄不换行空格）→ `per cent`
+   - `per\u202fcent`（窄不换行空格）→ `per cent`（仅存在于英式 Oxford 5000 PDF；美式 American Oxford 5000 原表为单词 `percent`，未混入英式空格拼写）
 2. **词元聚合 Zipf 分布备注**：
    - 英式版 `rare = 0`（`高频 4,360` / `中频 592`）；美式版仅 1 词 `résumé`（B2，`Zipf = 2.90`）因带法语重音未与高频动词 `resume` 粗暴合并，属正常边界保留。
 3. **牛津原表排版处理**：
@@ -154,26 +156,28 @@
 
 > **数据基准**：`CEFR-J Wordlist Ver1.6.xlsx`（东京外国语大学投野由纪夫研究室，取 `ALL_sep` 单词头拆分表）  
 > **构建脚本**：`pipeline/build_cefrj.py`（纯 Python 标准库解析，零第三方 Excel 依赖）  
-> **最终产物**：`vocab/cefr_j.json`（7,025 词）、`data/cefr_j_all.txt`（7,025 行，一行一词/短语）
+> **最终产物**：`vocab/cefr_j.json`（7,027 词）、`data/cefr_j_all.txt`（7,027 行，一行一词/短语）
 
 ### 5.1 词数与 CEFR 分级统计
 
 | 统计项 | 数值 | 说明 |
 | :--- | :---: | :--- |
 | `ALL_sep` 原始行数 | **7,988** | 原表已按一行一词头拆分，含多词性复现 |
-| **最终去重有效词数** | **7,025** | 按 `A1 → A2 → B1 → B2` 最早出现级别去重，保留官方合并词性 |
-| 分级分布 | `A1: 1,080` / `A2: 1,270` / `B1: 2,178` / `B2: 2,497` | — |
-| 日常词频分布（词元聚合 Zipf） | `core: 1,142` / `common: 3,382` / `medium: 2,092` / `rare: 409` | 高频合集（`core+common`）共 4,524 词 |
+| **最终去重有效词数** | **7,027** | 按 `A1 → A2 → B1 → B2` 最早出现级别去重，保留官方合并词性 |
+| 分级分布 | `A1: 1,082` / `A2: 1,270` / `B1: 2,178` / `B2: 2,497` | — |
+| 日常词频分布（词元聚合 Zipf） | `core: 1,154` / `common: 3,428` / `medium: 2,051` / `rare: 394` | 高频合集（`core+common`）共 4,582 词 |
 | 含空格短语 / 连字符词 | `144 词` / `61 词` | 均为原表收录的常用短语与复合词（如 `climate change`, `bank account`, `brother-in-law`） |
 | 重复词条 / 异常符号 | **0** / **0** | **PASS** |
 
 ### 5.2 特殊处理与过滤明细
 
-1. **称谓缩写规范化（4 词）**：`Dr.` / `Mr.` / `Mrs.` / `Ms.` 去除尾部句点归并入库；同时在 `VOWEL_WHITELIST` 中补充 `cv`、`mrs`、`ph`、`pm` 以完整保留 `CV`、`Mrs`、`pH`、`PM`。
-2. **明确过滤项（8 条，零正词误杀；已在 `build_cefrj.py` 内显式锁定）**：
-   - 带点重复缩写（4 条）：`a.m.`、`A.M.`、`p.m.`、`P.M.`（CEFR-J 已单独收录无点形 `am` / `pm`，避免重复）；
-   - 缩略词缀残片（3 条）：`'m`、`'re`、`'s`；
-   - 含数字词组（1 条）：`MP3 player`。
+1. **称谓与时间缩写规范化**：
+   - `Dr.` / `Mr.` / `Mrs.` / `Ms.` 去除尾部句点归并入库；
+   - `A.M.` / `P.M.` 规范化合并为带点小写 `a.m.` / `p.m.` 独立保留（`adv.`，A1），避免与 `be` 动词第一人称现在时 `am` 混同而丢失时间副词词性与语义独立性；
+   - 在 `VOWEL_WHITELIST` 中补充 `cv`、`mrs`、`ph`、`pm`、`p.m.` 以完整保留 `CV`、`Mrs`、`pH`、`pm`、`p.m.`。
+2. **明确剔除项（4 条，零合法缩写或正词误杀；已在 `build_cefrj.py` 内显式锁定）**：
+   - 缩略词缀残片（3 条，语言学碎片）：`'m`、`'re`、`'s`；
+   - 按纯字母打字练习业务规则剔除（1 条，含数字合法生活复合词）：`MP3 player`。
 
 ---
 
@@ -213,7 +217,7 @@
 
 | 变形规律 | 词数 | 代表例词 | 跨词库收录情况（严格动词词性门禁） |
 | :--- | :---: | :--- | :--- |
-| **AAA（三形同）** | **30** | `cut`, `put`, `cost`, `set` | 2022 新课标 **108 词** · CET-4/6 **184 词** · Oxford 5000 **152 词** · CEFR-J **163 词** |
+| **AAA（三形同）** | **30** | `cut`, `put`, `cost`, `set` | 2022 新课标 **108 词** · CET-4/6 **179 词** · Oxford 5000 **152 词** · CEFR-J **163 词** |
 | **ABB（后两同）** | **88** | `buy`, `bring`, `keep`, `make` | 已剔除各词库中非动词同形词误标（如五月 `May`、春天 `spring`、潮湿 `wet`） |
 | **ABA（首尾同）** | **4** | `become`, `come`, `overcome`, `run` | — |
 | **ABC（三形异）** | **79** | `be`, `go`, `write`, `speak` | — |

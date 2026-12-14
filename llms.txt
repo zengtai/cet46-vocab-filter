@@ -1,6 +1,6 @@
 # English Vocab Filter (英语词库多维筛选器)
 
-> Pure-static, zero-backend multi-deck English vocabulary workbench. Ships with 6 grouped decks: China's *2022 Compulsory Education English Curriculum* (1,806 words), *CET-4 & CET-6 Syllabus (2016 Revised Edition)* (8,006 words), *The Oxford 3000 & 5000 (British English)* (4,952 words, CEFR A1–C1), *American Oxford 3000 & 5000 (American English)* (4,952 words, CEFR A1–C1), *CEFR-J Wordlist Ver1.6* (7,025 words/phrases, A1–B2), and *English Irregular Verbs Special Deck* (201 verbs, AAA–ABC). Ideal for vocabulary review, printable study lists, quiz creation, Anki/Excel import, and custom text for typing practice websites.
+> Pure-static, zero-backend multi-deck English vocabulary workbench. Ships with 6 grouped decks: China's *2022 Compulsory Education English Curriculum* (1,806 words), *CET-4 & CET-6 Syllabus (2016 Revised Edition)* (8,006 words), *The Oxford 3000 & 5000 (British English)* (4,952 words, CEFR A1–C1), *American Oxford 3000 & 5000 (American English)* (4,952 words, CEFR A1–C1), *CEFR-J Wordlist Ver1.6* (7,027 words/phrases, A1–B2), and *English Irregular Verbs Special Deck* (201 verbs, AAA–ABC). Ideal for vocabulary review, printable study lists, quiz creation, Anki/Excel import, and custom text for typing practice websites.
 
 - **Live Web App (GitHub Pages)**: https://zengtai.github.io/english-vocab-filter/
 - **Source Repository**: https://github.com/zengtai/english-vocab-filter
@@ -16,7 +16,7 @@
 ### 国际通用分级词表
 3. **Oxford 3000 & 5000 — British English (`?deck=oxford5000_uk`)**: **4,952 words** (`A1`: 899, `A2`: 793, `B1`: 690, `B2`: 1,296, `C1`: 1,274; Oxford 3000 core: 2,980 + 5000 extra: 1,972).
 4. **American Oxford 3000 & 5000 — American English (`?deck=oxford5000_us`)**: **4,952 words** (`A1`: 898, `A2`: 793, `B1`: 691, `B2`: 1,296, `C1`: 1,274; American Oxford 3000 core: 2,979 + 5000 extra: 1,973).
-5. **CEFR-J Wordlist Ver1.6 (`?deck=cefr_j`)**: **7,025 words/phrases** (`A1`: 1,080, `A2`: 1,270, `B1`: 2,178, `B2`: 2,497; parsed from `ALL_sep` sheet with official CEFR-J POS preserved).
+5. **CEFR-J Wordlist Ver1.6 (`?deck=cefr_j`)**: **7,027 words/phrases** (`A1`: 1,082, `A2`: 1,270, `B1`: 2,178, `B2`: 2,497; parsed from `ALL_sep` sheet with official CEFR-J POS preserved).
 
 ### 语法专题词库
 6. **English Irregular Verbs (`?deck=irregular_verbs`)**: **201 irregular verbs** grouped by morphological pattern (`AAA`: 30, `ABB`: 88, `ABA`: 4, `ABC`: 79), with cross-deck membership filtering (`2022 新课标`, `CET-4/6`, `Oxford 5000`, `CEFR-J`), separate Past / Past Participle columns, and multi-form US/UK/All export.

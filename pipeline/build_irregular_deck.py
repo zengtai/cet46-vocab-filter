@@ -85,9 +85,7 @@ def update_manifest(total_count: int, pat_counts: Counter, core_count: int):
             f"逐词标注在 2022 新课标（核心 {core_count} 词）、CET-4/6、Oxford 与 CEFR-J 中的收录情况，"
             "并在「复制预览」中提供原形 / 三态对照 / 展开全形态 3 种导出。"
         ),
-        "hasHeadwordFlag": True,
-        "headwordAllLabel": f"全部不规则动词 ({total_count})",
-        "headwordOnlyLabel": f"仅 2022 新课标核心 ({core_count} 词)",
+        "hasHeadwordFlag": False,
         "isIrregularDeck": True,
         "levels": [
             {"value": "AAA", "label": "AAA（三形同）"},

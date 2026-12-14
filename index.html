@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>英语词库筛选器 (English Vocab Filter) · 新课标、CET-4/6、Oxford 3000/5000、CEFR-J 与不规则动词</title>
-  <meta name="description" content="纯静态多词库英语词汇工作台，内置 6 大分组词库：义务教育2022新课标 (1,806 词)、大学英语四六级 CET-4/6 (8,006 词)、Oxford 3000 & 5000 英美双版 (各 4,952 词)、CEFR-J Ver1.6 (7,025 词) 与英语不规则动词专项 (201 词)，支持多维交叉筛选、12 套 VS Code 热门主题与 .txt/.csv 导出。" />
+  <meta name="description" content="纯静态多词库英语词汇工作台，内置 6 大分组词库：义务教育2022新课标 (1,806 词)、大学英语四六级 CET-4/6 (8,006 词)、Oxford 3000 & 5000 英美双版 (各 4,952 词)、CEFR-J Ver1.6 (7,027 词) 与英语不规则动词专项 (201 词)，支持多维交叉筛选、12 套 VS Code 热门主题与 .txt/.csv 导出。" />
   <meta name="keywords" content="英语词库筛选,2022英语新课标词汇,义务教育英语词表,CET-4,CET-6,四六级词汇表,Oxford 3000,Oxford 5000,CEFR-J,英语不规则动词表,英美拼写差异,日常词频筛选,打字练习自定义文本,english-vocab-filter" />
   <meta name="author" content="zengtai" />
   <meta name="robots" content="index, follow" />
@@ -38,9 +38,9 @@
           "isAccessibleForFree": true,
           "softwareVersion": "2.3.0",
           "codeRepository": "https://github.com/zengtai/english-vocab-filter",
-          "description": "纯静态多词库英语词汇工作台，内置 6 大分组词库：2022 义务教育新课标 (1,806 词)、CET-4/6 (8,006 词)、Oxford 3000 & 5000 英式/美式 (各 4,952 词)、CEFR-J Ver1.6 (7,025 词) 与英语不规则动词专项 (201 词)，适用于背词复习、打印词表、出题组卷及打字练习自定义文本。",
+          "description": "纯静态多词库英语词汇工作台，内置 6 大分组词库：2022 义务教育新课标 (1,806 词)、CET-4/6 (8,006 词)、Oxford 3000 & 5000 英式/美式 (各 4,952 词)、CEFR-J Ver1.6 (7,027 词) 与英语不规则动词专项 (201 词)，适用于背词复习、打印词表、出题组卷及打字练习自定义文本。",
           "featureList": [
-            "6 大分组词库按需切换：2022 义务教育新课标 (1,806 词)、CET-4/6 (8,006 词)、Oxford 3000 & 5000 英美双版 (各 4,952 词)、CEFR-J Ver1.6 (7,025 词)、英语不规则动词专项 (201 词)",
+            "6 大分组词库按需切换：2022 义务教育新课标 (1,806 词)、CET-4/6 (8,006 词)、Oxford 3000 & 5000 英美双版 (各 4,952 词)、CEFR-J Ver1.6 (7,027 词)、英语不规则动词专项 (201 词)",
             "GitHub Primer / Dark Dimmed 默认配色 + 内置 12 套 VS Code 热门明暗主题悬浮切换器",
             "词元聚合 Zipf 日常使用频次（高频 / 中频 / 低频）与多维零位移直出胶囊筛选",
             "英语不规则动词 AAA/ABB/ABA/ABC 规律分型、跨词库范围筛选、独立过去式/过去分词双列与多形态美/英变体导出",
@@ -51,7 +51,7 @@
         {
           "@type": "Dataset",
           "name": "English Vocab Filter 多词库结构化词表集 (2022新课标, CET-4/6, Oxford 3000/5000, CEFR-J, 不规则动词)",
-          "description": "包含 2022 义务教育新课标 (1,806 词)、CET-4/6 (8,006 词)、Oxford 3000 & 5000 英美双版 (各 4,952 词)、CEFR-J Ver1.6 (7,025 词) 与英语不规则动词专项 (201 词)，统一增强了词元聚合 Zipf 词频、词性、15 场景主题、特殊符号、英美拼写分层与不规则动词三态标注。",
+          "description": "包含 2022 义务教育新课标 (1,806 词)、CET-4/6 (8,006 词)、Oxford 3000 & 5000 英美双版 (各 4,952 词)、CEFR-J Ver1.6 (7,027 词) 与英语不规则动词专项 (201 词)，统一增强了词元聚合 Zipf 词频、词性、15 场景主题、特殊符号、英美拼写分层与不规则动词三态标注。",
           "url": "https://zengtai.github.io/english-vocab-filter/",
           "version": "2.3.0",
           "inLanguage": "en"
@@ -80,7 +80,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.3.10" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.3.11" />
 </head>
 
 <body data-mobile-view="filters">
@@ -600,7 +600,7 @@
                 <div class="viz-title">词性标签分布 <span class="sub">一词可含多标签，比例合计可能超过 100%</span></div>
                 <div id="posChartContainer"></div>
                 <div class="notice-takeaway" id="posSourceNote">
-                  注：Oxford 与 CEFR-J 保留原表官方词性；2022 义务教育新课标原表未列词性，优先采用 CEFR-J / Oxford 教学词性收口；CET-4/6 由 WordNet 自动映射。部分虚词/数词归入 other，仅供参考。
+                  注：Oxford 与 CEFR-J 保留原表官方词性；2022 义务教育新课标与 CET-4/6 原表未列词性，已优先采用 Oxford 5000 / CEFR-J 官方学习者词性收口（未覆盖词回退 WordNet）。部分虚词/数词归入 other，仅供参考。
                 </div>
               </div>
             </div>
@@ -790,7 +790,7 @@
     </div>
   </aside>
 
-  <script type="module" src="./js/app.js?v=2.3.10"></script>
+  <script type="module" src="./js/app.js?v=2.3.11"></script>
 </body>
 
 </html>

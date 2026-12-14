@@ -109,10 +109,9 @@ def main():
         if w in ("Dr.", "Mr.", "Mrs.", "Ms."):
             w = w[:-1]
 
-        # 显式剔除带点重复时间缩写（CEFR-J 已单独收录无点形 am / pm）
-        if w.lower() in ("a.m.", "p.m."):
-            dropped.append(w)
-            continue
+        # 保留 a.m. / p.m. 时间副词独立词头（与动词 am 区分，大小写合并为小写 a.m. / p.m.）
+        if w in ("A.M.", "P.M."):
+            w = w.lower()
 
         if not is_valid_word(w):
             dropped.append(w)
@@ -149,12 +148,12 @@ def main():
     print(f"  Freq tiers: {dict(tier_counts)}")
     print(f"  Dropped ({len(dropped)}): {dropped}")
 
-    # 注册到 vocab/manifest.json
+    # 注册到 vocab/manifest.json（保留原有顺序与分组）
     manifest_path = VOCAB_DIR / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    decks = [d for d in manifest.get("decks", []) if d["id"] != "cefr_j"]
-    decks.append({
+    new_entry = {
         "id": "cefr_j",
+        "group": "国际通用分级词表",
         "name": "CEFR-J Wordlist Ver1.6 (A1–B2)",
         "shortName": "CEFR-J",
         "badge": "CEFR A1–B2",
@@ -168,7 +167,13 @@ def main():
             {"value": "B1", "label": "B1（中级核心）"},
             {"value": "B2", "label": "B2（中高级）"},
         ],
-    })
+    }
+    decks = manifest.get("decks", [])
+    idx = next((i for i, d in enumerate(decks) if d["id"] == "cefr_j"), None)
+    if idx is not None:
+        decks[idx] = new_entry
+    else:
+        decks.append(new_entry)
     manifest["decks"] = decks
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"✅ 已生成 {out_json} 并注册到 {manifest_path}")
