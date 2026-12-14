@@ -8,6 +8,7 @@
 """
 
 from collections import Counter
+import math
 import os
 import re
 import unicodedata
@@ -20,7 +21,7 @@ if hasattr(nltk, "pathsec"):
 
 from nltk.corpus import wordnet as wn
 from nltk.stem import WordNetLemmatizer
-from wordfreq import zipf_frequency
+from wordfreq import word_frequency, zipf_frequency
 
 for _pkg in ("wordnet", "omw-1.4"):
     try:
@@ -395,13 +396,86 @@ def enrich_records(
             if meta.get("note"):
                 enriched_map[w_key]["us_uk_note"] = meta["note"]
 
-    # 计算 wordfreq Zipf 日常使用频次
-    for rec in enriched_map.values():
-        z = zipf_frequency(rec["word"], "en")
-        if rec.get("us_uk_type") == "spelling" and " / " in rec.get("us_uk_pair", ""):
-            p1, p2 = [p.strip() for p in rec["us_uk_pair"].split(" / ", 1)]
-            z = max(z, zipf_frequency(p1, "en"), zipf_frequency(p2, "en"))
-        z = round(z, 2)
+    # 计算 wordfreq 词元聚合 Zipf 日常使用频次
+    assign_zipf_tiers(enriched_map.values())
+
+    return list(enriched_map.values())
+
+
+LEMMA_STOP_FORMS = {
+    "as", "is", "us", "in", "on", "at", "to", "of", "or", "by", "he", "we", "me", "my",
+    "no", "so", "up", "do", "go", "be", "an", "am", "if", "it", "its", "his", "her",
+    "was", "has", "had", "are", "for", "not", "but", "can", "all", "one", "out", "new",
+    "now", "way", "may", "day", "man", "men", "red", "bed", "led", "fed", "wed",
+    "sing", "ring", "king", "wing", "thing", "bring", "string", "spring", "swing",
+    "sting", "sling", "fling", "cling",
+}
+
+
+def compute_lemma_zipf(word: str, pos_list=None, us_uk_pair: str = "") -> float:
+    """
+    计算词元聚合 Zipf 日常使用频次：
+    合并原形、英美拼写变体及常见屈折变化（复数/时态/分词/比较级）的线性出现概率后再转回 Zipf，
+    避免 firework/fireworks、congratulation/congratulations、fascinate/fascinating 等因只查单数原形而被误判为生僻词。
+    """
+    w = (word or "").lower().strip()
+    if not w:
+        return 0.0
+    forms = {w}
+    if us_uk_pair and " / " in us_uk_pair:
+        for p in us_uk_pair.split(" / "):
+            p = p.strip().lower()
+            if p:
+                forms.add(p)
+
+    if " " not in w and "-" not in w and len(w) >= 3 and w.isalpha():
+        pos_set = set(pos_list or [])
+        cands = []
+        if "n." in pos_set or not pos_set:
+            if w.endswith(("s", "x", "z", "ch", "sh")):
+                cands.append(w + "es")
+            elif w.endswith("y") and len(w) >= 4 and w[-2] not in "aeiou":
+                cands.append(w[:-1] + "ies")
+            elif w.endswith("f") and not w.endswith("ff"):
+                cands.extend([w + "s", w[:-1] + "ves"])
+            elif w.endswith("fe"):
+                cands.extend([w + "s", w[:-2] + "ves"])
+            else:
+                cands.append(w + "s")
+        if "v." in pos_set:
+            if w.endswith(("s", "x", "z", "ch", "sh")):
+                cands.extend([w + "es", w + "ed", w + "ing"])
+            elif w.endswith("e") and not w.endswith("ee"):
+                cands.extend([w + "s", w + "d", w[:-1] + "ing"])
+            elif w.endswith("y") and len(w) >= 4 and w[-2] not in "aeiou":
+                cands.extend([w[:-1] + "ies", w[:-1] + "ied", w + "ing"])
+            else:
+                cands.extend([w + "s", w + "ed", w + "ing"])
+                if len(w) >= 3 and w[-1] not in "aeiouwxy" and w[-2] in "aeiou" and w[-3] not in "aeiou":
+                    cands.extend([w + w[-1] + "ed", w + w[-1] + "ing"])
+        if "adj." in pos_set and len(w) <= 8:
+            if w.endswith("e"):
+                cands.extend([w + "r", w + "st"])
+            elif w.endswith("y") and len(w) >= 4 and w[-2] not in "aeiou":
+                cands.extend([w[:-1] + "ier", w[:-1] + "iest"])
+            else:
+                cands.extend([w + "er", w + "est"])
+
+        for f in cands:
+            if f not in LEMMA_STOP_FORMS and f != w and word_frequency(f, "en") > 0:
+                forms.add(f)
+
+    total_p = sum(word_frequency(f, "en") for f in forms)
+    base_z = zipf_frequency(w, "en")
+    if total_p <= 0:
+        return round(base_z, 2)
+    return round(max(base_z, math.log10(total_p) + 9.0), 2)
+
+
+def assign_zipf_tiers(records):
+    for rec in records:
+        pair = rec.get("us_uk_pair", "") if rec.get("us_uk_type") == "spelling" else ""
+        z = compute_lemma_zipf(rec["word"], rec.get("pos"), pair)
         rec["zipf"] = z
         if z >= 5.0:
             rec["freq_tier"] = "core"
@@ -411,5 +485,3 @@ def enrich_records(
             rec["freq_tier"] = "medium"
         else:
             rec["freq_tier"] = "rare"
-
-    return list(enriched_map.values())
