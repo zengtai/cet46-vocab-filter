@@ -162,7 +162,9 @@ export function createDefaultFormat() {
     sort: "default",        // default | freq_desc | freq_asc | len_asc | len_desc
     lowercase: false,
     separator: "space",     // space | newline
-    irregularForm: "base",  // base | table | expand
+    irrParts: ["base"],     // non-empty subset of ["base", "past", "pp"]
+    irrStyle: "expand",     // expand | table
+    irrVariant: "us",       // us | uk | all
   };
 }
 
@@ -461,39 +463,97 @@ export function orderAndFormatWords(selectedItems, format, shuffleSeed = 0) {
   return list;
 }
 
+const IRR_VARIANT_PREFS = {
+  burn:   { us: ["burned", "burned"],   uk: ["burnt", "burnt"] },
+  dream:  { us: ["dreamed", "dreamed"], uk: ["dreamt", "dreamt"] },
+  kneel:  { us: ["kneeled", "kneeled"], uk: ["knelt", "knelt"] },
+  lean:   { us: ["leaned", "leaned"],   uk: ["leant", "leant"] },
+  leap:   { us: ["leaped", "leaped"],   uk: ["leapt", "leapt"] },
+  learn:  { us: ["learned", "learned"], uk: ["learnt", "learnt"] },
+  smell:  { us: ["smelled", "smelled"], uk: ["smelt", "smelt"] },
+  spell:  { us: ["spelled", "spelled"], uk: ["spelt", "spelt"] },
+  spoil:  { us: ["spoiled", "spoiled"], uk: ["spoilt", "spoilt"] },
+  get:    { us: ["got", "gotten"],      uk: ["got", "got"] },
+  dive:   { us: ["dove", "dived"],      uk: ["dived", "dived"] },
+  prove:  { us: ["proved", "proven"],   uk: ["proved", "proved"] },
+  bear:   { us: ["bore", "born"],       uk: ["bore", "born"] },
+  clothe: { us: ["clothed", "clothed"], uk: ["clothed", "clothed"] },
+  dwell:  { us: ["dwelt", "dwelt"],     uk: ["dwelt", "dwelt"] },
+  knit:   { us: ["knitted", "knitted"], uk: ["knitted", "knitted"] },
+  light:  { us: ["lit", "lit"],         uk: ["lit", "lit"] },
+  mow:    { us: ["mowed", "mowed"],     uk: ["mowed", "mowed"] },
+  saw:    { us: ["sawed", "sawed"],     uk: ["sawed", "sawn"] },
+  sew:    { us: ["sewed", "sewn"],      uk: ["sewed", "sewn"] },
+  sow:    { us: ["sowed", "sown"],      uk: ["sowed", "sown"] },
+  speed:  { us: ["sped", "sped"],       uk: ["sped", "sped"] },
+  swell:  { us: ["swelled", "swollen"], uk: ["swelled", "swollen"] },
+  wet:    { us: ["wet", "wet"],         uk: ["wet", "wet"] },
+};
+
 function splitIrrVariants(str) {
   if (!str || str === "—") return [];
   return str.split("/").map((s) => s.trim()).filter((s) => s && s !== "—");
 }
 
+function resolveIrrForms(w, variant = "us") {
+  const key = (w.key || w.word || "").toLowerCase();
+  if (variant !== "all" && IRR_VARIANT_PREFS[key]) {
+    const [past, pp] = IRR_VARIANT_PREFS[key][variant] || IRR_VARIANT_PREFS[key].us;
+    return { past, pp };
+  }
+  return { past: w.irr_past || "", pp: w.irr_pp || "" };
+}
+
 /** Single serialization function for plain-text preview, copy, and TXT download (EXP-04) */
-export function serializeWords(orderedItems, separator, irregularForm = "base") {
+export function serializeWords(orderedItems, separator, irrOpts = null) {
   const sep = separator === "newline" ? "\n" : " ";
-  if (irregularForm === "table") {
-    return orderedItems.map((w) => {
-      if (!w.is_irregular) return w.word;
-      return `${w.word} - ${w.irr_past} - ${w.irr_pp}`;
-    }).join(sep);
+  const parts = Array.isArray(irrOpts?.irrParts) && irrOpts.irrParts.length ? irrOpts.irrParts : ["base"];
+  const style = irrOpts?.irrStyle || "expand";
+  const variant = irrOpts?.irrVariant || "us";
+
+  if (parts.length === 1 && parts[0] === "base") {
+    return orderedItems.map((w) => w.word).join(sep);
   }
-  if (irregularForm === "expand") {
-    const out = [];
-    for (const w of orderedItems) {
-      if (!w.is_irregular) {
-        out.push(w.word);
-        continue;
-      }
-      const seen = new Set();
-      [w.word, ...splitIrrVariants(w.irr_past), ...splitIrrVariants(w.irr_pp)].forEach((f) => {
-        const key = f.toLowerCase();
-        if (!seen.has(key)) {
-          seen.add(key);
-          out.push(f);
-        }
-      });
+
+  const out = [];
+  for (const w of orderedItems) {
+    if (!w.is_irregular) {
+      out.push(w.word);
+      continue;
     }
-    return out.join(sep);
+    const { past, pp } = resolveIrrForms(w, variant);
+    if (style === "table" && parts.length > 1) {
+      const slots = [];
+      const seen = new Set();
+      const pushSlot = (txt) => {
+        if (!txt || txt === "—") return;
+        const k = txt.toLowerCase();
+        if (!seen.has(k)) {
+          seen.add(k);
+          slots.push(txt);
+        }
+      };
+      if (parts.includes("base")) pushSlot(w.word);
+      if (parts.includes("past")) pushSlot(past);
+      if (parts.includes("pp")) pushSlot(pp);
+      if (slots.length) out.push(slots.join(" - "));
+    } else {
+      const seen = new Set();
+      const pushForms = (arr) => {
+        arr.forEach((f) => {
+          const k = f.toLowerCase();
+          if (!seen.has(k)) {
+            seen.add(k);
+            out.push(f);
+          }
+        });
+      };
+      if (parts.includes("base")) pushForms([w.word]);
+      if (parts.includes("past")) pushForms(splitIrrVariants(past));
+      if (parts.includes("pp")) pushForms(splitIrrVariants(pp));
+    }
   }
-  return orderedItems.map((w) => w.word).join(sep);
+  return out.join(sep);
 }
 
 /**
@@ -578,7 +638,11 @@ export function encodeShareParams(deckId, filter, sample, format, deckVersion = 
   if (format.sort !== "default") p.set("sort", format.sort);
   if (format.lowercase) p.set("lc", "1");
   if (format.separator !== "space") p.set("sep", format.separator);
-  if (format.irregularForm && format.irregularForm !== "base") p.set("irrf", format.irregularForm);
+  if (Array.isArray(format.irrParts) && (format.irrParts.length !== 1 || format.irrParts[0] !== "base")) {
+    p.set("irrp", format.irrParts.join(","));
+  }
+  if (format.irrStyle && format.irrStyle !== "expand") p.set("irrs", format.irrStyle);
+  if (format.irrVariant && format.irrVariant !== "us") p.set("irrv", format.irrVariant);
 
   return p.toString();
 }
@@ -587,12 +651,14 @@ const VALID_FREQ = new Set(["ALL", "PRACTICAL", "core", "common", "medium", "rar
 const VALID_SYM = new Set(["keep", "only", "exclude", "strip"]);
 const VALID_SP = new Set(["ALL", "ONLY_US", "ONLY_UK", "US_UK", "US_UK_SPELLING", "US_UK_GRAMMAR", "US_UK_SEMANTIC", "US_UK_STYLE", "NORMAL"]);
 const VALID_IRR = new Set(["AAA", "ABB", "ABA", "ABC"]);
-const VALID_IRRF = new Set(["base", "table", "expand"]);
+const VALID_IRR_PART = new Set(["base", "past", "pp"]);
+const VALID_IRR_STYLE = new Set(["expand", "table"]);
+const VALID_IRR_VAR = new Set(["us", "uk", "all"]);
 const VALID_PHRASE = new Set(["ALL", "WORD_ONLY", "PHRASE_ONLY"]);
 const VALID_MODE = new Set(["all", "batch", "sample"]);
 const VALID_SORT = new Set(["default", "freq_desc", "freq_asc", "len_asc", "len_desc"]);
 const VALID_POS = new Set(["n.", "v.", "adj.", "adv.", "other"]);
-const KNOWN_PARAMS = new Set(["v", "deck", "dv", "letters", "levels", "pos", "freq", "topic", "min", "max", "hw", "phrase", "sym", "sp", "irr", "decks", "kw", "rx", "affix", "mode", "count", "grp", "seed", "sort", "lc", "sep", "irrf"]);
+const KNOWN_PARAMS = new Set(["v", "deck", "dv", "letters", "levels", "pos", "freq", "topic", "min", "max", "hw", "phrase", "sym", "sp", "irr", "decks", "kw", "rx", "affix", "mode", "count", "grp", "seed", "sort", "lc", "sep", "irrp", "irrs", "irrv"]);
 
 /** Decode & strictly validate URL query params (SAV-02 / QA-09) */
 export function decodeShareParams(searchStr) {
@@ -610,7 +676,7 @@ export function decodeShareParams(searchStr) {
   const sample = createDefaultSample();
   const format = createDefaultFormat();
 
-  const checkAny = ["letters", "levels", "pos", "freq", "topic", "min", "max", "hw", "phrase", "sym", "sp", "irr", "decks", "kw", "rx", "affix", "mode", "sort", "lc", "sep", "irrf"];
+  const checkAny = ["letters", "levels", "pos", "freq", "topic", "min", "max", "hw", "phrase", "sym", "sp", "irr", "decks", "kw", "rx", "affix", "mode", "sort", "lc", "sep", "irrp", "irrs", "irrv"];
   if (checkAny.some((k) => p.has(k))) hasConfig = true;
 
   if (p.has("letters")) {
@@ -672,7 +738,12 @@ export function decodeShareParams(searchStr) {
   if (p.has("sort") && VALID_SORT.has(p.get("sort"))) format.sort = p.get("sort");
   if (p.get("lc") === "1") format.lowercase = true;
   if (p.get("sep") === "newline" || p.get("sep") === "space") format.separator = p.get("sep");
-  if (p.has("irrf") && VALID_IRRF.has(p.get("irrf"))) format.irregularForm = p.get("irrf");
+  if (p.has("irrp")) {
+    const arr = p.get("irrp").split(",").map((s) => s.trim()).filter((s) => VALID_IRR_PART.has(s));
+    if (arr.length) format.irrParts = arr;
+  }
+  if (p.has("irrs") && VALID_IRR_STYLE.has(p.get("irrs"))) format.irrStyle = p.get("irrs");
+  if (p.has("irrv") && VALID_IRR_VAR.has(p.get("irrv"))) format.irrVariant = p.get("irrv");
 
   return { deck, deckVersion, hasConfig, filter, sample, format, warnings };
 }

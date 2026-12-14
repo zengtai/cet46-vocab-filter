@@ -81,7 +81,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.3.1" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.3.2" />
 </head>
 
 <body data-mobile-view="filters">
@@ -541,12 +541,24 @@
                 <span>全部转小写</span>
               </label>
               <span class="inline-ctrl" id="irrFormControl" hidden>
-                <span class="field-label">不规则形态</span>
-                <div class="mode-toggle" role="group" aria-label="不规则动词导出形态">
-                  <button type="button" data-irr-form="base" aria-pressed="true" title="仅导出动词原形">仅原形</button>
-                  <button type="button" data-irr-form="table" aria-pressed="false" title="导出三态对照，如 write - wrote - written">三态对照</button>
-                  <button type="button" data-irr-form="expand" aria-pressed="false" title="展开全部变形为独立词条（适合打字练习）">展开全形态</button>
+                <span class="field-label">导出形态</span>
+                <div class="mode-toggle" role="group" aria-label="不规则动词包含形态多选">
+                  <button type="button" data-irr-part="base" aria-pressed="true" title="包含动词原形">原形</button>
+                  <button type="button" data-irr-part="past" aria-pressed="false" title="包含过去式">过去式</button>
+                  <button type="button" data-irr-part="pp" aria-pressed="false" title="包含过去分词">过去分词</button>
                 </div>
+                <label class="checkbox-label" id="irrTableWrap" hidden title="每词按「原形 - 过去式 - 过去分词」对照排版，自动省略重复项（如 cut 仅输出 cut）">
+                  <input type="checkbox" id="irrTableToggle" />
+                  <span>对照排版</span>
+                </label>
+                <span class="inline-ctrl" id="irrVariantWrap" hidden>
+                  <span class="field-label">变体</span>
+                  <div class="mode-toggle" role="group" aria-label="双形态英美偏好">
+                    <button type="button" data-irr-variant="us" aria-pressed="true" title="优先美式常用形（如 burned / learned / gotten / dove）">美式</button>
+                    <button type="button" data-irr-variant="uk" aria-pressed="false" title="优先英式常用形（如 burnt / learnt / got / dived）">英式</button>
+                    <button type="button" data-irr-variant="all" aria-pressed="false" title="保留全部双形态（如 burnt / burned）">全部</button>
+                  </div>
+                </span>
               </span>
             </div>
             <span class="plain-format-hint" id="plainFormatHint">与「复制词表」及「下载 .txt」内容完全一致</span>
@@ -779,7 +791,7 @@
     </div>
   </aside>
 
-  <script type="module" src="./js/app.js?v=2.3.1"></script>
+  <script type="module" src="./js/app.js?v=2.3.2"></script>
 </body>
 
 </html>

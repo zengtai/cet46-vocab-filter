@@ -24,12 +24,12 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.3.1";
-import { initThemeSwitcher } from "./themes.js?v=2.3.1";
+} from "./core.js?v=2.3.2";
+import { initThemeSwitcher } from "./themes.js?v=2.3.2";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.1.0";
-const DATA_VERSION = "2.3.1";
+const DATA_VERSION = "2.3.2";
 const STORAGE_KEY = "evf_state_v2";
 const SCHEMES_KEY = "evf_schemes_v2";
 const SECTIONS_KEY = "evf_sections_v2";
@@ -626,21 +626,19 @@ function syncControlsFromState() {
   document.getElementById("sepSpaceBtn").setAttribute("aria-pressed", state.format.separator === "space" ? "true" : "false");
   document.getElementById("sepNewlineBtn").setAttribute("aria-pressed", state.format.separator === "newline" ? "true" : "false");
   document.getElementById("lowercaseToggle").checked = state.format.lowercase;
-  const irrFormVal = state.format.irregularForm || "base";
-  document.querySelectorAll("#inDeckFilterGroup .indeck-pill").forEach((btn) => {
-  btn.onclick = () => {
-    const id = btn.dataset.indeck;
-    if (!Array.isArray(state.filter.inDecks)) state.filter.inDecks = [];
-    const idx = state.filter.inDecks.indexOf(id);
-    if (idx >= 0) state.filter.inDecks.splice(idx, 1);
-    else state.filter.inDecks.push(id);
-    markPresetCustomized();
-    onFilterChanged();
-  };
-});
-
-document.querySelectorAll("#irrFormControl button[data-irr-form]").forEach((btn) => {
-    btn.setAttribute("aria-pressed", btn.dataset.irrForm === irrFormVal ? "true" : "false");
+  const irrParts = Array.isArray(state.format.irrParts) && state.format.irrParts.length ? state.format.irrParts : ["base"];
+  document.querySelectorAll("#irrFormControl button[data-irr-part]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", irrParts.includes(btn.dataset.irrPart) ? "true" : "false");
+  });
+  const irrTableWrap = document.getElementById("irrTableWrap");
+  const irrTableToggle = document.getElementById("irrTableToggle");
+  if (irrTableWrap) irrTableWrap.hidden = irrParts.length <= 1;
+  if (irrTableToggle) irrTableToggle.checked = state.format.irrStyle === "table";
+  const irrVarWrap = document.getElementById("irrVariantWrap");
+  if (irrVarWrap) irrVarWrap.hidden = !(irrParts.includes("past") || irrParts.includes("pp"));
+  const irrVar = state.format.irrVariant || "us";
+  document.querySelectorAll("#irrFormControl button[data-irr-variant]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", btn.dataset.irrVariant === irrVar ? "true" : "false");
   });
   const plainBar = document.getElementById("plainFormatBar");
   if (plainBar) plainBar.hidden = state.ui.previewMode !== "text";
@@ -736,7 +734,13 @@ function recomputeFormatOnly() {
   state.derived.serialized = serializeWords(
     state.derived.ordered,
     state.format.separator,
-    state.format.irregularForm || "base"
+    state.library.meta?.isIrregularDeck
+      ? {
+          irrParts: state.format.irrParts,
+          irrStyle: state.format.irrStyle,
+          irrVariant: state.format.irrVariant,
+        }
+      : null
   );
 
   syncControlsFromState();
@@ -950,7 +954,7 @@ function hasNonDefaultFilters() {
     (Array.isArray(f.inDecks) && f.inDecks.length > 0) ||
     f.keyword.trim() || state.sample.mode !== "all" ||
     state.format.sort !== "default" || state.format.lowercase ||
-    (state.format.irregularForm && state.format.irregularForm !== "base")
+    (Array.isArray(state.format.irrParts) && (state.format.irrParts.length !== 1 || state.format.irrParts[0] !== "base"))
   );
 }
 
@@ -1039,9 +1043,22 @@ function renderActiveFilters() {
   }
   if (state.format.sort !== "default") items.push({ label: `排序: ${SORT_CHIP_LABELS[state.format.sort] || state.format.sort}`, clear: () => { state.format.sort = "default"; recomputeFormatOnly(); } });
   if (state.format.lowercase) items.push({ label: "全部转小写", clear: () => { state.format.lowercase = false; recomputeFormatOnly(); } });
-  if (state.format.irregularForm && state.format.irregularForm !== "base") {
-    const lbl = state.format.irregularForm === "table" ? "三态对照" : "展开全形态";
-    items.push({ label: `不规则形态: ${lbl}`, clear: () => { state.format.irregularForm = "base"; recomputeFormatOnly(); } });
+  const ip = Array.isArray(state.format.irrParts) ? state.format.irrParts : ["base"];
+  if (ip.length !== 1 || ip[0] !== "base") {
+    const partNames = { base: "原形", past: "过去式", pp: "过去分词" };
+    const varNames = { us: "美式", uk: "英式", all: "全部变体" };
+    const desc = ip.map((k) => partNames[k] || k).join("+")
+      + (state.format.irrStyle === "table" && ip.length > 1 ? " · 对照" : "")
+      + ` (${varNames[state.format.irrVariant || "us"]})`;
+    items.push({
+      label: `导出形态: ${desc}`,
+      clear: () => {
+        state.format.irrParts = ["base"];
+        state.format.irrStyle = "expand";
+        state.format.irrVariant = "us";
+        recomputeFormatOnly();
+      },
+    });
   }
 
   const frag = document.createDocumentFragment();
@@ -1668,7 +1685,8 @@ function mountDeckData(rawData, deckMeta, isInitial = false) {
 
   const isIrrDeck = Boolean(deckMeta.isIrregularDeck);
   if (!isIrrDeck) {
-    if (state.format.irregularForm !== "base") state.format.irregularForm = "base";
+    state.format.irrParts = ["base"];
+    state.format.irrStyle = "expand";
     state.filter.inDecks = [];
   } else {
     state.filter.pos = [];
@@ -1821,13 +1839,36 @@ document.querySelectorAll("#inDeckFilterGroup .indeck-pill").forEach((btn) => {
   };
 });
 
-document.querySelectorAll("#irrFormControl button[data-irr-form]").forEach((btn) => {
+document.querySelectorAll("#irrFormControl button[data-irr-part]").forEach((btn) => {
   btn.onclick = () => {
-    const nextForm = btn.dataset.irrForm;
-    state.format.irregularForm = nextForm;
-    if (nextForm === "table" && state.format.separator === "space") {
-      state.format.separator = "newline";
+    const part = btn.dataset.irrPart;
+    const cur = Array.isArray(state.format.irrParts) && state.format.irrParts.length ? [...state.format.irrParts] : ["base"];
+    const idx = cur.indexOf(part);
+    if (idx >= 0) {
+      if (cur.length === 1) return; // keep at least 1 form selected
+      cur.splice(idx, 1);
+    } else {
+      cur.push(part);
     }
+    const order = ["base", "past", "pp"];
+    cur.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    state.format.irrParts = cur;
+    if (cur.length <= 1) state.format.irrStyle = "expand";
+    recomputeFormatOnly();
+  };
+});
+
+document.getElementById("irrTableToggle").addEventListener("change", (e) => {
+  state.format.irrStyle = e.target.checked ? "table" : "expand";
+  if (e.target.checked && state.format.separator === "space") {
+    state.format.separator = "newline";
+  }
+  recomputeFormatOnly();
+});
+
+document.querySelectorAll("#irrFormControl button[data-irr-variant]").forEach((btn) => {
+  btn.onclick = () => {
+    state.format.irrVariant = btn.dataset.irrVariant;
     recomputeFormatOnly();
   };
 });
