@@ -1281,7 +1281,7 @@ const PRESETS = {
     },
   },
   typing_drill: {
-    name: "打字训练",
+    name: "短词拼写",
     apply() {
       const f = createDefaultFilter();
       f.minLen = "4";
@@ -1309,19 +1309,13 @@ function updatePresetStatusUI() {
   document.querySelectorAll(".preset-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.preset === state.ui.activePreset);
   });
-  if (!state.ui.activePreset) {
-    el.hidden = true;
-    return;
-  }
-  el.hidden = false;
-  el.textContent = state.ui.activePreset === "custom"
-    ? `基于「${state.ui.activePresetName}」已自定义`
-    : `当前预设：${state.ui.activePresetName}`;
+  if (el) el.hidden = true;
 }
 
 function markPresetCustomized() {
-  if (state.ui.activePreset && state.ui.activePreset !== "custom") {
-    state.ui.activePreset = "custom";
+  if (state.ui.activePreset) {
+    state.ui.activePreset = "";
+    state.ui.activePresetName = "";
     updatePresetStatusUI();
   }
 }
