@@ -988,6 +988,22 @@ details:not([open]) > summary .chevron {
   white-space: nowrap;
 }
 
+.irr-patterns-wrap {
+  margin-top: 6px;
+  padding-left: 8px;
+  border-left: 2px solid var(--border);
+}
+
+.irr-patterns-wrap[hidden] {
+  display: none;
+}
+
+#irregularFilterGroup .pill-btn {
+  min-height: 25px;
+  padding: 2px 7px;
+  font-size: 0.72rem;
+}
+
 #phraseFilterGroup .pill-btn,
 #symbolFilterGroup .pill-btn {
   width: 100%;

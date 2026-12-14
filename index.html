@@ -81,7 +81,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.2.8" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.2.9" />
 </head>
 
 <body data-mobile-view="filters">
@@ -281,18 +281,17 @@
             </div>
 
             <div class="field" id="irregularField">
-              <div class="field-head">
-                <span class="field-label">不规则动词（可多选）</span>
-                <div class="inline-links">
-                  <button type="button" class="link-accent-dashed" id="selectAllIrrBtn" title="一键选中全部 4 类不规则动词">全选</button>
-                  <button type="button" class="link-danger-dashed" id="clearIrrBtn">清空</button>
-                </div>
+              <span class="field-label">不规则动词</span>
+              <div class="pill-group" id="irregularToggleGroup" role="group" aria-label="不规则动词开关">
+                <button type="button" class="pill-btn irr-master-pill" id="irrOnlyToggleBtn" aria-pressed="false" title="筛选不规则动词并展开 AAA/ABB/ABA/ABC 规律分型">仅不规则动词 <span class="cnt">—</span></button>
               </div>
-              <div class="pill-group" id="irregularFilterGroup" role="group" aria-label="不规则动词规律分型多选">
-                <button type="button" class="pill-btn irr-pill" data-irr="AAA" aria-pressed="false" title="AAA 型：三形相同（如 cut - cut - cut）">AAA 三同 <span class="cnt">—</span></button>
-                <button type="button" class="pill-btn irr-pill" data-irr="ABB" aria-pressed="false" title="ABB 型：过去式与过去分词相同（如 buy - bought - bought）">ABB 后同 <span class="cnt">—</span></button>
-                <button type="button" class="pill-btn irr-pill" data-irr="ABA" aria-pressed="false" title="ABA 型：原形与过去分词相同（如 come - came - come）">ABA 首尾 <span class="cnt">—</span></button>
-                <button type="button" class="pill-btn irr-pill" data-irr="ABC" aria-pressed="false" title="ABC 型：三形各异（如 write - wrote - written）">ABC 各异 <span class="cnt">—</span></button>
+              <div class="irr-patterns-wrap" id="irregularPatternsWrap" hidden>
+                <div class="pill-group" id="irregularFilterGroup" role="group" aria-label="不规则动词规律分型多选">
+                  <button type="button" class="pill-btn irr-pill" data-irr="AAA" aria-pressed="false" title="AAA 型：三形相同（如 cut - cut - cut）">AAA <span class="cnt">—</span></button>
+                  <button type="button" class="pill-btn irr-pill" data-irr="ABB" aria-pressed="false" title="ABB 型：过去式与过去分词相同（如 buy - bought - bought）">ABB <span class="cnt">—</span></button>
+                  <button type="button" class="pill-btn irr-pill" data-irr="ABA" aria-pressed="false" title="ABA 型：原形与过去分词相同（如 come - came - come）">ABA <span class="cnt">—</span></button>
+                  <button type="button" class="pill-btn irr-pill" data-irr="ABC" aria-pressed="false" title="ABC 型：三形各异（如 write - wrote - written）">ABC <span class="cnt">—</span></button>
+                </div>
               </div>
             </div>
           </div>
@@ -785,7 +784,7 @@
     </div>
   </aside>
 
-  <script type="module" src="./js/app.js?v=2.2.8"></script>
+  <script type="module" src="./js/app.js?v=2.2.9"></script>
 </body>
 
 </html>

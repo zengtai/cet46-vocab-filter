@@ -24,8 +24,8 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.2.8";
-import { initThemeSwitcher } from "./themes.js?v=2.2.8";
+} from "./core.js?v=2.2.9";
+import { initThemeSwitcher } from "./themes.js?v=2.2.9";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.1.0";
@@ -603,6 +603,14 @@ function syncControlsFromState() {
   });
 
   const irrSel = Array.isArray(state.filter.irregular) ? state.filter.irregular : [];
+  const irrActive = irrSel.length > 0;
+  const irrMasterBtn = document.getElementById("irrOnlyToggleBtn");
+  if (irrMasterBtn) {
+    irrMasterBtn.classList.toggle("active", irrActive);
+    irrMasterBtn.setAttribute("aria-pressed", irrActive ? "true" : "false");
+  }
+  const irrWrap = document.getElementById("irregularPatternsWrap");
+  if (irrWrap) irrWrap.hidden = !irrActive;
   document.querySelectorAll("#irregularFilterGroup .irr-pill").forEach((btn) => {
     const on = irrSel.includes(btn.dataset.irr);
     btn.classList.toggle("active", on);
@@ -798,12 +806,18 @@ function updateOptionCounts(pool, compiledCache) {
     if (c) c.textContent = cnt.toLocaleString();
   });
 
-  // Irregular verb pattern pills
+  // Irregular verb counts (master pill + 4 patterns)
   const irrBase = pool.filter((w) => matchWord(w, state.filter, "irregular", compiledCache));
   const irrCounts = { AAA: 0, ABB: 0, ABA: 0, ABC: 0 };
+  let irrTotal = 0;
   irrBase.forEach((w) => {
-    if (w.is_irregular && irrCounts[w.irr_pattern] !== undefined) irrCounts[w.irr_pattern]++;
+    if (w.is_irregular) {
+      irrTotal++;
+      if (irrCounts[w.irr_pattern] !== undefined) irrCounts[w.irr_pattern]++;
+    }
   });
+  const irrMasterCnt = document.querySelector("#irrOnlyToggleBtn .cnt");
+  if (irrMasterCnt) irrMasterCnt.textContent = irrTotal.toLocaleString();
   document.querySelectorAll("#irregularFilterGroup .irr-pill").forEach((btn) => {
     const c = btn.querySelector(".cnt");
     if (c) c.textContent = (irrCounts[btn.dataset.irr] ?? 0).toLocaleString();
@@ -881,7 +895,8 @@ function renderExportControls() {
 
   const irrCtrl = document.getElementById("irrFormControl");
   if (irrCtrl) {
-    const hasIrr = state.derived.ordered.some((w) => w.is_irregular);
+    const irrFilterOn = Array.isArray(state.filter.irregular) && state.filter.irregular.length > 0;
+    const hasIrr = irrFilterOn && state.derived.ordered.some((w) => w.is_irregular);
     irrCtrl.hidden = !hasIrr;
   }
 
@@ -1325,12 +1340,11 @@ function appendMetaTags(parent, w) {
     t.textContent = isInspect && w.us_uk_pair ? `${w.us_uk_pair}${w.us_uk_note ? " · " + w.us_uk_note : ""}` : (w.us_uk_type === "grammar" ? "语法" : "英美");
     parent.appendChild(t);
   }
-  if (w.is_irregular) {
+  if (w.is_irregular && Array.isArray(state.filter.irregular) && state.filter.irregular.length > 0) {
     const ir = document.createElement("span");
     ir.className = "tag tag-irr";
-    const isInspectIrr = Array.isArray(state.filter.irregular) && state.filter.irregular.length > 0;
     ir.title = `不规则动词 (${w.irr_pattern} 型)：${w.word} → ${w.irr_past} → ${w.irr_pp}`;
-    ir.textContent = isInspectIrr ? `${w.irr_pattern} · ${w.irr_past} / ${w.irr_pp}` : "不规则";
+    ir.textContent = `${w.irr_pattern} · ${w.irr_past} / ${w.irr_pp}`;
     parent.appendChild(ir);
   }
   if (w.has_symbol) {
@@ -1745,29 +1759,37 @@ document.getElementById("topicFilter").addEventListener("change", (e) => {
   });
 });
 
+document.getElementById("irrOnlyToggleBtn").onclick = () => {
+  const isOn = Array.isArray(state.filter.irregular) && state.filter.irregular.length > 0;
+  if (isOn) {
+    state.filter.irregular = [];
+    state.format.irregularForm = "base";
+  } else {
+    state.filter.irregular = ["AAA", "ABB", "ABA", "ABC"];
+  }
+  markPresetCustomized();
+  onFilterChanged();
+};
+
 document.querySelectorAll("#irregularFilterGroup .irr-pill").forEach((btn) => {
   btn.onclick = () => {
     const pat = btn.dataset.irr;
     if (!Array.isArray(state.filter.irregular)) state.filter.irregular = [];
-    const idx = state.filter.irregular.indexOf(pat);
-    if (idx >= 0) state.filter.irregular.splice(idx, 1);
-    else state.filter.irregular.push(pat);
+    // If all 4 are active (initial master toggle), clicking one pattern narrows directly to that pattern
+    if (state.filter.irregular.length === 4) {
+      state.filter.irregular = [pat];
+    } else {
+      const idx = state.filter.irregular.indexOf(pat);
+      if (idx >= 0) state.filter.irregular.splice(idx, 1);
+      else state.filter.irregular.push(pat);
+    }
+    if (state.filter.irregular.length === 0) {
+      state.format.irregularForm = "base";
+    }
     markPresetCustomized();
     onFilterChanged();
   };
 });
-
-document.getElementById("selectAllIrrBtn").onclick = () => {
-  state.filter.irregular = ["AAA", "ABB", "ABA", "ABC"];
-  markPresetCustomized();
-  onFilterChanged();
-};
-
-document.getElementById("clearIrrBtn").onclick = () => {
-  state.filter.irregular = [];
-  markPresetCustomized();
-  onFilterChanged();
-};
 
 document.querySelectorAll("#irrFormControl button[data-irr-form]").forEach((btn) => {
   btn.onclick = () => {
