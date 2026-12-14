@@ -74,7 +74,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.0.9" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.0.10" />
 </head>
 
 <body data-mobile-view="filters">
@@ -489,18 +489,10 @@
               <button type="button" class="view-btn" role="tab" data-preview="grid" aria-selected="false">词卡浏览</button>
             </div>
 
-            <div class="preview-header-right">
-              <div class="pager-bar" id="previewPager">
-                <span id="pageIndicator">第 1 / 1 页</span>
-                <button type="button" class="btn btn-sm" id="prevPageBtn">上一页</button>
-                <button type="button" class="btn btn-sm" id="nextPageBtn">下一页</button>
-              </div>
-              <span class="preview-header-divider" aria-hidden="true"></span>
-              <button type="button" class="view-btn view-btn-export" role="tab" data-preview="text" aria-selected="false">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
-                <span>复制预览</span>
-              </button>
-            </div>
+            <button type="button" class="view-btn view-btn-export" role="tab" data-preview="text" aria-selected="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+              <span>复制预览</span>
+            </button>
           </div>
 
           <!-- 复制预览专属文本格式栏（方案 3：仅在「复制预览」视图显示，所见即所得） -->
@@ -520,6 +512,12 @@
           </div>
 
           <div id="previewContent"></div>
+
+          <div class="pager-bar preview-footer" id="previewPager" hidden>
+            <span id="pageIndicator">第 1 / 1 页</span>
+            <button type="button" class="btn btn-sm" id="prevPageBtn">上一页</button>
+            <button type="button" class="btn btn-sm" id="nextPageBtn">下一页</button>
+          </div>
         </section>
 
         <!-- 按需展开的 4 页词库数据概览 (RES-05) -->
@@ -712,7 +710,7 @@
     </div>
   </dialog>
 
-  <script type="module" src="./js/app.js?v=2.0.9"></script>
+  <script type="module" src="./js/app.js?v=2.0.10"></script>
 </body>
 
 </html>

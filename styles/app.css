@@ -1290,12 +1290,13 @@ details:not([open]) > summary .chevron {
 .database-section {
   --preview-stage-h: clamp(220px, calc(100vh - 540px), 1100px);
   --plain-bar-h: 52px;
+  --preview-footer-h: 0px;
   display: flex;
   flex-direction: column;
 }
 
 #previewContent {
-  min-height: var(--preview-stage-h);
+  min-height: calc(var(--preview-stage-h) - var(--preview-footer-h));
 }
 
 .database-section[data-active-view="text"] #previewContent {
@@ -1315,26 +1316,6 @@ details:not([open]) > summary .chevron {
   display: inline-flex;
   align-items: stretch;
   gap: 18px;
-}
-
-.preview-header-right {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 12px;
-  margin-left: auto;
-}
-
-.preview-header-divider {
-  width: 1px;
-  height: 14px;
-  align-self: center;
-  background: var(--border);
-  flex-shrink: 0;
-}
-
-.pager-bar[hidden] + .preview-header-divider {
-  display: none;
 }
 
 .view-btn {
@@ -1374,14 +1355,15 @@ details:not([open]) > summary .chevron {
   opacity: 1;
 }
 
-.pager-bar {
-  display: inline-flex;
+.pager-bar.preview-footer {
+  display: flex;
+  justify-content: flex-end;
   align-items: center;
-  align-self: center;
   gap: 8px;
   font-size: 0.75rem;
   color: var(--muted);
-  padding: 2px 0;
+  padding-top: 10px;
+  min-height: 40px;
 }
 
 .pager-bar[hidden] {

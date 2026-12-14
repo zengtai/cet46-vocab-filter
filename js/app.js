@@ -24,7 +24,7 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.0.9";
+} from "./core.js?v=2.0.10";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.0.0";
@@ -1055,7 +1055,8 @@ function getPreviewPageSize(mode, stageH) {
   if (window.innerWidth < 960) return mode === "list" ? 15 : 30;
   const fontScale = parseFloat(state.ui.fontScale) || 1;
   const isCompactH = window.innerHeight <= 780;
-  const effectiveH = stageH || lastComputedStageH;
+  const pagerReserve = 40;
+  const effectiveH = Math.max(180, (stageH || lastComputedStageH) - pagerReserve);
 
   if (mode === "list") {
     const theadH = Math.ceil((isCompactH ? 33 : 36) * fontScale);
@@ -1082,6 +1083,7 @@ function renderPreview() {
 
   if (state.library.status === "loading") {
     pager.hidden = true;
+    if (dbSection) dbSection.style.setProperty("--preview-footer-h", "0px");
     const div = document.createElement("div");
     div.className = "empty-state";
     div.innerHTML = "<strong>正在读取词库…</strong><span>加载完成后将立即显示词表</span>";
@@ -1091,6 +1093,7 @@ function renderPreview() {
 
   if (!words.length) {
     pager.hidden = true;
+    if (dbSection) dbSection.style.setProperty("--preview-footer-h", "0px");
     const div = document.createElement("div");
     div.className = "empty-state";
     const strong = document.createElement("strong");
@@ -1105,6 +1108,7 @@ function renderPreview() {
 
   if (state.ui.previewMode === "text") {
     pager.hidden = true;
+    if (dbSection) dbSection.style.setProperty("--preview-footer-h", "0px");
     const ta = document.createElement("textarea");
     ta.id = "plainExportTextarea";
     ta.className = "plain-textarea";
@@ -1124,6 +1128,10 @@ function renderPreview() {
   const pageItems = words.slice(start, start + pageSize);
 
   pager.hidden = totalPages <= 1;
+  if (dbSection) {
+    const footerH = pager.hidden ? 0 : (pager.offsetHeight || 40);
+    dbSection.style.setProperty("--preview-footer-h", `${footerH}px`);
+  }
   document.getElementById("pageIndicator").textContent = `第 ${state.ui.previewPage} / ${totalPages} 页（共 ${words.length.toLocaleString()} 词）`;
   document.getElementById("prevPageBtn").disabled = state.ui.previewPage <= 1;
   document.getElementById("nextPageBtn").disabled = state.ui.previewPage >= totalPages;
