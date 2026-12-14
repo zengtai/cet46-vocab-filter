@@ -74,7 +74,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.1.2" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.1.3" />
 </head>
 
 <body data-mobile-view="filters">
@@ -652,16 +652,19 @@
     </div>
     <div class="dialog-body">
       <div class="dialog-hint">
-        <strong>1. 筛选逻辑：</strong>同一多选类别内部为 <strong>或 (OR)</strong>（如同时选 <code>n.</code> 和 <code>v.</code>）；不同筛选维度之间为 <strong>且 (AND)</strong>；留空或选“全部”表示不限。
+        <strong>1. 筛选逻辑：</strong>同一多选类别内部为 <strong>或 (OR)</strong>（如同时选 <code>n.</code> 和 <code>v.</code>）；不同筛选维度之间为 <strong>且 (AND)</strong>；未选中任何胶囊表示不限，再次点击已选中项即可取消。
       </div>
       <div class="dialog-hint">
         <strong>2. 计数口径：</strong><code>N</code> = 当前词库经符号规则归一化后的可筛选总量；<code>M</code> = 满足全部有效筛选条件的命中数；<code>E</code> = 当前分组/抽样实际导出的词数（恒满足 <code>0 ≤ E ≤ M ≤ N</code>）。
       </div>
       <div class="dialog-hint">
-        <strong>3. 格式与抽样独立：</strong>随机抽样后修改排序、全小写或分隔符<strong>不会重新抽样</strong>；纯文本预览、剪贴板复制与 <code>.txt</code> 下载共用同一序列化输出。
+        <strong>3. 导出与格式：</strong>随机抽样后修改排序、全小写或分隔符<strong>不会重新抽样</strong>；「复制预览」、剪贴板复制与 <code>.txt</code> 下载共用同一纯文本输出，另支持 <code>.csv</code> 结构化表格导出（Excel 兼容）。
       </div>
       <div class="dialog-hint">
         <strong>4. 分享复现：</strong>点击「分享链接」会附带词库版本与随机种子，他人打开可精确复现同一批筛选和抽样结果。
+      </div>
+      <div class="dialog-hint">
+        <strong>5. 快捷操作：</strong>非输入状态下按 <code>←</code> / <code>→</code> 翻页、按 <code>/</code> 快速聚焦关键词搜索；在「词汇详情」或「词卡浏览」中单击任意词条可直接复制该词；点击表格「长度 / 标注」列头可切换排序。
       </div>
     </div>
     <div class="dialog-foot">
@@ -723,7 +726,7 @@
     </div>
   </dialog>
 
-  <script type="module" src="./js/app.js?v=2.1.2"></script>
+  <script type="module" src="./js/app.js?v=2.1.3"></script>
 </body>
 
 </html>

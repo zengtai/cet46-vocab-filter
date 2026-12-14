@@ -24,7 +24,7 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.1.2";
+} from "./core.js?v=2.1.3";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.1.0";
@@ -1209,6 +1209,8 @@ function renderPreview() {
       const metaWrap = document.createElement("div");
       metaWrap.className = "cell-tags";
       appendMetaTags(metaWrap, w);
+      const tagTexts = Array.from(metaWrap.children).map((el) => el.title || el.textContent).filter(Boolean);
+      if (tagTexts.length) metaWrap.title = tagTexts.join(" · ");
       tdMeta.appendChild(metaWrap);
 
       tr.append(tdIdx, tdWord, tdPos, tdLen, tdLvl, tdMeta);
@@ -2158,6 +2160,24 @@ document.getElementById("schemesOpenBtn").onclick = () => {
 };
 document.getElementById("schemesCloseBtn").onclick = () => schemesDialog.close();
 schemesDialog.addEventListener("click", (e) => { if (e.target === schemesDialog) schemesDialog.close(); });
+
+document.getElementById("newSchemeName").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    document.getElementById("saveSchemeBtn").click();
+  }
+});
+
+const overviewBoxEl = document.getElementById("overviewBox");
+if (overviewBoxEl) {
+  overviewBoxEl.addEventListener("toggle", () => {
+    if (overviewBoxEl.open) {
+      requestAnimationFrame(() => {
+        overviewBoxEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+  });
+}
 
 document.getElementById("saveSchemeBtn").onclick = () => {
   const input = document.getElementById("newSchemeName");
