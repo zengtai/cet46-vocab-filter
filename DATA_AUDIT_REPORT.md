@@ -1,8 +1,9 @@
 # English Vocab Filter — 词库数据清洗与全量审计报告
 
-> **CET-4/6 数据基准**：`vocabulary_cet46_unlocked.pdf`（《全国大学英语四、六级考试大纲（2016年修订版）》词汇表，共 130 页）  
-> **CET-4/6 最终产物**：`vocab/cet46.json`（8,006 词）、`data/cet46_all.txt`（8,006 行，一行一词/短语）、`data/cet46_headwords.txt`（5,403 行）  
-> **Oxford 3000/5000 最终产物**：`vocab/oxford5000_uk.json`（4,952 词）、`vocab/oxford5000_us.json`（4,952 词）及对应 `data/oxford5000_*_all.txt` / `*_3000.txt`
+> **文档版本**：`v2.3.0`（全 6 套内置词库均已升级为 **词元聚合 Zipf 词频** 与 **严格动词词性门禁不规则动词标注**）  
+> **中国大陆教育大纲**：`vocab/compulsory2022.json`（1,806 词）、`vocab/cet46.json`（8,006 词）  
+> **国际通用分级词表**：`vocab/oxford5000_uk.json`（4,952 词）、`vocab/oxford5000_us.json`（4,952 词）、`vocab/cefr_j.json`（7,025 词）  
+> **语法专题词库**：`vocab/irregular_verbs.json`（201 词）
 
 ---
 
@@ -17,14 +18,16 @@
 | **最终清洗展开有效词库** | **8,006** | **6,290** | **1,716** | 四级优先去重；`data/cet46_all.txt` 一行一词严格对齐 |
 | 最终展开后主词头词形 | **5,403** | 4127 | 1276 | `data/cet46_headwords.txt`（含主词头括号/斜杠展开变体） |
 
-### 1.2 日常使用频次分布（`wordfreq` Zipf）
+### 1.2 日常使用频次分布（`wordfreq` 词元聚合 Zipf）
+
+> 说明：自 `v2.1.4` 起，`pipeline/enricher.py` 升级为 **词元聚合 Zipf（Lemma-level Zipf）**，按词性合并原形、英美变体及复数/时态/分词/比较级的线性出现概率后再换算回 Zipf，避免 `firework/fireworks`、`congratulation/congratulations` 等被误判为低频。
 
 | 频次档位 | Zipf 区间 | 词数 | 占比 |
 | :--- | :---: | :---: | :---: |
-| 核心超高频 (`core`) | `≥ 5.0` | 840 | 10.5% |
-| 日常常用词 (`common`) | `4.0 – 5.0` | 3106 | 38.8% |
-| 中频进阶词 (`medium`) | `3.0 – 4.0` | 3531 | 44.1% |
-| 低频 / 生僻词 (`rare`) | `< 3.0` | 529 | 6.6% |
+| 核心高频 (`core`) | `≥ 5.0` | **1,097** | 13.7% |
+| 日常常用 (`common`) | `4.0 – 5.0` | **3,616** | 45.2% |
+| 中频 (`medium`) | `3.0 – 4.0` | **3,003** | 37.5% |
+| 相对低频 (`rare`) | `< 3.0` | **290** | 3.6% |
 
 ### 1.3 词性与场景主题分布
 
@@ -89,7 +92,8 @@
 - **同单元格多词 / 斜杠并行拆分**：203 组（如 `a/an` → `a`, `an`；`airplane/aeroplane` → `airplane`, `aeroplane`；`barbecue/BBQ` → `barbecue`, `BBQ`）
 - **噪声残片丢弃数**：**0 条**
 
-### 2.7 含特殊符号与空格词条全量清单（共 32 词）
+### 2.7 含特殊符号与空格词条全量清单（去重共 32 词）
+> 注：`coup d'état` 同时含空格、重音字母与撇号（跨三类重叠 2 次），故分项合计 34、去重净值 32 词。
 - **连字符复合词（22 词）**：`air-conditioner`, `air-conditioning`, `best-seller`, `best-selling`, `brand-new`, `cell-phone`, `clear-cut`, `easy-going`, `high-tech`, `ice-cream`, `know-how`, `living-room`, `middle-class`, `old-fashioned`, `second-hand`, `semi-colon`, `so-called`, `up-to-date`, `well-being`, `well-known`, `well-off`, `x-ray`
 - **含空格短语（7 词）**：`according to`, `baby boom`, `baby boomer`, `coup d'état`, `jet lag`, `ought to`, `owing to`
 - **含重音字母（3 词）**：`cliché`, `coup d'état`, `résumé`
@@ -98,7 +102,7 @@
 ### 2.8 英美拼写与语法分层清单（共 329 词）
 - **纯拼写变体 (`spelling`)**：269 词
 - **风格/习惯变体 (`style`)**：42 词
-- **语义/语境分化 (`semantic`)**：14 词（`check/cheque`, `story/storey`, `meter/metre`, `program/programme`, `tire/tyre`, `disk/disc`, `curb`, `draft`）
+- **语义/语境分化 (`semantic`)**：14 词（6 对双边词 `check/cheque`, `story/storey`, `meter/metre`, `program/programme`, `tire/tyre`, `disk/disc` + 2 个单边词 `curb`, `draft`）
 - **词性/语法区分 (`grammar`)**：4 词（`practice/practise`, `license/licence`）
 
 ---
@@ -132,11 +136,13 @@
 
 ### 4.2 特殊排版与边界处理明细
 
-1. **特殊字符规范化（救回 2 词，丢弃数降为 0）**：
+1. **特殊字符规范化（处理 3 词，丢弃数降为 0）**：
    - `o’clock`（弯撇号）→ `o'clock`
    - `Wi-Fi™`（商标符号）→ `Wi-Fi`
    - `per\u202fcent`（窄不换行空格）→ `per cent`
-2. **牛津原表排版处理**：
+2. **词元聚合 Zipf 分布备注**：
+   - 英式版 `rare = 0`（`高频 4,360` / `中频 592`）；美式版仅 1 词 `résumé`（B2，`Zipf = 2.90`）因带法语重音未与高频动词 `resume` 粗暴合并，属正常边界保留。
+3. **牛津原表排版处理**：
    - 兼容美式 PDF 中 1 处漏句点词性 `exit v`；
    - 合并折行词性延续行（如 `light (from the sun/a lamp) n.,` 换行后的 `v.`）；
    - 去除括号释义说明（如 `bank (money)`、`last1 (final)`）与同形序号（`can1`、`close2`、`minute2`），拆分 `a, an`；
@@ -157,14 +163,63 @@
 | `ALL_sep` 原始行数 | **7,988** | 原表已按一行一词头拆分，含多词性复现 |
 | **最终去重有效词数** | **7,025** | 按 `A1 → A2 → B1 → B2` 最早出现级别去重，保留官方合并词性 |
 | 分级分布 | `A1: 1,080` / `A2: 1,270` / `B1: 2,178` / `B2: 2,497` | — |
-| 日常词频分布 (`wordfreq` Zipf) | `core: 906` / `common: 3,100` / `medium: 2,471` / `rare: 548` | 实用高频合集（`core+common`）共 4,006 词 |
+| 日常词频分布（词元聚合 Zipf） | `core: 1,142` / `common: 3,382` / `medium: 2,092` / `rare: 409` | 高频合集（`core+common`）共 4,524 词 |
 | 含空格短语 / 连字符词 | `144 词` / `61 词` | 均为原表收录的常用短语与复合词（如 `climate change`, `bank account`, `brother-in-law`） |
 | 重复词条 / 异常符号 | **0** / **0** | **PASS** |
 
 ### 5.2 特殊处理与过滤明细
 
 1. **称谓缩写规范化（4 词）**：`Dr.` / `Mr.` / `Mrs.` / `Ms.` 去除尾部句点归并入库；同时在 `VOWEL_WHITELIST` 中补充 `cv`、`mrs`、`ph`、`pm` 以完整保留 `CV`、`Mrs`、`pH`、`PM`。
-2. **明确过滤项（8 条，零正词误杀）**：
-   - 带点重复缩写（4 条）：`a.m.`、`A.M.`、`p.m.`、`P.M.`（无点形 `am` / `pm` 已收录）；
+2. **明确过滤项（8 条，零正词误杀；已在 `build_cefrj.py` 内显式锁定）**：
+   - 带点重复缩写（4 条）：`a.m.`、`A.M.`、`p.m.`、`P.M.`（CEFR-J 已单独收录无点形 `am` / `pm`，避免重复）；
    - 缩略词缀残片（3 条）：`'m`、`'re`、`'s`；
    - 含数字词组（1 条）：`MP3 player`。
+
+---
+
+## 六、义务教育英语新课标（2022年版）全量审计报告
+
+> **数据基准**：`附录3 分级词汇表（2022年版）.xlsx`（《义务教育英语课程标准（2022年版）》附录 3）  
+> **构建脚本**：`pipeline/build_compulsory2022.py`（零第三方 Excel 依赖）  
+> **最终产物**：`vocab/compulsory2022.json`（1,806 词）、`data/compulsory2022_all.txt`（1,806 行）
+
+### 6.1 词数与分级统计
+
+| 统计项 | 数值 | 说明 |
+| :--- | :---: | :--- |
+| 主词表标称 / 展开有效词数 | `二级 505 → 520` / `三级增量 1,095 → 1,125` | 按主词表优先去重，展开斜杠词、缩写全称与英美拼写变体 |
+| 附表拓展有效词数 | **161** | 数词基/序数、月份星期、地理名称与派生词、机构缩写、节日文化专有名词 |
+| **总去重有效词数** | **1,806** | 重复词条 **0** / 丢弃正词 **0**（**PASS**） |
+| 日常词频分布（词元聚合 Zipf） | `core: 879` / `common: 771` / `medium: 134` / `rare: 22` | 高频合集占比 **91.4%**（1,650 / 1,806） |
+
+### 6.2 特殊清洗与词性收口明细
+
+1. **源表瑕疵与特殊格式修复**：
+   - 修复 2 处源表折行/OCR 笔误：`policeman / policewoman (pl` + `policemen / policewomen)` 合并还原为 `policeman` / `policewoman`；`postman (pi. postmen)` 还原为 `postman`。
+   - 展开 77 条含 `/`、括号全称、亲属别名与英美拼写的词条（如 `a/an`、`ad (=advertisement)`、`maths (=mathematics, AmE math)`、`mother (mum AmE mom)`、`centre (AmE center)`）。
+   - 保留课标明确收录的 `a.m.`（因 2022 课标未单独收录无点时间缩写 `am`，保留 `a.m.` 以区分动词 `be (am, is, are)`），以及 `CPC` / `PRC` / `TCM`、`Teachers' Day`、`The United States of America` 等附表词条。
+2. **义务教育教学词性收口**：
+   - 2022 课标附录 3 原表未标注词性；为避免 WordNet 成人词典引入超纲动词词性（如把 `dog` / `father` / `school` / `table` / `chair` 标为 `v.`），管线优先采用 **CEFR-J（亚洲中小学教材语料）+ Oxford 5000** 官方学习者词性（覆盖 92.0%）并规范附表专有名词（`n.`）与数词（`other`），清除了 **352 个** 过宽动词标注（`v.` 从 859 收敛至 507）。
+
+---
+
+## 七、英语不规则动词专项（AAA–ABC）全量审计报告
+
+> **数据基准**：`pipeline/irregular_verbs.py`（完整覆盖 2022 新课标 106 词 + CET-4/6 / Oxford 5000 / CEFR-J 进阶不规则动词）  
+> **构建脚本**：`pipeline/build_irregular_deck.py`  
+> **最终产物**：`vocab/irregular_verbs.json`（201 词）、`data/irregular_verbs_all.txt`（201 行三态对照）
+
+### 7.1 四大教学规律分型与跨词库覆盖
+
+| 变形规律 | 词数 | 代表例词 | 跨词库收录情况（严格动词词性门禁） |
+| :--- | :---: | :--- | :--- |
+| **AAA（三形同）** | **30** | `cut`, `put`, `cost`, `set` | 2022 新课标 **108 词** · CET-4/6 **184 词** · Oxford 5000 **152 词** · CEFR-J **163 词** |
+| **ABB（后两同）** | **88** | `buy`, `bring`, `keep`, `make` | 已剔除各词库中非动词同形词误标（如五月 `May`、春天 `spring`、潮湿 `wet`） |
+| **ABA（首尾同）** | **4** | `become`, `come`, `overcome`, `run` | — |
+| **ABC（三形异）** | **79** | `be`, `go`, `write`, `speak` | — |
+
+### 7.2 25 个双形态动词的英美 / 常用形分类规则
+
+- **语法主语区分（1 词，始终保留）**：`be`（`was / were`）
+- **明确英美高频偏好（12 词）**：9 个 `-t / -ed` 动词（`burn`, `dream`, `kneel`, `lean`, `leap`, `learn`, `smell`, `spell`, `spoil`）+ `get` (`gotten/got`)、`dive` (`dove/dived`)、`prove` (`proven/proved`)
+- **现代主形 vs 书面/语境次形（12 词）**：`bear`, `clothe`, `dwell`, `knit`, `light`, `mow`, `saw`, `sew`, `sow`, `speed`, `swell`, `wet`（在「美式 / 英式」导出模式下自动输出最常用单形，切「全部」保留完整双形态）

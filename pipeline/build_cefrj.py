@@ -109,6 +109,11 @@ def main():
         if w in ("Dr.", "Mr.", "Mrs.", "Ms."):
             w = w[:-1]
 
+        # 显式剔除带点重复时间缩写（CEFR-J 已单独收录无点形 am / pm）
+        if w.lower() in ("a.m.", "p.m."):
+            dropped.append(w)
+            continue
+
         if not is_valid_word(w):
             dropped.append(w)
             continue
