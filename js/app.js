@@ -24,7 +24,7 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.1.1";
+} from "./core.js?v=2.1.2";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.1.0";
@@ -1027,18 +1027,18 @@ function syncPreviewStageMetrics() {
   const plainBar = document.getElementById("plainFormatBar");
 
   const headerBottom = previewHeader
-    ? previewHeader.getBoundingClientRect().bottom + window.scrollY
+    ? Math.ceil(previewHeader.getBoundingClientRect().bottom + window.scrollY)
     : 420;
   const mainStyle = mainEl ? getComputedStyle(mainEl) : null;
   const mainGap = mainStyle ? (parseFloat(mainStyle.rowGap) || 16) : 16;
   const mainPadBottom = mainStyle ? (parseFloat(mainStyle.paddingBottom) || 20) : 20;
-  const overviewH = overviewSummary ? (overviewSummary.offsetHeight + 2) : 44;
+  const overviewH = overviewSummary ? Math.ceil(overviewSummary.getBoundingClientRect().height + 2) : 44;
   const footerStyle = footerEl ? getComputedStyle(footerEl) : null;
   const footerMarginTop = footerStyle ? (parseFloat(footerStyle.marginTop) || 0) : 0;
-  const footerH = footerEl ? (footerEl.offsetHeight + footerMarginTop) : 40;
+  const footerH = footerEl ? Math.ceil(footerEl.getBoundingClientRect().height + footerMarginTop) : 40;
 
   // Two flex gaps below .database-section: before #overviewBox and before .site-footer
-  const belowChromeH = overviewH + footerH + mainGap * 2 + mainPadBottom + 2;
+  const belowChromeH = overviewH + footerH + mainGap * 2 + mainPadBottom + 4;
   const rawAvailable = window.innerHeight - headerBottom - belowChromeH;
   const stageH = Math.max(220, Math.min(1100, Math.floor(rawAvailable)));
 
@@ -1046,7 +1046,7 @@ function syncPreviewStageMetrics() {
   if (plainBar && !plainBar.hidden) {
     const barStyle = getComputedStyle(plainBar);
     const barMt = parseFloat(barStyle.marginTop) || 12;
-    const barH = Math.ceil(plainBar.offsetHeight + barMt);
+    const barH = Math.ceil(plainBar.getBoundingClientRect().height + barMt);
     if (barH > 0) dbSection.style.setProperty("--plain-bar-h", `${barH}px`);
   }
 

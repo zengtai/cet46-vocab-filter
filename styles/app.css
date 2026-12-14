@@ -1300,7 +1300,10 @@ details:not([open]) > summary .chevron {
 }
 
 .database-section[data-active-view="text"] #previewContent {
-  min-height: calc(var(--preview-stage-h) - var(--plain-bar-h));
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--preview-stage-h) - var(--plain-bar-h));
+  min-height: 170px;
 }
 
 .preview-header {
@@ -1625,13 +1628,16 @@ details:not([open]) > summary .chevron {
 }
 
 .plain-textarea {
-  height: calc(var(--preview-stage-h) - var(--plain-bar-h) - 10px);
-  min-height: 160px;
+  display: block;
+  width: 100%;
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 150px;
   margin-top: 10px;
   padding: 12px;
   font-family: var(--font-mono);
   font-size: 0.875rem;
-  resize: vertical;
+  resize: none;
   line-height: 1.6;
 }
 
