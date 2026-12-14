@@ -24,8 +24,8 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.3.7";
-import { initThemeSwitcher } from "./themes.js?v=2.3.7";
+} from "./core.js?v=2.3.8";
+import { initThemeSwitcher } from "./themes.js?v=2.3.8";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.3.0";
@@ -652,17 +652,19 @@ function syncControlsFromState() {
 }
 
 function updateSectionBadges() {
+  const isIrrDeck = Boolean(state.library.meta?.isIrregularDeck);
   let basic = 0;
   if (state.filter.keyword.trim()) basic++;
   if (state.filter.levels.length) basic++;
   if (Array.isArray(state.filter.inDecks) && state.filter.inDecks.length) basic++;
   if (state.filter.pos.length) basic++;
   if (state.filter.freq !== "ALL") basic++;
-  if (state.filter.topic !== "ALL") basic++;
   if (state.filter.minLen !== "" || state.filter.maxLen !== "") basic++;
+  if (isIrrDeck && state.filter.letters.length) basic++;
 
   let adv = 0;
-  if (state.filter.letters.length) adv++;
+  if (!isIrrDeck && state.filter.letters.length) adv++;
+  if (state.filter.topic !== "ALL") adv++;
   if (state.filter.headword !== "ALL") adv++;
   if (state.filter.phrase !== "ALL") adv++;
   if (state.filter.symbol !== "keep") adv++;
@@ -1705,20 +1707,37 @@ function mountDeckData(rawData, deckMeta, isInitial = false) {
     state.filter.inDecks = [];
   } else {
     state.filter.pos = [];
+    state.filter.topic = "ALL";
     state.filter.phrase = "ALL";
     state.filter.symbol = "keep";
     state.filter.spelling = "ALL";
+    state.filter.affixes = [];
   }
   state.filter.irregular = [];
 
+  const basicTitle = document.getElementById("basicSectionTitle");
+  if (basicTitle) basicTitle.textContent = isIrrDeck ? "筛选条件" : "基础筛选";
   const levelLbl = document.getElementById("levelFieldLabel");
   if (levelLbl) levelLbl.textContent = isIrrDeck ? "变形规律（可多选）" : "词表级别（可多选）";
   const inDeckField = document.getElementById("inDeckField");
   if (inDeckField) inDeckField.hidden = !isIrrDeck;
-  ["posField", "phraseField", "symbolField", "spellingField"].forEach((id) => {
+  [
+    "posField", "topicField", "phraseField", "symbolField", "spellingField",
+    "advancedSection", "proSection", "typingSection",
+    "advDivider", "proDivider", "typingDivider",
+  ].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.hidden = isIrrDeck;
   });
+
+  // Relocate A–Z index into basicSection for the compact irregular verbs deck, or back to advancedSection
+  const alphaField = document.getElementById("alphaField");
+  const basicBody = document.querySelector("#basicSection > .section-body");
+  const advBody = document.querySelector("#advancedSection > .section-body");
+  if (alphaField && basicBody && advBody) {
+    if (isIrrDeck) basicBody.appendChild(alphaField);
+    else advBody.prepend(alphaField);
+  }
 
   updateHeaderMeta(deckMeta);
   populateLevelsForDeck(deckMeta);

@@ -80,7 +80,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.3.7" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.3.8" />
 </head>
 
 <body data-mobile-view="filters">
@@ -187,7 +187,7 @@
           <summary>
             <span class="summary-title">
               <span class="chevron" aria-hidden="true">▾</span>
-              <span>基础筛选</span>
+              <span id="basicSectionTitle">基础筛选</span>
             </span>
             <span class="active-count-badge" id="basicActiveBadge" hidden>0</span>
           </summary>
@@ -234,13 +234,6 @@
             </div>
 
             <div class="field">
-              <label for="topicFilter">场景主题</label>
-              <select id="topicFilter">
-                <option value="ALL">全部主题</option>
-              </select>
-            </div>
-
-            <div class="field">
               <span class="field-label">单词长度（字符数 Min – Max）</span>
               <div class="range-row">
                 <input type="number" id="minLen" min="1" max="30" placeholder="最小" aria-label="最小词长" />
@@ -252,21 +245,28 @@
           </div>
         </details>
 
-        <div class="sidebar-divider"></div>
+        <div class="sidebar-divider" id="advDivider"></div>
 
         <!-- 进阶筛选（默认折叠，LAY-03） -->
         <details class="filter-section" id="advancedSection">
           <summary>
             <span class="summary-title">
               <span class="chevron" aria-hidden="true">▾</span>
-              <span>进阶筛选（首字母 / 形态 / 英美）</span>
+              <span>进阶筛选（首字母 / 主题 / 形态 / 英美）</span>
             </span>
             <span class="active-count-badge" id="advancedActiveBadge" hidden>0</span>
           </summary>
           <div class="section-body">
-            <div class="field">
+            <div class="field" id="alphaField">
               <span class="field-label">首字母索引（A–Z · 可多选）</span>
               <div class="alpha-grid" id="alphaBar" role="group" aria-label="首字母多选"></div>
+            </div>
+
+            <div class="field" id="topicField">
+              <label for="topicFilter">场景主题</label>
+              <select id="topicFilter">
+                <option value="ALL">全部主题</option>
+              </select>
             </div>
 
             <div class="field" id="headwordField">
@@ -303,7 +303,7 @@
           </div>
         </details>
 
-        <div class="sidebar-divider"></div>
+        <div class="sidebar-divider" id="proDivider"></div>
 
         <!-- 专业筛选：词缀快捷标签（默认折叠，LAY-03） -->
         <details class="filter-section" id="proSection">
@@ -329,7 +329,7 @@
           </div>
         </details>
 
-        <div class="sidebar-divider"></div>
+        <div class="sidebar-divider" id="typingDivider"></div>
 
         <!-- 打字练习专项（与专业筛选平级，默认折叠） -->
         <details class="filter-section" id="typingSection">
@@ -790,7 +790,7 @@
     </div>
   </aside>
 
-  <script type="module" src="./js/app.js?v=2.3.7"></script>
+  <script type="module" src="./js/app.js?v=2.3.8"></script>
 </body>
 
 </html>
