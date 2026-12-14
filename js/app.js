@@ -24,8 +24,8 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.3.9";
-import { initThemeSwitcher } from "./themes.js?v=2.3.9";
+} from "./core.js?v=2.3.10";
+import { initThemeSwitcher } from "./themes.js?v=2.3.10";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.3.0";
@@ -1548,7 +1548,7 @@ const STANDARD_PRESET_LIST = [
   { id: "exam_high", name: "考试高频词", sub: "高频实用核心词" },
   { id: "daily_50", name: "每日 50 词", sub: "随机抽样 50 词" },
   { id: "typing_drill", name: "短词拼写", sub: "4–8 字符 · 100 词" },
-  { id: "affix_study", name: "词缀记忆", sub: "展开词缀自由组合" },
+  { id: "affix_study", name: "词缀记忆", sub: "un-/re-/dis- · 可增删" },
 ];
 
 const IRREGULAR_PRESET_LIST = [
@@ -1594,9 +1594,18 @@ const PRESETS = {
   affix_study: {
     name: "词缀记忆",
     apply() {
-      state.filter = createDefaultFilter();
+      const f = createDefaultFilter();
+      f.affixes = ["^un.{2,}", "^re.{3,}", "^dis.{2,}"];
+      state.filter = f;
       state.sample = createDefaultSample();
-      document.getElementById("proSection").open = true;
+      state.format.sort = "freq_desc";
+      const proSec = document.getElementById("proSection");
+      if (proSec) {
+        proSec.open = true;
+        requestAnimationFrame(() => {
+          proSec.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
     },
   },
   irr_c22: {
