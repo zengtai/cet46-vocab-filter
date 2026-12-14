@@ -1165,25 +1165,34 @@ details:not([open]) > summary .chevron {
   opacity: 0.78;
 }
 
-/* ===== 3-Column KPI Strip (Clean White Cards · 3rd Card Focused with 1.5px Blue Border) ===== */
+/* ===== 3-Column Unified Read-Only KPI Stat Bar (Clearly Distinct from Clickable Preset Cards) ===== */
 .kpi-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 0;
+  background: var(--panel-subtle);
+  border-radius: var(--radius-card);
+  padding: 12px 4px;
 }
 
 .kpi-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 13px 16px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 2px 16px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
+  min-width: 0;
+}
+
+.kpi-card + .kpi-card {
+  border-left: 1px solid var(--border);
 }
 
 .kpi-card.kpi-focus {
-  border: 1.5px solid var(--primary);
+  border-left: 2px solid var(--primary);
 }
 
 .kpi-label {
@@ -2798,7 +2807,6 @@ dialog.app-dialog::backdrop {
 }
 
 /* Elevated micro-shadows & graceful easing across cards, pills, panels & modals */
-.kpi-card,
 .overview-box {
   box-shadow: var(--shadow-sm);
   transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background-color 0.2s var(--ease-out);

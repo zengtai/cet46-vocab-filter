@@ -24,8 +24,8 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.3.8";
-import { initThemeSwitcher } from "./themes.js?v=2.3.8";
+} from "./core.js?v=2.3.9";
+import { initThemeSwitcher } from "./themes.js?v=2.3.9";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.3.0";
@@ -1543,7 +1543,21 @@ document.querySelectorAll(".overview-tab").forEach((tab) => {
   };
 });
 
-// ===== Presets (PRE-01) =====
+// ===== Presets (PRE-01 · Standard Decks vs Irregular Verbs Deck) =====
+const STANDARD_PRESET_LIST = [
+  { id: "exam_high", name: "考试高频词", sub: "高频实用核心词" },
+  { id: "daily_50", name: "每日 50 词", sub: "随机抽样 50 词" },
+  { id: "typing_drill", name: "短词拼写", sub: "4–8 字符 · 100 词" },
+  { id: "affix_study", name: "词缀记忆", sub: "展开词缀自由组合" },
+];
+
+const IRREGULAR_PRESET_LIST = [
+  { id: "irr_c22", name: "新课标必背", sub: "2022 课标 108 词" },
+  { id: "irr_abc", name: "易错 ABC 型", sub: "三形各异 · 高频优先" },
+  { id: "irr_daily20", name: "每日 20 词", sub: "随机抽测 20 动词" },
+  { id: "irr_table", name: "三态默写表", sub: "对照排版 · 直接复制" },
+];
+
 const PRESETS = {
   exam_high: {
     name: "考试高频词",
@@ -1585,7 +1599,56 @@ const PRESETS = {
       document.getElementById("proSection").open = true;
     },
   },
+  irr_c22: {
+    name: "新课标必背",
+    apply() {
+      const f = createDefaultFilter();
+      f.inDecks = ["compulsory2022"];
+      state.filter = f;
+      state.sample = createDefaultSample();
+      state.format.sort = "default";
+    },
+  },
+  irr_abc: {
+    name: "易错 ABC 型",
+    apply() {
+      const f = createDefaultFilter();
+      f.levels = ["ABC"];
+      state.filter = f;
+      state.sample = createDefaultSample();
+      state.format.sort = "freq_desc";
+    },
+  },
+  irr_daily20: {
+    name: "每日 20 词",
+    apply() {
+      state.filter = createDefaultFilter();
+      state.sample = { ...createDefaultSample(), mode: "sample", count: 20, seed: Math.floor(Date.now() % 100000000) || 20261214 };
+    },
+  },
+  irr_table: {
+    name: "三态默写表",
+    apply() {
+      state.filter = createDefaultFilter();
+      state.sample = createDefaultSample();
+      state.format.irrParts = ["base", "past", "pp"];
+      state.format.irrStyle = "table";
+      state.format.separator = "newline";
+      state.ui.previewMode = "text";
+    },
+  },
 };
+
+function renderPresetCardsForDeck(isIrrDeck) {
+  const grid = document.querySelector(".preset-grid");
+  if (!grid) return;
+  const list = isIrrDeck ? IRREGULAR_PRESET_LIST : STANDARD_PRESET_LIST;
+  grid.innerHTML = list.map((p) => (
+    `<button type="button" class="preset-btn" data-preset="${p.id}"><strong>${p.name}</strong><span>${p.sub}</span></button>`
+  )).join("");
+  bindPresetButtonHandlers();
+  updatePresetStatusUI();
+}
 
 function updatePresetStatusUI() {
   const el = document.getElementById("presetStatus");
@@ -1637,33 +1700,47 @@ confirmDialog.addEventListener("click", (e) => {
   if (e.target === confirmDialog) resolveConfirm(false);
 });
 
-document.querySelectorAll(".preset-btn").forEach((btn) => {
-  btn.onclick = async () => {
-    const id = btn.dataset.preset;
-    const preset = PRESETS[id];
-    if (!preset) return;
-    if (hasNonDefaultFilters()) {
-      const ok = await showConfirmDialog({
-        title: `应用快捷方案「${preset.name}」`,
-        message: "应用该方案将覆盖当前的筛选条件与导出范围设置，是否继续？",
-        confirmText: "确认应用",
-      });
-      if (!ok) return;
-    }
-    preset.apply();
-    state.ui.activePreset = id;
-    state.ui.activePresetName = preset.name;
-    updatePresetStatusUI();
-    recomputeFilter();
-    showStatus(`已应用预设「${preset.name}」`, "success", { autoHideMs: 2500 });
-  };
-});
+function bindPresetButtonHandlers() {
+  document.querySelectorAll(".preset-btn").forEach((btn) => {
+    btn.onclick = async () => {
+      const id = btn.dataset.preset;
+      const preset = PRESETS[id];
+      if (!preset) return;
+
+      // Clicking the already-active unmodified preset toggles it OFF cleanly (no dialog!)
+      if (state.ui.activePreset === id) {
+        resetAllFilters(true);
+        showStatus(`已取消方案「${preset.name}」，恢复默认全量`, "info", { autoHideMs: 1800 });
+        return;
+      }
+
+      // Only prompt confirmation when the user has manually configured/tweaked filters (not switching between pure presets)
+      if (hasNonDefaultFilters() && !state.ui.activePreset) {
+        const ok = await showConfirmDialog({
+          title: `应用快捷方案「${preset.name}」`,
+          message: "应用该方案将覆盖你手动调整的筛选条件与导出设置，是否继续？",
+          confirmText: "确认应用",
+        });
+        if (!ok) return;
+      }
+
+      preset.apply();
+      state.ui.activePreset = id;
+      state.ui.activePresetName = preset.name;
+      updatePresetStatusUI();
+      recomputeFilter();
+      showStatus(`已应用预设「${preset.name}」`, "success", { autoHideMs: 2200 });
+    };
+  });
+}
+
+bindPresetButtonHandlers();
 
 // ===== Reset All Filters (FLT-07) =====
 function resetAllFilters(silent = false) {
   state.filter = createDefaultFilter();
   state.sample = createDefaultSample();
-  state.format = { ...state.format, sort: "default", lowercase: false };
+  state.format = { ...state.format, sort: "default", lowercase: false, irrParts: ["base"], irrStyle: "expand" };
   state.ui.activePreset = "";
   state.ui.activePresetName = "";
   populateTopics("");
@@ -1729,6 +1806,10 @@ function mountDeckData(rawData, deckMeta, isInitial = false) {
     const el = document.getElementById(id);
     if (el) el.hidden = isIrrDeck;
   });
+
+  state.ui.activePreset = "";
+  state.ui.activePresetName = "";
+  renderPresetCardsForDeck(isIrrDeck);
 
   // Relocate A–Z index into basicSection for the compact irregular verbs deck, or back to advancedSection
   const alphaField = document.getElementById("alphaField");
