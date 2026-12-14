@@ -74,7 +74,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.0.4" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.0.5" />
 </head>
 
 <body data-mobile-view="filters">
@@ -310,10 +310,7 @@
               <div class="field-head">
                 <span class="field-label">词缀快捷标签（可多选）</span>
                 <div class="inline-links">
-                  <div class="mode-toggle" role="group" aria-label="词缀排列方式">
-                    <button type="button" id="affixSortFreqBtn" aria-pressed="true">常用</button>
-                    <button type="button" id="affixSortAlphaBtn" aria-pressed="false">A–Z</button>
-                  </div>
+                  <button type="button" class="affix-sort-toggle" id="affixSortToggleBtn" aria-pressed="false" title="切换按常用序或字母 A–Z 排列">A–Z</button>
                   <button type="button" class="link-danger-dashed" id="clearAffixBtn">清空</button>
                 </div>
               </div>
@@ -722,7 +719,7 @@
     </div>
   </dialog>
 
-  <script type="module" src="./js/app.js?v=2.0.4"></script>
+  <script type="module" src="./js/app.js?v=2.0.5"></script>
 </body>
 
 </html>

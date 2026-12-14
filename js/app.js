@@ -24,7 +24,7 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.0.4";
+} from "./core.js?v=2.0.5";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.0.0";
@@ -421,19 +421,9 @@ affixTabGroups.forEach((group, idx) => {
 });
 renderAffixTabPanels();
 
-document.getElementById("affixSortFreqBtn").onclick = () => {
-  if (affixSortMode === "freq") return;
-  affixSortMode = "freq";
-  document.getElementById("affixSortFreqBtn").setAttribute("aria-pressed", "true");
-  document.getElementById("affixSortAlphaBtn").setAttribute("aria-pressed", "false");
-  renderAffixTabPanels();
-};
-
-document.getElementById("affixSortAlphaBtn").onclick = () => {
-  if (affixSortMode === "alpha") return;
-  affixSortMode = "alpha";
-  document.getElementById("affixSortFreqBtn").setAttribute("aria-pressed", "false");
-  document.getElementById("affixSortAlphaBtn").setAttribute("aria-pressed", "true");
+document.getElementById("affixSortToggleBtn").onclick = (e) => {
+  affixSortMode = affixSortMode === "freq" ? "alpha" : "freq";
+  e.currentTarget.setAttribute("aria-pressed", affixSortMode === "alpha" ? "true" : "false");
   renderAffixTabPanels();
 };
 
