@@ -319,10 +319,10 @@ body {
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 32px 48px 56px;
+  padding: 24px 44px 20px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 16px;
 }
 
 .doc-header {
@@ -1070,10 +1070,10 @@ details:not([open]) > summary .chevron {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  padding: 16px 18px 18px;
+  padding: 13px 16px 14px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .kpi-card.kpi-focus {
@@ -1286,9 +1286,10 @@ details:not([open]) > summary .chevron {
   opacity: 0.72;
 }
 
-/* ===== Notion Database Preview Area (Consistent Stage Height Across All 3 Views) ===== */
+/* ===== Notion Database Preview Area (Viewport-Fitted Stage Height Across All 3 Views) ===== */
 .database-section {
-  --preview-stage-h: clamp(420px, calc(100vh - 430px), 620px);
+  --preview-stage-h: clamp(220px, calc(100vh - 540px), 1100px);
+  --plain-bar-h: 52px;
   display: flex;
   flex-direction: column;
 }
@@ -1298,7 +1299,7 @@ details:not([open]) > summary .chevron {
 }
 
 .database-section[data-active-view="text"] #previewContent {
-  min-height: calc(var(--preview-stage-h) - 56px);
+  min-height: calc(var(--preview-stage-h) - var(--plain-bar-h));
 }
 
 .preview-header {
@@ -1539,8 +1540,8 @@ details:not([open]) > summary .chevron {
 }
 
 .plain-textarea {
-  height: calc(var(--preview-stage-h) - 66px);
-  min-height: 280px;
+  height: calc(var(--preview-stage-h) - var(--plain-bar-h) - 10px);
+  min-height: 160px;
   margin-top: 10px;
   padding: 12px;
   font-family: var(--font-mono);
@@ -1724,8 +1725,8 @@ details:not([open]) > summary .chevron {
 
 /* ===== Footer ===== */
 .site-footer {
-  margin-top: 16px;
-  padding-top: 16px;
+  margin-top: 4px;
+  padding-top: 12px;
   border-top: 1px solid var(--border);
   display: flex;
   flex-wrap: wrap;
@@ -1734,6 +1735,32 @@ details:not([open]) > summary .chevron {
   gap: 10px;
   font-size: 0.75rem;
   color: var(--muted);
+}
+
+/* Compact desktop vertical rhythm for shorter laptop screens (e.g. 1366x768, 1080p@125%) */
+@media (min-width: 960px) and (max-height: 780px) {
+  .workspace-main {
+    padding: 16px 36px 14px;
+    gap: 12px;
+  }
+
+  .doc-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .kpi-card {
+    padding: 10px 14px 11px;
+    gap: 3px;
+  }
+
+  .kpi-value {
+    font-size: 1.3rem;
+  }
+
+  .word-table th,
+  .word-table td {
+    padding: 8px 10px;
+  }
 }
 
 .site-footer a {

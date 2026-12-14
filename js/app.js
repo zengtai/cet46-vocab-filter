@@ -24,7 +24,7 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.0.8";
+} from "./core.js?v=2.0.9";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.0.0";
@@ -259,6 +259,9 @@ function applyFontScale(scale) {
   document.documentElement.style.setProperty("--font-scale", val);
   fontBtns.forEach((b) => b.classList.toggle("active", b.dataset.scale === val));
   safeSetLS("vocab_filter_font_scale", val);
+  if (state.library.status === "ready") {
+    requestAnimationFrame(() => renderPreview());
+  }
 }
 
 fontBtns.forEach((btn) => {
@@ -1001,13 +1004,72 @@ function renderActiveFilters() {
   document.getElementById("sidebarResetBtn").disabled = disabled;
 }
 
-function getPreviewPageSize(mode) {
-  if (window.innerWidth < 960) return mode === "list" ? 15 : 30;
-  const stageH = Math.max(420, Math.min(620, window.innerHeight - 430));
-  if (mode === "list") {
-    return Math.max(8, Math.floor((stageH - 40) / 45));
+let lastComputedStageH = 380;
+
+function syncPreviewStageMetrics() {
+  const dbSection = document.querySelector(".database-section");
+  if (!dbSection) return lastComputedStageH;
+
+  if (window.innerWidth < 960) {
+    dbSection.style.removeProperty("--preview-stage-h");
+    dbSection.style.removeProperty("--plain-bar-h");
+    lastComputedStageH = 380;
+    return lastComputedStageH;
   }
-  return Math.max(24, Math.floor((stageH - 20) / 48) * 4);
+
+  const previewHeader = dbSection.querySelector(".preview-header");
+  const mainEl = document.querySelector(".workspace-main");
+  const overviewSummary = document.querySelector("#overviewBox > summary");
+  const footerEl = document.querySelector(".site-footer");
+  const plainBar = document.getElementById("plainFormatBar");
+
+  const headerBottom = previewHeader
+    ? previewHeader.getBoundingClientRect().bottom + window.scrollY
+    : 420;
+  const mainStyle = mainEl ? getComputedStyle(mainEl) : null;
+  const mainGap = mainStyle ? (parseFloat(mainStyle.rowGap) || 16) : 16;
+  const mainPadBottom = mainStyle ? (parseFloat(mainStyle.paddingBottom) || 20) : 20;
+  const overviewH = overviewSummary ? (overviewSummary.offsetHeight + 2) : 44;
+  const footerStyle = footerEl ? getComputedStyle(footerEl) : null;
+  const footerMarginTop = footerStyle ? (parseFloat(footerStyle.marginTop) || 0) : 0;
+  const footerH = footerEl ? (footerEl.offsetHeight + footerMarginTop) : 40;
+
+  // Two flex gaps below .database-section: before #overviewBox and before .site-footer
+  const belowChromeH = overviewH + footerH + mainGap * 2 + mainPadBottom + 2;
+  const rawAvailable = window.innerHeight - headerBottom - belowChromeH;
+  const stageH = Math.max(220, Math.min(1100, Math.floor(rawAvailable)));
+
+  dbSection.style.setProperty("--preview-stage-h", `${stageH}px`);
+  if (plainBar && !plainBar.hidden) {
+    const barStyle = getComputedStyle(plainBar);
+    const barMt = parseFloat(barStyle.marginTop) || 12;
+    const barH = Math.ceil(plainBar.offsetHeight + barMt);
+    if (barH > 0) dbSection.style.setProperty("--plain-bar-h", `${barH}px`);
+  }
+
+  lastComputedStageH = stageH;
+  return stageH;
+}
+
+function getPreviewPageSize(mode, stageH) {
+  if (window.innerWidth < 960) return mode === "list" ? 15 : 30;
+  const fontScale = parseFloat(state.ui.fontScale) || 1;
+  const isCompactH = window.innerHeight <= 780;
+  const effectiveH = stageH || lastComputedStageH;
+
+  if (mode === "list") {
+    const theadH = Math.ceil((isCompactH ? 33 : 36) * fontScale);
+    const rowH = Math.ceil((isCompactH ? 40 : 46) * fontScale);
+    return Math.max(4, Math.floor((effectiveH - theadH - 2) / rowH));
+  }
+
+  const container = document.getElementById("previewContent");
+  const containerW = (container && container.clientWidth) ? container.clientWidth : 860;
+  const avgChipW = 165 * fontScale;
+  const cols = Math.max(2, Math.floor((containerW + 10) / avgChipW));
+  const rowH = Math.ceil(48 * fontScale);
+  const rows = Math.max(3, Math.floor((effectiveH - 18) / rowH));
+  return Math.max(12, cols * rows);
 }
 
 function renderPreview() {
@@ -1015,6 +1077,7 @@ function renderPreview() {
   const pager = document.getElementById("previewPager");
   const dbSection = container.closest(".database-section");
   if (dbSection) dbSection.setAttribute("data-active-view", state.ui.previewMode);
+  const stageH = syncPreviewStageMetrics();
   const words = state.derived.ordered;
 
   if (state.library.status === "loading") {
@@ -1053,7 +1116,7 @@ function renderPreview() {
   }
 
   // Paginated List / Grid (auto-sized to match viewport stage height with zero scrollbar)
-  const pageSize = getPreviewPageSize(state.ui.previewMode);
+  const pageSize = getPreviewPageSize(state.ui.previewMode, stageH);
   const totalPages = Math.max(1, Math.ceil(words.length / pageSize));
   if (state.ui.previewPage > totalPages) state.ui.previewPage = totalPages;
   if (state.ui.previewPage < 1) state.ui.previewPage = 1;
@@ -2230,7 +2293,18 @@ function initNotionSelects() {
       closeActiveNotionMenu(false);
     }
   });
-  window.addEventListener("resize", () => closeActiveNotionMenu(false));
+  let previewResizeTimer = null;
+  window.addEventListener("resize", () => {
+    closeActiveNotionMenu(false);
+    clearTimeout(previewResizeTimer);
+    previewResizeTimer = setTimeout(() => {
+      const prevH = lastComputedStageH;
+      const nextH = syncPreviewStageMetrics();
+      if (state.library.status === "ready" && (Math.abs(nextH - prevH) >= 4 || state.ui.previewMode === "grid")) {
+        renderPreview();
+      }
+    }, 100);
+  });
   window.addEventListener("scroll", (e) => {
     if (activeNotionMenu && e.target !== activeNotionMenu.menu) {
       closeActiveNotionMenu(false);
