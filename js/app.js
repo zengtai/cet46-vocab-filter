@@ -24,7 +24,7 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.0.5";
+} from "./core.js?v=2.0.6";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.0.0";
@@ -484,9 +484,8 @@ function populateLevelsForDeck(deckMeta) {
 
   const showHw = deckMeta ? Boolean(deckMeta.hasHeadwordFlag) : state.library.records.some((w) => !w.is_headword);
   headwordField.hidden = !showHw;
-  const hwSel = document.getElementById("headwordFilter");
-  hwSel.options[0].textContent = deckMeta?.headwordAllLabel || "全部 (含派生词与变体)";
-  hwSel.options[1].textContent = deckMeta?.headwordOnlyLabel || "仅主词头 (核心词)";
+  const hwOnlyBtn = document.querySelector('#headwordFilterGroup button[data-headword="HEAD"]');
+  if (hwOnlyBtn) hwOnlyBtn.title = deckMeta?.headwordOnlyLabel || "仅主词头（核心词）";
 
   const hasFreq = state.library.records.some((r) => Boolean(r.freq_tier));
   document.getElementById("freqField").hidden = !hasFreq;
@@ -567,14 +566,35 @@ function syncControlsFromState() {
     cntEl.hidden = count === 0;
   });
 
-  document.getElementById("freqFilter").value = state.filter.freq;
+  document.querySelectorAll("#freqFilterGroup .freq-pill").forEach((btn) => {
+    const val = btn.dataset.freq;
+    const on = val === state.filter.freq || (val === "PRACTICAL" && (state.filter.freq === "core" || state.filter.freq === "common"));
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+
+  document.querySelectorAll("#headwordFilterGroup button").forEach((btn) => {
+    btn.setAttribute("aria-pressed", btn.dataset.headword === state.filter.headword ? "true" : "false");
+  });
+
+  document.querySelectorAll("#phraseFilterGroup button").forEach((btn) => {
+    btn.setAttribute("aria-pressed", btn.dataset.phrase === state.filter.phrase ? "true" : "false");
+  });
+
+  document.querySelectorAll("#symbolFilterGroup button").forEach((btn) => {
+    btn.setAttribute("aria-pressed", btn.dataset.symbol === state.filter.symbol ? "true" : "false");
+  });
+
+  document.querySelectorAll("#spellingFilterGroup .spelling-pill").forEach((btn) => {
+    const val = btn.dataset.spelling;
+    const on = val === state.filter.spelling || (val === "US_UK" && state.filter.spelling.startsWith("US_UK_"));
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+
   document.getElementById("topicFilter").value = state.filter.topic;
   document.getElementById("minLen").value = state.filter.minLen;
   document.getElementById("maxLen").value = state.filter.maxLen;
-  document.getElementById("headwordFilter").value = state.filter.headword;
-  document.getElementById("phraseFilter").value = state.filter.phrase;
-  document.getElementById("symbolFilter").value = state.filter.symbol;
-  document.getElementById("spellingFilter").value = state.filter.spelling;
   document.getElementById("searchFilter").value = state.filter.keyword;
   document.getElementById("searchFilter").placeholder = state.filter.regexMode
     ? "正则模式（最多 200 字符），如 ^re.*tion$"
@@ -736,49 +756,20 @@ function updateOptionCounts(pool, compiledCache) {
     if (c) c.textContent = (posCounts[btn.dataset.pos] ?? 0).toLocaleString();
   });
 
-  // Freq
+  // Freq pills
   const freqBase = pool.filter((w) => matchWord(w, state.filter, "freq", compiledCache));
-  const freqLabels = {
-    ALL: "全部频次",
-    PRACTICAL: "实用高频合集（核心 + 常用）",
-    core: "↳ 核心超高频（Zipf ≥ 5.0）",
-    common: "↳ 日常常用词（Zipf 4.0–5.0）",
-    medium: "中频进阶词（Zipf 3.0–4.0）",
-    rare: "低频 / 生僻词（Zipf < 3.0）",
-  };
-  Array.from(document.getElementById("freqFilter").options).forEach((opt) => {
-    const cnt = freqBase.filter((w) => matchesFreqRule(w, opt.value)).length;
-    if (freqLabels[opt.value]) opt.textContent = `${freqLabels[opt.value]} (${cnt.toLocaleString()})`;
+  document.querySelectorAll("#freqFilterGroup .freq-pill").forEach((btn) => {
+    const cnt = freqBase.filter((w) => matchesFreqRule(w, btn.dataset.freq)).length;
+    const c = btn.querySelector(".cnt");
+    if (c) c.textContent = cnt.toLocaleString();
   });
 
-  // Phrase
-  const phraseBase = pool.filter((w) => matchWord(w, state.filter, "phrase", compiledCache));
-  const pCnt = phraseBase.filter((w) => w.is_phrase).length;
-  const pLabels = {
-    ALL: `全部（单词 + 短语） (${phraseBase.length.toLocaleString()})`,
-    WORD_ONLY: `仅单词（不含空格） (${(phraseBase.length - pCnt).toLocaleString()})`,
-    PHRASE_ONLY: `仅短语（含空格多词） (${pCnt.toLocaleString()})`,
-  };
-  Array.from(document.getElementById("phraseFilter").options).forEach((opt) => {
-    if (pLabels[opt.value]) opt.textContent = pLabels[opt.value];
-  });
-
-  // Spelling
+  // Spelling pills
   const spBase = pool.filter((w) => matchWord(w, state.filter, "spelling", compiledCache));
-  const spLabels = {
-    ALL: "全部词条（保留英美双拼）",
-    ONLY_US: "偏好美式（过滤纯英式变体）",
-    ONLY_UK: "偏好英式（过滤纯美式变体）",
-    US_UK: "仅看全部英美差异词",
-    US_UK_SPELLING: "↳ 仅纯拼写变体（同义可互换）",
-    US_UK_GRAMMAR: "↳ 仅词性语法区分（n. / v.）",
-    US_UK_SEMANTIC: "↳ 仅语义语境分化（特定义项）",
-    US_UK_STYLE: "↳ 仅风格习惯变体",
-    NORMAL: "排除所有英美差异词",
-  };
-  Array.from(document.getElementById("spellingFilter").options).forEach((opt) => {
-    const cnt = spBase.filter((w) => matchesSpellingRule(w, opt.value)).length;
-    if (spLabels[opt.value]) opt.textContent = `${spLabels[opt.value]} (${cnt.toLocaleString()})`;
+  document.querySelectorAll("#spellingFilterGroup .spelling-pill").forEach((btn) => {
+    const cnt = spBase.filter((w) => matchesSpellingRule(w, btn.dataset.spelling)).length;
+    const c = btn.querySelector(".cnt");
+    if (c) c.textContent = cnt.toLocaleString();
   });
 
   // Topic
@@ -1555,19 +1546,27 @@ document.getElementById("fileInput").addEventListener("change", (e) => {
 });
 
 // ===== Wire Filter & Export Inputs =====
-["freqFilter", "topicFilter", "headwordFilter", "phraseFilter", "symbolFilter", "spellingFilter"].forEach((id) => {
-  document.getElementById(id).addEventListener("change", (e) => {
-    const map = {
-      freqFilter: "freq",
-      topicFilter: "topic",
-      headwordFilter: "headword",
-      phraseFilter: "phrase",
-      symbolFilter: "symbol",
-      spellingFilter: "spelling",
+document.getElementById("topicFilter").addEventListener("change", (e) => {
+  state.filter.topic = e.target.value;
+  markPresetCustomized();
+  onFilterChanged();
+});
+
+[
+  ["#freqFilterGroup .freq-pill", "freq", "freq"],
+  ["#headwordFilterGroup button", "headword", "headword"],
+  ["#phraseFilterGroup button", "phrase", "phrase"],
+  ["#symbolFilterGroup button", "symbol", "symbol"],
+  ["#spellingFilterGroup .spelling-pill", "spelling", "spelling"],
+].forEach(([sel, dataKey, stateKey]) => {
+  document.querySelectorAll(sel).forEach((btn) => {
+    btn.onclick = () => {
+      const next = btn.dataset[dataKey];
+      if (state.filter[stateKey] === next) return;
+      state.filter[stateKey] = next;
+      markPresetCustomized();
+      onFilterChanged();
     };
-    state.filter[map[id]] = e.target.value;
-    markPresetCustomized();
-    onFilterChanged();
   });
 });
 

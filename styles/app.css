@@ -939,6 +939,44 @@ details:not([open]) > summary .chevron {
   color: var(--active-pill-text);
 }
 
+/* Full-width 2/3-Option Notion Segmented Controls (词条类型 / 短语形态 / 特殊符号) */
+.seg-control {
+  display: flex;
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-ctl);
+  padding: 2px;
+  gap: 2px;
+}
+
+.seg-control button {
+  flex: 1 1 0;
+  min-height: 28px;
+  padding: 3px 6px;
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.seg-control button:hover:not([aria-pressed="true"]) {
+  color: var(--text);
+  background: var(--panel-subtle);
+}
+
+.seg-control button[aria-pressed="true"] {
+  background: var(--active-pill);
+  color: var(--active-pill-text);
+  font-weight: 600;
+}
+
 .pro-field-divider {
   padding-top: 12px;
   border-top: 1px solid var(--border);

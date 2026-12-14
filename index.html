@@ -74,7 +74,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.0.5" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.0.6" />
 </head>
 
 <body data-mobile-view="filters">
@@ -193,15 +193,13 @@
             </div>
 
             <div class="field" id="freqField">
-              <label for="freqFilter">日常使用频次</label>
-              <select id="freqFilter">
-                <option value="ALL">全部频次</option>
-                <option value="PRACTICAL">实用高频合集（核心 + 常用）</option>
-                <option value="core">↳ 核心超高频（Zipf ≥ 5.0）</option>
-                <option value="common">↳ 日常常用词（Zipf 4.0–5.0）</option>
-                <option value="medium">中频进阶词（Zipf 3.0–4.0）</option>
-                <option value="rare">低频 / 生僻词（Zipf &lt; 3.0）</option>
-              </select>
+              <span class="field-label">日常使用频次</span>
+              <div class="pill-group" id="freqFilterGroup" role="group" aria-label="日常使用频次">
+                <button type="button" class="pill-btn freq-pill active" data-freq="ALL" aria-pressed="true">全部 <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn freq-pill" data-freq="PRACTICAL" aria-pressed="false" title="日常核心 + 常用词（Zipf ≥ 4.0）">高频实用 <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn freq-pill" data-freq="medium" aria-pressed="false" title="中频进阶词（Zipf 3.0–4.0）">中频 <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn freq-pill" data-freq="rare" aria-pressed="false" title="低频 / 生僻词（Zipf < 3.0）">生僻 <span class="cnt">—</span></button>
+              </div>
             </div>
 
             <div class="field">
@@ -241,45 +239,39 @@
             </div>
 
             <div class="field" id="headwordField">
-              <label for="headwordFilter">词条类型</label>
-              <select id="headwordFilter">
-                <option value="ALL">全部（含派生词与变体）</option>
-                <option value="HEAD">仅主词头（核心词）</option>
-              </select>
+              <span class="field-label">词条类型</span>
+              <div class="seg-control" id="headwordFilterGroup" role="group" aria-label="词条类型">
+                <button type="button" data-headword="ALL" aria-pressed="true">全部</button>
+                <button type="button" data-headword="HEAD" aria-pressed="false">仅主词头</button>
+              </div>
             </div>
 
             <div class="field">
-              <label for="phraseFilter">单词 / 短语形态</label>
-              <select id="phraseFilter">
-                <option value="ALL">全部（单词 + 短语）</option>
-                <option value="WORD_ONLY">仅单词（不含空格）</option>
-                <option value="PHRASE_ONLY">仅短语（含空格多词）</option>
-              </select>
+              <span class="field-label">单词 / 短语形态</span>
+              <div class="seg-control" id="phraseFilterGroup" role="group" aria-label="单词或短语">
+                <button type="button" data-phrase="ALL" aria-pressed="true">全部</button>
+                <button type="button" data-phrase="WORD_ONLY" aria-pressed="false">仅单词</button>
+                <button type="button" data-phrase="PHRASE_ONLY" aria-pressed="false">仅短语</button>
+              </div>
             </div>
 
             <div class="field">
-              <label for="symbolFilter">特殊符号与变音符 (- / ' / é)</label>
-              <select id="symbolFilter">
-                <option value="keep">保留原词（默认 · 含符号与重音）</option>
-                <option value="only">仅显示含符号词（含 - / ' / 空格 / 重音）</option>
-                <option value="exclude">过滤含符号词（仅纯英文字母）</option>
-                <option value="strip">剥离符号并转纯字母（自动去重）</option>
-              </select>
+              <span class="field-label">特殊符号 (- / ' / é)</span>
+              <div class="seg-control" id="symbolFilterGroup" role="group" aria-label="特殊符号">
+                <button type="button" data-symbol="keep" aria-pressed="true">保留</button>
+                <button type="button" data-symbol="only" aria-pressed="false">仅含符号</button>
+                <button type="button" data-symbol="exclude" aria-pressed="false">仅纯字母</button>
+              </div>
             </div>
 
             <div class="field">
-              <label for="spellingFilter">英美拼写与语法分层 (US / UK)</label>
-              <select id="spellingFilter">
-                <option value="ALL">全部词条（保留英美双拼）</option>
-                <option value="ONLY_US">偏好美式（过滤纯英式变体）</option>
-                <option value="ONLY_UK">偏好英式（过滤纯美式变体）</option>
-                <option value="US_UK">仅看全部英美差异词</option>
-                <option value="US_UK_SPELLING">↳ 仅纯拼写变体（同义可互换）</option>
-                <option value="US_UK_GRAMMAR">↳ 仅词性语法区分（n. / v.）</option>
-                <option value="US_UK_SEMANTIC">↳ 仅语义语境分化（特定义项）</option>
-                <option value="US_UK_STYLE">↳ 仅风格习惯变体</option>
-                <option value="NORMAL">排除所有英美差异词</option>
-              </select>
+              <span class="field-label">英美拼写与语法 (US / UK)</span>
+              <div class="pill-group" id="spellingFilterGroup" role="group" aria-label="英美拼写">
+                <button type="button" class="pill-btn spelling-pill active" data-spelling="ALL" aria-pressed="true">全部 <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn spelling-pill" data-spelling="ONLY_US" aria-pressed="false" title="过滤纯英式变体">偏好美式 <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn spelling-pill" data-spelling="ONLY_UK" aria-pressed="false" title="过滤纯美式变体">偏好英式 <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn spelling-pill" data-spelling="US_UK" aria-pressed="false" title="仅看全部英美拼写与语法差异词">仅看差异 <span class="cnt">—</span></button>
+              </div>
             </div>
           </div>
         </details>
@@ -719,7 +711,7 @@
     </div>
   </dialog>
 
-  <script type="module" src="./js/app.js?v=2.0.5"></script>
+  <script type="module" src="./js/app.js?v=2.0.6"></script>
 </body>
 
 </html>
