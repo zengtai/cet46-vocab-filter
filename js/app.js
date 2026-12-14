@@ -1751,11 +1751,12 @@ document.getElementById("mobileDownloadBtn").onclick = handleDownload;
 
 // ===== Share Link & Custom Schemes Manager (P2 SAV-02) =====
 document.getElementById("shareLinkBtn").onclick = async (e) => {
+  const btn = e.currentTarget;
   const qs = encodeShareParams(state.library.id, state.filter, state.sample, state.format, APP_VERSION);
   const shareUrl = `${window.location.origin}${window.location.pathname}?${qs}`;
   try {
     await navigator.clipboard.writeText(shareUrl);
-    flashButtonCopied(e.currentTarget, "已复制链接", 1800);
+    flashButtonCopied(btn, "已复制链接", 1800);
   } catch {
     window.prompt("请复制下方分享链接：", shareUrl);
   }
@@ -1974,10 +1975,11 @@ document.getElementById("feedbackCloseBtn").onclick = () => feedbackDialog.close
 feedbackDialog.addEventListener("click", (e) => { if (e.target === feedbackDialog) feedbackDialog.close(); });
 
 document.getElementById("fbCopyBtn").onclick = async (e) => {
+  const btn = e.currentTarget;
   const { title, body } = buildFeedbackPayload();
   try {
     await navigator.clipboard.writeText(`${title}\n\n${body}`);
-    flashButtonCopied(e.currentTarget, "已复制", 1800);
+    flashButtonCopied(btn, "已复制", 1800);
   } catch {
     showStatus("复制失败，请手动复制", "error");
   }
