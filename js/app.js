@@ -24,12 +24,12 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.2.5";
-import { initThemeSwitcher } from "./themes.js?v=2.2.5";
+} from "./core.js?v=2.2.6";
+import { initThemeSwitcher } from "./themes.js?v=2.2.6";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.1.0";
-const DATA_VERSION = "2.2.5";
+const DATA_VERSION = "2.2.6";
 const STORAGE_KEY = "evf_state_v2";
 const SCHEMES_KEY = "evf_schemes_v2";
 const SECTIONS_KEY = "evf_sections_v2";
@@ -602,6 +602,13 @@ function syncControlsFromState() {
     btn.setAttribute("aria-pressed", on ? "true" : "false");
   });
 
+  const irrSel = Array.isArray(state.filter.irregular) ? state.filter.irregular : [];
+  document.querySelectorAll("#irregularFilterGroup .irr-pill").forEach((btn) => {
+    const on = irrSel.includes(btn.dataset.irr);
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+
   document.getElementById("topicFilter").value = state.filter.topic;
   document.getElementById("minLen").value = state.filter.minLen;
   document.getElementById("maxLen").value = state.filter.maxLen;
@@ -619,6 +626,10 @@ function syncControlsFromState() {
   document.getElementById("sepSpaceBtn").setAttribute("aria-pressed", state.format.separator === "space" ? "true" : "false");
   document.getElementById("sepNewlineBtn").setAttribute("aria-pressed", state.format.separator === "newline" ? "true" : "false");
   document.getElementById("lowercaseToggle").checked = state.format.lowercase;
+  const irrFormVal = state.format.irregularForm || "base";
+  document.querySelectorAll("#irrFormControl button[data-irr-form]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", btn.dataset.irrForm === irrFormVal ? "true" : "false");
+  });
   const plainBar = document.getElementById("plainFormatBar");
   if (plainBar) plainBar.hidden = state.ui.previewMode !== "text";
   syncAllNotionSelects();
@@ -644,6 +655,7 @@ function updateSectionBadges() {
   if (state.filter.phrase !== "ALL") adv++;
   if (state.filter.symbol !== "keep") adv++;
   if (state.filter.spelling !== "ALL") adv++;
+  if (Array.isArray(state.filter.irregular) && state.filter.irregular.length) adv++;
 
   let pro = 0;
   if (state.filter.keyword.trim()) pro++;
@@ -709,7 +721,11 @@ function recomputeSampleAndFormat() {
 /** Format-only recompute: changing sort / lowercase / separator NEVER re-samples (QA-05) */
 function recomputeFormatOnly() {
   state.derived.ordered = orderAndFormatWords(state.derived.selected, state.format, state.sample.shuffleSeed);
-  state.derived.serialized = serializeWords(state.derived.ordered, state.format.separator);
+  state.derived.serialized = serializeWords(
+    state.derived.ordered,
+    state.format.separator,
+    state.format.irregularForm || "base"
+  );
 
   syncControlsFromState();
   renderKpis();
@@ -782,6 +798,17 @@ function updateOptionCounts(pool, compiledCache) {
     if (c) c.textContent = cnt.toLocaleString();
   });
 
+  // Irregular verb pattern pills
+  const irrBase = pool.filter((w) => matchWord(w, state.filter, "irregular", compiledCache));
+  const irrCounts = { AAA: 0, ABB: 0, ABA: 0, ABC: 0 };
+  irrBase.forEach((w) => {
+    if (w.is_irregular && irrCounts[w.irr_pattern] !== undefined) irrCounts[w.irr_pattern]++;
+  });
+  document.querySelectorAll("#irregularFilterGroup .irr-pill").forEach((btn) => {
+    const c = btn.querySelector(".cnt");
+    if (c) c.textContent = (irrCounts[btn.dataset.irr] ?? 0).toLocaleString();
+  });
+
   // Topic
   const topicBase = pool.filter((w) => matchWord(w, state.filter, "topic", compiledCache));
   const tCounts = {};
@@ -852,6 +879,12 @@ function renderExportControls() {
   document.getElementById("mobileDownloadBtn").disabled = !canExport;
   document.getElementById("shuffleBtn").disabled = !canExport;
 
+  const irrCtrl = document.getElementById("irrFormControl");
+  if (irrCtrl) {
+    const hasIrr = state.derived.ordered.some((w) => w.is_irregular);
+    irrCtrl.hidden = !hasIrr;
+  }
+
   const hintEl = document.getElementById("plainFormatHint");
   if (hintEl) {
     const phraseCnt = state.format.separator === "space"
@@ -900,8 +933,10 @@ function hasNonDefaultFilters() {
     f.letters.length || f.levels.length || f.pos.length || f.affixes.length ||
     f.freq !== "ALL" || f.topic !== "ALL" || f.minLen !== "" || f.maxLen !== "" ||
     f.headword !== "ALL" || f.phrase !== "ALL" || f.symbol !== "keep" ||
-    f.spelling !== "ALL" || f.keyword.trim() || state.sample.mode !== "all" ||
-    state.format.sort !== "default" || state.format.lowercase
+    f.spelling !== "ALL" || (Array.isArray(f.irregular) && f.irregular.length > 0) ||
+    f.keyword.trim() || state.sample.mode !== "all" ||
+    state.format.sort !== "default" || state.format.lowercase ||
+    (state.format.irregularForm && state.format.irregularForm !== "base")
   );
 }
 
@@ -952,6 +987,10 @@ function renderActiveFilters() {
   if (f.phrase !== "ALL") items.push({ label: `形态: ${f.phrase === "PHRASE_ONLY" ? "仅短语" : "仅单词"}`, clear: () => { f.phrase = "ALL"; onFilterChanged(); } });
   if (f.symbol !== "keep") items.push({ label: `符号: ${SYMBOL_CHIP_LABELS[f.symbol] || f.symbol}`, clear: () => { f.symbol = "keep"; onFilterChanged(); } });
   if (f.spelling !== "ALL") items.push({ label: `英美: ${SPELLING_CHIP_LABELS[f.spelling] || f.spelling}`, clear: () => { f.spelling = "ALL"; onFilterChanged(); } });
+  if (Array.isArray(f.irregular) && f.irregular.length) {
+    const irrLbl = f.irregular.length === 4 ? "全部不规则动词" : f.irregular.join(" / ");
+    items.push({ label: `不规则: ${irrLbl}`, clear: () => { f.irregular = []; onFilterChanged(); } });
+  }
   if (f.keyword.trim()) items.push({ label: `${f.regexMode ? "正则" : "关键词"}: ${f.keyword.trim()}`, clear: () => { f.keyword = ""; onFilterChanged(); } });
   if (f.affixes.length) {
     const affixSel = f.affixes.filter((p) => affixOnlyPatterns.has(p));
@@ -975,6 +1014,10 @@ function renderActiveFilters() {
   }
   if (state.format.sort !== "default") items.push({ label: `排序: ${SORT_CHIP_LABELS[state.format.sort] || state.format.sort}`, clear: () => { state.format.sort = "default"; recomputeFormatOnly(); } });
   if (state.format.lowercase) items.push({ label: "全部转小写", clear: () => { state.format.lowercase = false; recomputeFormatOnly(); } });
+  if (state.format.irregularForm && state.format.irregularForm !== "base") {
+    const lbl = state.format.irregularForm === "table" ? "三态对照" : "展开全形态";
+    items.push({ label: `不规则形态: ${lbl}`, clear: () => { state.format.irregularForm = "base"; recomputeFormatOnly(); } });
+  }
 
   const frag = document.createDocumentFragment();
   const lbl = document.createElement("span");
@@ -1281,6 +1324,14 @@ function appendMetaTags(parent, w) {
     t.title = [w.us_uk_pair, w.us_uk_note].filter(Boolean).join(" · ");
     t.textContent = isInspect && w.us_uk_pair ? `${w.us_uk_pair}${w.us_uk_note ? " · " + w.us_uk_note : ""}` : (w.us_uk_type === "grammar" ? "语法" : "英美");
     parent.appendChild(t);
+  }
+  if (w.is_irregular) {
+    const ir = document.createElement("span");
+    ir.className = "tag tag-irr";
+    const isInspectIrr = Array.isArray(state.filter.irregular) && state.filter.irregular.length > 0;
+    ir.title = `不规则动词 (${w.irr_pattern} 型)：${w.word} → ${w.irr_past} → ${w.irr_pp}`;
+    ir.textContent = isInspectIrr ? `${w.irr_pattern} · ${w.irr_past} / ${w.irr_pp}` : "不规则";
+    parent.appendChild(ir);
   }
   if (w.has_symbol) {
     const s = document.createElement("span");
@@ -1694,6 +1745,41 @@ document.getElementById("topicFilter").addEventListener("change", (e) => {
   });
 });
 
+document.querySelectorAll("#irregularFilterGroup .irr-pill").forEach((btn) => {
+  btn.onclick = () => {
+    const pat = btn.dataset.irr;
+    if (!Array.isArray(state.filter.irregular)) state.filter.irregular = [];
+    const idx = state.filter.irregular.indexOf(pat);
+    if (idx >= 0) state.filter.irregular.splice(idx, 1);
+    else state.filter.irregular.push(pat);
+    markPresetCustomized();
+    onFilterChanged();
+  };
+});
+
+document.getElementById("selectAllIrrBtn").onclick = () => {
+  state.filter.irregular = ["AAA", "ABB", "ABA", "ABC"];
+  markPresetCustomized();
+  onFilterChanged();
+};
+
+document.getElementById("clearIrrBtn").onclick = () => {
+  state.filter.irregular = [];
+  markPresetCustomized();
+  onFilterChanged();
+};
+
+document.querySelectorAll("#irrFormControl button[data-irr-form]").forEach((btn) => {
+  btn.onclick = () => {
+    const nextForm = btn.dataset.irrForm;
+    state.format.irregularForm = nextForm;
+    if (nextForm === "table" && state.format.separator === "space") {
+      state.format.separator = "newline";
+    }
+    recomputeFormatOnly();
+  };
+});
+
 ["minLen", "maxLen"].forEach((id) => {
   document.getElementById(id).addEventListener("input", (e) => {
     state.filter[id] = e.target.value.trim();
@@ -2011,13 +2097,14 @@ const FREQ_CSV_LABELS = { core: "核心高频", common: "日常常用", medium: 
 function handleDownloadCsv() {
   if (!state.derived.valid || !state.derived.ordered.length) return;
   const words = state.derived.ordered;
-  const header = ["序号", "词条", "词性", "长度", "级别", "日常频次", "Zipf", "短语", "特殊符号", "英美标注"];
+  const header = ["序号", "词条", "词性", "长度", "级别", "日常频次", "Zipf", "短语", "特殊符号", "英美标注", "不规则变形", "变形规律"];
   const lines = [header.map(csvCell).join(",")];
   words.forEach((w, idx) => {
     const wordText = state.format.lowercase ? w.word.toLowerCase() : w.word;
     const usUkNote = w.is_us_uk
       ? ([w.us_uk_pair, w.us_uk_note].filter(Boolean).join(" · ") || (w.us_uk_type === "grammar" ? "语法差异" : "英美拼写"))
       : "";
+    const irrForms = w.is_irregular ? `${w.irr_past} / ${w.irr_pp}` : "";
     lines.push([
       idx + 1,
       wordText,
@@ -2029,6 +2116,8 @@ function handleDownloadCsv() {
       w.is_phrase ? "是" : "",
       w.has_symbol ? "是" : "",
       usUkNote,
+      irrForms,
+      w.is_irregular ? w.irr_pattern : "",
     ].map(csvCell).join(","));
   });
   const filename = buildExportFilename("csv");

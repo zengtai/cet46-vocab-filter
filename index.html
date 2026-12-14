@@ -81,7 +81,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.2.5" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.2.6" />
 </head>
 
 <body data-mobile-view="filters">
@@ -277,6 +277,22 @@
                 <button type="button" class="pill-btn spelling-pill" data-spelling="ONLY_US" aria-pressed="false" title="过滤纯英式变体">偏好美式 <span class="cnt">—</span></button>
                 <button type="button" class="pill-btn spelling-pill" data-spelling="ONLY_UK" aria-pressed="false" title="过滤纯美式变体">偏好英式 <span class="cnt">—</span></button>
                 <button type="button" class="pill-btn spelling-pill" data-spelling="US_UK" aria-pressed="false" title="仅看全部英美拼写与语法差异词">仅看差异 <span class="cnt">—</span></button>
+              </div>
+            </div>
+
+            <div class="field" id="irregularField">
+              <div class="field-head">
+                <span class="field-label">不规则动词（可多选）</span>
+                <div class="inline-links">
+                  <button type="button" class="link-accent-dashed" id="selectAllIrrBtn" title="一键选中全部 4 类不规则动词">全选</button>
+                  <button type="button" class="link-danger-dashed" id="clearIrrBtn">清空</button>
+                </div>
+              </div>
+              <div class="pill-group" id="irregularFilterGroup" role="group" aria-label="不规则动词规律分型多选">
+                <button type="button" class="pill-btn irr-pill" data-irr="AAA" aria-pressed="false" title="AAA 型：三形相同（如 cut - cut - cut）">AAA 三同 <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn irr-pill" data-irr="ABB" aria-pressed="false" title="ABB 型：过去式与过去分词相同（如 buy - bought - bought）">ABB 后同 <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn irr-pill" data-irr="ABA" aria-pressed="false" title="ABA 型：原形与过去分词相同（如 come - came - come）">ABA 首尾 <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn irr-pill" data-irr="ABC" aria-pressed="false" title="ABC 型：三形各异（如 write - wrote - written）">ABC 各异 <span class="cnt">—</span></button>
               </div>
             </div>
           </div>
@@ -530,6 +546,14 @@
                 <input type="checkbox" id="lowercaseToggle" />
                 <span>全部转小写</span>
               </label>
+              <span class="inline-ctrl" id="irrFormControl" hidden>
+                <span class="field-label">不规则形态</span>
+                <div class="mode-toggle" role="group" aria-label="不规则动词导出形态">
+                  <button type="button" data-irr-form="base" aria-pressed="true" title="仅导出动词原形">仅原形</button>
+                  <button type="button" data-irr-form="table" aria-pressed="false" title="导出三态对照，如 write - wrote - written">三态对照</button>
+                  <button type="button" data-irr-form="expand" aria-pressed="false" title="展开全部变形为独立词条（适合打字练习）">展开全形态</button>
+                </div>
+              </span>
             </div>
             <span class="plain-format-hint" id="plainFormatHint">与「复制词表」及「下载 .txt」内容完全一致</span>
           </div>
@@ -761,7 +785,7 @@
     </div>
   </aside>
 
-  <script type="module" src="./js/app.js?v=2.2.5"></script>
+  <script type="module" src="./js/app.js?v=2.2.6"></script>
 </body>
 
 </html>

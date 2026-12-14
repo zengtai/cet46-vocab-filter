@@ -139,6 +139,7 @@ export function createDefaultFilter() {
     phrase: "ALL",      // ALL | WORD_ONLY | PHRASE_ONLY
     symbol: "keep",     // keep | only | exclude | strip
     spelling: "ALL",    // ALL | ONLY_US | ONLY_UK | US_UK | US_UK_SPELLING | US_UK_GRAMMAR | US_UK_SEMANTIC | US_UK_STYLE | NORMAL
+    irregular: [],      // string[] subset of ["AAA", "ABB", "ABA", "ABC"]
     keyword: "",        // string
     regexMode: false,   // boolean: false = literal match, true = RegExp
     affixes: [],        // string[] patterns from AFFIX_GROUPS
@@ -157,9 +158,10 @@ export function createDefaultSample() {
 
 export function createDefaultFormat() {
   return {
-    sort: "default",    // default | freq_desc | freq_asc | len_asc | len_desc
+    sort: "default",        // default | freq_desc | freq_asc | len_asc | len_desc
     lowercase: false,
-    separator: "space", // space | newline
+    separator: "space",     // space | newline
+    irregularForm: "base",  // base | table | expand
   };
 }
 
@@ -183,6 +185,10 @@ export function normalizeWordRecord(item, idx = 0) {
     us_uk_region: item.us_uk_region || "",
     us_uk_pair: item.us_uk_pair || "",
     us_uk_note: item.us_uk_note || "",
+    is_irregular: Boolean(item.is_irregular),
+    irr_past: item.irr_past || "",
+    irr_pp: item.irr_pp || "",
+    irr_pattern: item.irr_pattern || "",
     zipf: typeof item.zipf === "number" ? item.zipf : null,
     freq_tier: item.freq_tier || "",
     first: (item.first || word.charAt(0) || "").toUpperCase(),
@@ -318,6 +324,9 @@ export function matchWord(item, filter, ignoreKey = "", compiledCache = null) {
     if (filter.phrase === "PHRASE_ONLY" && !item.is_phrase) return false;
   }
   if (ignoreKey !== "spelling" && !matchesSpellingRule(item, filter.spelling)) return false;
+  if (ignoreKey !== "irregular" && Array.isArray(filter.irregular) && filter.irregular.length > 0) {
+    if (!item.is_irregular || !filter.irregular.includes(item.irr_pattern)) return false;
+  }
   if (ignoreKey !== "freq" && !matchesFreqRule(item, filter.freq)) return false;
   if (ignoreKey !== "pos" && filter.pos.length > 0 && !item.pos.some((p) => filter.pos.includes(p))) return false;
   if (ignoreKey !== "topic" && filter.topic !== "ALL" && !item.topics.includes(filter.topic)) return false;
@@ -446,9 +455,38 @@ export function orderAndFormatWords(selectedItems, format, shuffleSeed = 0) {
   return list;
 }
 
+function splitIrrVariants(str) {
+  if (!str || str === "—") return [];
+  return str.split("/").map((s) => s.trim()).filter((s) => s && s !== "—");
+}
+
 /** Single serialization function for plain-text preview, copy, and TXT download (EXP-04) */
-export function serializeWords(orderedItems, separator) {
+export function serializeWords(orderedItems, separator, irregularForm = "base") {
   const sep = separator === "newline" ? "\n" : " ";
+  if (irregularForm === "table") {
+    return orderedItems.map((w) => {
+      if (!w.is_irregular) return w.word;
+      return `${w.word} - ${w.irr_past} - ${w.irr_pp}`;
+    }).join(sep);
+  }
+  if (irregularForm === "expand") {
+    const out = [];
+    for (const w of orderedItems) {
+      if (!w.is_irregular) {
+        out.push(w.word);
+        continue;
+      }
+      const seen = new Set();
+      [w.word, ...splitIrrVariants(w.irr_past), ...splitIrrVariants(w.irr_pp)].forEach((f) => {
+        const key = f.toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          out.push(f);
+        }
+      });
+    }
+    return out.join(sep);
+  }
   return orderedItems.map((w) => w.word).join(sep);
 }
 
@@ -456,7 +494,14 @@ export function serializeWords(orderedItems, separator) {
  * When switching decks, keep compatible filters and prune invalid ones (FLT-01).
  */
 export function migrateFiltersForDeck(filter, deckMeta, records) {
-  const next = { ...filter, letters: [...filter.letters], levels: [...filter.levels], pos: [...filter.pos], affixes: [...filter.affixes] };
+  const next = {
+    ...filter,
+    letters: [...filter.letters],
+    levels: [...filter.levels],
+    pos: [...filter.pos],
+    affixes: [...filter.affixes],
+    irregular: Array.isArray(filter.irregular) ? [...filter.irregular] : [],
+  };
   const removed = [];
 
   const validLevels = new Set((deckMeta?.levels || []).map((l) => l.value));
@@ -510,6 +555,7 @@ export function encodeShareParams(deckId, filter, sample, format, deckVersion = 
   if (filter.phrase !== "ALL") p.set("phrase", filter.phrase);
   if (filter.symbol !== "keep") p.set("sym", filter.symbol);
   if (filter.spelling !== "ALL") p.set("sp", filter.spelling);
+  if (Array.isArray(filter.irregular) && filter.irregular.length) p.set("irr", filter.irregular.join(","));
   if (filter.keyword) p.set("kw", filter.keyword);
   if (filter.regexMode) p.set("rx", "1");
   if (filter.affixes.length) p.set("affix", filter.affixes.join(";;"));
@@ -524,6 +570,7 @@ export function encodeShareParams(deckId, filter, sample, format, deckVersion = 
   if (format.sort !== "default") p.set("sort", format.sort);
   if (format.lowercase) p.set("lc", "1");
   if (format.separator !== "space") p.set("sep", format.separator);
+  if (format.irregularForm && format.irregularForm !== "base") p.set("irrf", format.irregularForm);
 
   return p.toString();
 }
@@ -531,11 +578,13 @@ export function encodeShareParams(deckId, filter, sample, format, deckVersion = 
 const VALID_FREQ = new Set(["ALL", "PRACTICAL", "core", "common", "medium", "rare"]);
 const VALID_SYM = new Set(["keep", "only", "exclude", "strip"]);
 const VALID_SP = new Set(["ALL", "ONLY_US", "ONLY_UK", "US_UK", "US_UK_SPELLING", "US_UK_GRAMMAR", "US_UK_SEMANTIC", "US_UK_STYLE", "NORMAL"]);
+const VALID_IRR = new Set(["AAA", "ABB", "ABA", "ABC"]);
+const VALID_IRRF = new Set(["base", "table", "expand"]);
 const VALID_PHRASE = new Set(["ALL", "WORD_ONLY", "PHRASE_ONLY"]);
 const VALID_MODE = new Set(["all", "batch", "sample"]);
 const VALID_SORT = new Set(["default", "freq_desc", "freq_asc", "len_asc", "len_desc"]);
 const VALID_POS = new Set(["n.", "v.", "adj.", "adv.", "other"]);
-const KNOWN_PARAMS = new Set(["v", "deck", "dv", "letters", "levels", "pos", "freq", "topic", "min", "max", "hw", "phrase", "sym", "sp", "kw", "rx", "affix", "mode", "count", "grp", "seed", "sort", "lc", "sep"]);
+const KNOWN_PARAMS = new Set(["v", "deck", "dv", "letters", "levels", "pos", "freq", "topic", "min", "max", "hw", "phrase", "sym", "sp", "irr", "kw", "rx", "affix", "mode", "count", "grp", "seed", "sort", "lc", "sep", "irrf"]);
 
 /** Decode & strictly validate URL query params (SAV-02 / QA-09) */
 export function decodeShareParams(searchStr) {
@@ -553,7 +602,7 @@ export function decodeShareParams(searchStr) {
   const sample = createDefaultSample();
   const format = createDefaultFormat();
 
-  const checkAny = ["letters", "levels", "pos", "freq", "topic", "min", "max", "hw", "phrase", "sym", "sp", "kw", "rx", "affix", "mode", "sort", "lc", "sep"];
+  const checkAny = ["letters", "levels", "pos", "freq", "topic", "min", "max", "hw", "phrase", "sym", "sp", "irr", "kw", "rx", "affix", "mode", "sort", "lc", "sep", "irrf"];
   if (checkAny.some((k) => p.has(k))) hasConfig = true;
 
   if (p.has("letters")) {
@@ -585,6 +634,9 @@ export function decodeShareParams(searchStr) {
   if (p.has("phrase") && VALID_PHRASE.has(p.get("phrase"))) filter.phrase = p.get("phrase");
   if (p.has("sym") && VALID_SYM.has(p.get("sym"))) filter.symbol = p.get("sym");
   if (p.has("sp") && VALID_SP.has(p.get("sp"))) filter.spelling = p.get("sp");
+  if (p.has("irr")) {
+    filter.irregular = p.get("irr").split(",").map((s) => s.trim().toUpperCase()).filter((s) => VALID_IRR.has(s));
+  }
   if (p.has("kw")) filter.keyword = p.get("kw").slice(0, MAX_REGEX_LENGTH);
   if (p.get("rx") === "1") filter.regexMode = true;
   if (p.has("affix")) {
@@ -608,6 +660,7 @@ export function decodeShareParams(searchStr) {
   if (p.has("sort") && VALID_SORT.has(p.get("sort"))) format.sort = p.get("sort");
   if (p.get("lc") === "1") format.lowercase = true;
   if (p.get("sep") === "newline" || p.get("sep") === "space") format.separator = p.get("sep");
+  if (p.has("irrf") && VALID_IRRF.has(p.get("irrf"))) format.irregularForm = p.get("irrf");
 
   return { deck, deckVersion, hasConfig, filter, sample, format, warnings };
 }

@@ -23,6 +23,8 @@ from nltk.corpus import wordnet as wn
 from nltk.stem import WordNetLemmatizer
 from wordfreq import word_frequency, zipf_frequency
 
+from pipeline.irregular_verbs import assign_irregular_verbs
+
 for _pkg in ("wordnet", "omw-1.4"):
     try:
         wn.synsets("test")
@@ -398,6 +400,8 @@ def enrich_records(
 
     # 计算 wordfreq 词元聚合 Zipf 日常使用频次
     assign_zipf_tiers(enriched_map.values())
+    # 标注英语不规则动词及其过去式/过去分词/规律分型
+    assign_irregular_verbs(enriched_map.values())
 
     return list(enriched_map.values())
 
