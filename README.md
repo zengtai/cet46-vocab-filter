@@ -38,6 +38,7 @@
 | **大学英语四、六级 (CET-4 / CET-6)** | `?deck=cet46` | **8,006** | `CET-4` (6,290) + `CET-6 增量` (1,716)，支持仅看主词头 |
 | **Oxford 3000 & 5000 (英式 BrE)** | `?deck=oxford5000_uk` | **4,952** | `A1` (899) / `A2` (793) / `B1` (690) / `B2` (1,296) / `C1` (1,274)，支持一键切仅 Oxford 3000 (2,980 词) |
 | **American Oxford 3000 & 5000 (美式 AmE)** | `?deck=oxford5000_us` | **4,952** | `A1` (898) / `A2` (793) / `B1` (691) / `B2` (1,296) / `C1` (1,274)，支持一键切仅 American Oxford 3000 (2,979 词) |
+| **CEFR-J Wordlist Ver1.6 (A1–B2)** | `?deck=cefr_j` | **7,025** | `A1` (1,080) / `A2` (1,270) / `B1` (2,178) / `B2` (2,497)，源自 `ALL_sep` 表并保留官方词性 |
 
 ---
 
@@ -50,10 +51,12 @@ english-vocab-filter/
 │   ├── manifest.json           # 词库插件注册清单（新增词库只需注册此处，零改前端）
 │   ├── cet46.json              # CET-4/6 增强词库（8,006 词）
 │   ├── oxford5000_uk.json      # Oxford 3000 & 5000 英式版（4,952 词）
-│   └── oxford5000_us.json      # American Oxford 3000 & 5000 美式版（4,952 词）
+│   ├── oxford5000_us.json      # American Oxford 3000 & 5000 美式版（4,952 词）
+│   └── cefr_j.json             # CEFR-J Wordlist Ver1.6（7,025 词）
 ├── pipeline/
 │   ├── enricher.py             # 词库无关的通用增强引擎（WordNet 词性/场景、wordfreq 词频、英美分层）
 │   ├── build_oxford.py         # Oxford 3000/5000 源 PDF 专用解析管线
+│   ├── build_cefrj.py          # CEFR-J Ver1.6 源 Excel 专用解析管线
 │   └── build_from_list.py      # 通用新词库一键构建脚本（支持 CSV / TSV / TXT）
 ├── build_cet46_pipeline.py     # CET-4/6 源 PDF 专用解析管线
 ├── data/                       # 辅助导出产物（一行一词 txt / full json / csv）

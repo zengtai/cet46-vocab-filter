@@ -9,5 +9,7 @@ __pycache__/
 .DS_Store
 *:Zone.Identifier
 
-# Source PDFs (copyrighted / large)
+# Source PDFs & Excel workbooks (copyrighted / large)
 *.pdf
+*.xlsx
+*.xls

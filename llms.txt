@@ -12,6 +12,7 @@
 1. **CET-4 / CET-6 (`?deck=cet46`)**: **8,006 words** (`CET-4`: 6,290 + `CET-6` incremental: 1,716; expanded from 5,377 syllabus headword rows with full typo/glued-phrase audit).
 2. **Oxford 3000 & 5000 — British English (`?deck=oxford5000_uk`)**: **4,952 words** (`A1`: 899, `A2`: 793, `B1`: 690, `B2`: 1,296, `C1`: 1,274; Oxford 3000 core: 2,980 + Oxford 5000 extra: 1,972).
 3. **American Oxford 3000 & 5000 — American English (`?deck=oxford5000_us`)**: **4,952 words** (`A1`: 898, `A2`: 793, `B1`: 691, `B2`: 1,296, `C1`: 1,274; American Oxford 3000 core: 2,979 + 5000 extra: 1,973).
+4. **CEFR-J Wordlist Ver1.6 (`?deck=cefr_j`)**: **7,025 words/phrases** (`A1`: 1,080, `A2`: 1,270, `B1`: 2,178, `B2`: 2,497; parsed from `ALL_sep` sheet with official CEFR-J POS preserved).
 
 ## Key Features
 

@@ -31,7 +31,7 @@ for _pkg in ("wordnet", "omw-1.4"):
 lemmatizer = WordNetLemmatizer()
 
 VALID_WORD_RE = re.compile(r"^[a-zA-Z\u00C0-\u017F]+(?:[-' ][a-zA-Z\u00C0-\u017F]+)*$")
-VOWEL_WHITELIST = {"bbq", "tv", "cd", "dvd", "id", "pc", "uk", "us", "un", "vip", "dj", "iq", "eq", "mr", "ms", "dr"}
+VOWEL_WHITELIST = {"bbq", "tv", "cd", "dvd", "id", "pc", "uk", "us", "un", "vip", "dj", "iq", "eq", "mr", "mrs", "ms", "dr", "cv", "ph", "pm"}
 
 POS_MAP = {
     wn.NOUN: "n.",
