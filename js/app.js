@@ -24,7 +24,7 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.1.0";
+} from "./core.js?v=2.1.1";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.1.0";
@@ -1054,6 +1054,25 @@ function syncPreviewStageMetrics() {
   return stageH;
 }
 
+function getGridLayoutMetrics(stageH) {
+  const fontScale = parseFloat(state.ui.fontScale) || 1;
+  const isMobile = window.innerWidth < 960;
+  const cardH = Math.ceil((window.innerHeight <= 780 ? 38 : 42) * fontScale);
+  const gap = 10;
+  const padTop = 14;
+  if (isMobile) {
+    return { cols: 2, rows: 15, cardH, pageSize: 30 };
+  }
+  const container = document.getElementById("previewContent");
+  const containerW = (container && container.clientWidth) ? container.clientWidth : 860;
+  const minCardW = Math.round(235 * fontScale);
+  const cols = Math.max(2, Math.floor((containerW + gap) / (minCardW + gap)));
+  const pagerReserve = 40;
+  const effectiveH = Math.max(180, (stageH || lastComputedStageH) - pagerReserve);
+  const rows = Math.max(2, Math.floor((effectiveH - padTop + gap) / (cardH + gap)));
+  return { cols, rows, cardH, pageSize: cols * rows };
+}
+
 function getPreviewPageSize(mode, stageH) {
   if (window.innerWidth < 960) return mode === "list" ? 15 : 30;
   const fontScale = parseFloat(state.ui.fontScale) || 1;
@@ -1067,13 +1086,7 @@ function getPreviewPageSize(mode, stageH) {
     return Math.max(4, Math.floor((effectiveH - theadH - 2) / rowH));
   }
 
-  const container = document.getElementById("previewContent");
-  const containerW = (container && container.clientWidth) ? container.clientWidth : 860;
-  const avgChipW = 165 * fontScale;
-  const cols = Math.max(2, Math.floor((containerW + 10) / avgChipW));
-  const rowH = Math.ceil(48 * fontScale);
-  const rows = Math.max(3, Math.floor((effectiveH - 18) / rowH));
-  return Math.max(12, cols * rows);
+  return getGridLayoutMetrics(stageH).pageSize;
 }
 
 function renderPreview() {
@@ -1150,6 +1163,9 @@ function renderPreview() {
     wrap.className = "word-list-wrap";
     const table = document.createElement("table");
     table.className = "word-table";
+    const colgroup = document.createElement("colgroup");
+    colgroup.innerHTML = '<col style="width:58px"><col style="width:30%"><col style="width:18%"><col style="width:76px"><col style="width:94px"><col>';
+    table.appendChild(colgroup);
     const thead = document.createElement("thead");
     const lenSort = state.format.sort === "len_asc" ? "↑" : (state.format.sort === "len_desc" ? "↓" : "↕");
     const lenActive = state.format.sort === "len_asc" || state.format.sort === "len_desc" ? " is-active" : "";
@@ -1204,31 +1220,40 @@ function renderPreview() {
     return;
   }
 
-  // Grid View
+  // Grid View (fixed rows & columns matching stageH so vertical overflow never happens)
+  const gridMetrics = getGridLayoutMetrics(stageH);
   const grid = document.createElement("div");
   grid.className = "word-grid";
+  grid.style.setProperty("--grid-card-h", `${gridMetrics.cardH}px`);
+  if (window.innerWidth >= 960) {
+    grid.style.gridTemplateColumns = `repeat(${gridMetrics.cols}, minmax(0, 1fr))`;
+  }
   pageItems.forEach((w) => {
     const chip = document.createElement("div");
     chip.className = "word-chip";
     chip.dataset.copyWord = w.word;
-    chip.title = "点击复制该词条";
+    chip.title = `${w.word}（点击复制）`;
     const wt = document.createElement("span");
     wt.className = "word-text";
     wt.textContent = w.word;
     chip.appendChild(wt);
 
+    const tagsWrap = document.createElement("span");
+    tagsWrap.className = "word-chip-tags";
+
     const posTag = document.createElement("span");
     posTag.className = "tag tag-pos";
     posTag.textContent = w.pos.join("/");
-    chip.appendChild(posTag);
+    tagsWrap.appendChild(posTag);
 
-    appendMetaTags(chip, w);
+    appendMetaTags(tagsWrap, w);
 
     const lvlTag = document.createElement("span");
     lvlTag.className = "tag tag-lvl";
     lvlTag.textContent = w.level;
-    chip.appendChild(lvlTag);
+    tagsWrap.appendChild(lvlTag);
 
+    chip.appendChild(tagsWrap);
     grid.appendChild(chip);
   });
   container.replaceChildren(grid);

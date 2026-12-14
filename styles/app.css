@@ -1398,6 +1398,7 @@ details:not([open]) > summary .chevron {
 
 .word-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 0.875rem;
 }
@@ -1410,11 +1411,18 @@ details:not([open]) > summary .chevron {
   border-bottom: 1px solid var(--border);
 }
 
+.word-table td:nth-child(3) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .cell-tags {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 4px;
+  overflow: hidden;
 }
 
 .word-table th {
@@ -1468,6 +1476,9 @@ details:not([open]) > summary .chevron {
   font-size: 0.9375rem;
   font-weight: 700;
   font-family: var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
   transition: color 0.12s ease;
 }
@@ -1480,23 +1491,27 @@ details:not([open]) > summary .chevron {
   color: var(--success-text);
 }
 
-/* Grid View */
+/* Grid View (Strict Uniform Multi-Column Notion Cards · Guaranteed Zero Overflow) */
 .word-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 10px;
-  padding-top: 16px;
+  padding-top: 14px;
 }
 
 .word-chip {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 5px;
-  padding: 7px 11px;
+  padding: 0 11px;
+  height: var(--grid-card-h, 42px);
   font-size: 0.875rem;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
   cursor: pointer;
   transition: border-color 0.12s ease, background-color 0.12s ease;
 }
@@ -1514,6 +1529,17 @@ details:not([open]) > summary .chevron {
 .word-chip .word-text {
   font-weight: 700;
   font-family: var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.word-chip-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
 }
 
 /* Notion Borderless Pastel Property Tags */
