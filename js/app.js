@@ -24,8 +24,8 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.3.17";
-import { initThemeSwitcher } from "./themes.js?v=2.3.19";
+} from "./core.js?v=2.3.23";
+import { initThemeSwitcher } from "./themes.js?v=2.3.23";
 import {
   applyStaticI18n,
   getDefaultDeckId,
@@ -39,7 +39,7 @@ import {
   tAffixLabel,
   tDeckMeta,
   tTopic,
-} from "./i18n.js?v=2.3.22";
+} from "./i18n.js?v=2.3.23";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.3.2";
@@ -2443,9 +2443,9 @@ document.getElementById("shareLinkBtn").onclick = async (e) => {
   const shareUrl = `${window.location.origin}${window.location.pathname}?${qs}`;
   try {
     await navigator.clipboard.writeText(shareUrl);
-    flashButtonCopied(btn, "已复制链接", 1800);
+    flashButtonCopied(btn, isEn() ? "Link Copied" : "已复制链接", 1800);
   } catch {
-    window.prompt("请复制下方分享链接：", shareUrl);
+    window.prompt(isEn() ? "Copy shareable link:" : "请复制下方分享链接：", shareUrl);
   }
 };
 
@@ -2467,11 +2467,12 @@ let confirmingDeleteIdx = -1;
 const TRASH_SVG = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>';
 
 function renderSavedSchemes() {
+  const en = isEn();
   const box = document.getElementById("savedSchemesList");
   const list = loadSavedSchemes();
   if (!list.length) {
     confirmingDeleteIdx = -1;
-    box.innerHTML = '<div class="kpi-sub">暂无已保存方案，可在上方输入名称保存当前配置。</div>';
+    box.innerHTML = `<div class="kpi-sub">${en ? "No saved schemes yet. Name and save your current setup above." : "暂无已保存方案，可在上方输入名称保存当前配置。"}</div>`;
     return;
   }
   const frag = document.createDocumentFragment();
@@ -2483,7 +2484,9 @@ function renderSavedSchemes() {
     const title = document.createElement("strong");
     title.textContent = sc.name;
     const sub = document.createElement("span");
-    sub.textContent = `词库: ${sc.deckId || "当前"} · 保存于 ${sc.savedAt || ""}`;
+    sub.textContent = en
+      ? `Deck: ${sc.deckId || "current"} · Saved ${sc.savedAt || ""}`
+      : `词库: ${sc.deckId || "当前"} · 保存于 ${sc.savedAt || ""}`;
     meta.append(title, sub);
 
     const actions = document.createElement("div");
@@ -2493,7 +2496,7 @@ function renderSavedSchemes() {
       const confirmBtn = document.createElement("button");
       confirmBtn.type = "button";
       confirmBtn.className = "btn btn-sm btn-danger-solid";
-      confirmBtn.textContent = "确认删除";
+      confirmBtn.textContent = en ? "Confirm" : "确认删除";
       confirmBtn.onclick = () => {
         const next = loadSavedSchemes().filter((_, i) => i !== idx);
         confirmingDeleteIdx = -1;
@@ -2504,7 +2507,7 @@ function renderSavedSchemes() {
       const cancelBtn = document.createElement("button");
       cancelBtn.type = "button";
       cancelBtn.className = "btn btn-sm";
-      cancelBtn.textContent = "取消";
+      cancelBtn.textContent = en ? "Cancel" : "取消";
       cancelBtn.onclick = () => {
         confirmingDeleteIdx = -1;
         renderSavedSchemes();
@@ -2514,7 +2517,7 @@ function renderSavedSchemes() {
       const applyBtn = document.createElement("button");
       applyBtn.type = "button";
       applyBtn.className = "btn btn-sm";
-      applyBtn.textContent = "加载";
+      applyBtn.textContent = en ? "Load" : "加载";
       applyBtn.onclick = async () => {
         confirmingDeleteIdx = -1;
         state.filter = { ...createDefaultFilter(), ...(sc.filter || {}) };
@@ -2526,13 +2529,13 @@ function renderSavedSchemes() {
         } else {
           recomputeFilter();
         }
-        showStatus(`已加载方案「${sc.name}」`, "success", { autoHideMs: 2500 });
+        showStatus(en ? `Loaded scheme "${sc.name}"` : `已加载方案「${sc.name}」`, "success", { autoHideMs: 2500 });
       };
 
       const delBtn = document.createElement("button");
       delBtn.type = "button";
       delBtn.className = "btn-danger-borderless";
-      delBtn.innerHTML = `${TRASH_SVG}<span>删除</span>`;
+      delBtn.innerHTML = `${TRASH_SVG}<span>${en ? "Delete" : "删除"}</span>`;
       delBtn.onclick = () => {
         confirmingDeleteIdx = idx;
         renderSavedSchemes();

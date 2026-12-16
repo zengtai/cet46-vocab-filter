@@ -1866,6 +1866,12 @@ details:not([open]) > summary .chevron {
   font-weight: 600;
   color: var(--accent);
   margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+.ext-card-head span:first-of-type {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ext-card-head .icon {
