@@ -2648,23 +2648,41 @@ helpDialog.addEventListener("click", (e) => { if (e.target === helpDialog) helpD
 
 const feedbackDialog = document.getElementById("feedbackDialog");
 function buildFeedbackPayload() {
-  const cat = document.getElementById("fbCategory").value;
+  const en = isEn();
+  const catSel = document.getElementById("fbCategory");
+  const cat = en ? (catSel.options[catSel.selectedIndex]?.textContent || catSel.value) : catSel.value;
   const word = document.getElementById("fbWord").value.trim();
   const detail = document.getElementById("fbDetail").value.trim();
-  const title = `[${cat}] ${word ? word + " - " : ""}${(detail || "问题反馈").slice(0, 40)}`;
-  const ctx = [
-    `- 版本：${APP_VERSION}（词库：${state.library.meta?.name || "自定义"} / N=${state.derived.pool.length}）`,
-    `- 级别 / 词性：${state.filter.levels.join(",") || "ALL"} / ${state.filter.pos.join(",") || "ALL"}`,
-    `- 频次 / 主题：${state.filter.freq} / ${state.filter.topic}`,
-    `- 形态 / 符号 / 英美：${state.filter.phrase} / ${state.filter.symbol} / ${state.filter.spelling}`,
-    `- 命中 M / 导出 E：${state.derived.matched.length} / ${state.derived.ordered.length}`,
-  ].join("\n");
-  const body = [
-    `### 反馈类型\n${cat}`,
-    word ? `### 相关单词\n\`${word}\`` : "",
-    `### 详细说明\n${detail || "（请补充具体描述）"}`,
-    `### 自动附带的筛选上下文\n${ctx}`,
-  ].filter(Boolean).join("\n\n");
+  const deckName = tDeckMeta(state.library.meta)?.name || (en ? "Custom" : "自定义");
+  const title = `[${cat}] ${word ? word + " - " : ""}${(detail || (en ? "Feedback" : "问题反馈")).slice(0, 40)}`;
+  const ctx = en
+    ? [
+        `- Version: ${APP_VERSION} (Deck: ${deckName} / N=${state.derived.pool.length})`,
+        `- Level / POS: ${state.filter.levels.join(",") || "ALL"} / ${state.filter.pos.join(",") || "ALL"}`,
+        `- Freq / Topic: ${state.filter.freq} / ${state.filter.topic}`,
+        `- Form / Symbol / US-UK: ${state.filter.phrase} / ${state.filter.symbol} / ${state.filter.spelling}`,
+        `- Matched M / Exported E: ${state.derived.matched.length} / ${state.derived.ordered.length}`,
+      ].join("\n")
+    : [
+        `- 版本：${APP_VERSION}（词库：${deckName} / N=${state.derived.pool.length}）`,
+        `- 级别 / 词性：${state.filter.levels.join(",") || "ALL"} / ${state.filter.pos.join(",") || "ALL"}`,
+        `- 频次 / 主题：${state.filter.freq} / ${state.filter.topic}`,
+        `- 形态 / 符号 / 英美：${state.filter.phrase} / ${state.filter.symbol} / ${state.filter.spelling}`,
+        `- 命中 M / 导出 E：${state.derived.matched.length} / ${state.derived.ordered.length}`,
+      ].join("\n");
+  const body = en
+    ? [
+        `### Category\n${cat}`,
+        word ? `### Related Word\n\`${word}\`` : "",
+        `### Details\n${detail || "(Please add details)"}`,
+        `### Filter Context\n${ctx}`,
+      ].filter(Boolean).join("\n\n")
+    : [
+        `### 反馈类型\n${cat}`,
+        word ? `### 相关单词\n\`${word}\`` : "",
+        `### 详细说明\n${detail || "（请补充具体描述）"}`,
+        `### 自动附带的筛选上下文\n${ctx}`,
+      ].filter(Boolean).join("\n\n");
   return { title, body, ctx };
 }
 
