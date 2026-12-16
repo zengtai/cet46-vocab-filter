@@ -80,7 +80,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.3.13" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.3.14" />
 </head>
 
 <body data-mobile-view="filters">
@@ -88,29 +88,33 @@
   <header class="mobile-header">
     <div class="mobile-brand">
       <svg class="icon icon-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      <span class="mobile-brand-title">英语词库筛选器</span>
+      <span class="mobile-brand-title" data-i18n="mobileBrandTitle">英语词库筛选器</span>
       <span class="tag tag-lvl" id="mobileDeckTag">CET-4/6</span>
     </div>
     <div class="mobile-header-actions">
+      <button type="button" class="btn-util" id="mobileLangToggleBtn" data-i18n-title="langToggleTitle" title="Switch to English UI">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        <span data-i18n="langToggleLabel">中文</span>
+      </button>
       <button type="button" class="btn-util" id="mobilePaletteBtn" title="切换配色主题">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-        <span>配色</span>
+        <span data-i18n="paletteBtn">配色</span>
       </button>
       <button type="button" class="btn-util" id="mobileThemeToggleBtn" title="切换浅色/深色模式">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        <span>深色</span>
+        <span data-i18n="mobileThemeShort">深色</span>
       </button>
       <button type="button" class="btn-util" id="mobileHelpBtn" title="使用帮助">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
-        <span>帮助</span>
+        <span data-i18n="helpBtn">帮助</span>
       </button>
     </div>
   </header>
 
   <!-- 移动端双视图分段切换 (<960px, LAY-02) -->
   <div class="mobile-view-tabs" role="tablist" aria-label="移动端视图切换">
-    <button type="button" class="mobile-tab-btn" role="tab" id="mobileTabFilters" aria-selected="true">筛选条件</button>
-    <button type="button" class="mobile-tab-btn" role="tab" id="mobileTabResults" aria-selected="false">结果预览 (<span id="mobileTabCount">—</span>)</button>
+    <button type="button" class="mobile-tab-btn" role="tab" id="mobileTabFilters" aria-selected="true" data-i18n="mobileFilterTab">筛选条件</button>
+    <button type="button" class="mobile-tab-btn" role="tab" id="mobileTabResults" aria-selected="false"><span data-i18n="mobileResultTab">结果预览</span> (<span id="mobileTabCount">—</span>)</button>
   </div>
 
   <!-- Notion 双栏应用外壳 (Desktop >=960px: 左侧 300px 通高暖灰侧边栏 + 右侧纯白文档画布) -->
@@ -128,7 +132,7 @@
         <!-- 词库选择 -->
         <section class="sidebar-block" aria-labelledby="deckCardTitle">
           <div class="field">
-            <label id="deckCardTitle" for="deckSelector">当前词库</label>
+            <label id="deckCardTitle" for="deckSelector" data-i18n="deckLabel">当前词库</label>
             <select id="deckSelector" aria-label="切换词库">
               <option value="cet46">加载词库清单中…</option>
             </select>
@@ -143,7 +147,7 @@
           <summary>
             <span class="summary-title">
               <span class="chevron" aria-hidden="true">▾</span>
-              <span>快捷方案</span>
+              <span data-i18n="presetsLabel">快捷方案</span>
             </span>
           </summary>
           <div class="section-body">
@@ -170,11 +174,11 @@
             <div class="scheme-actions">
               <button type="button" class="btn btn-sm" id="shareLinkBtn" title="复制包含筛选与随机种子的可复现链接">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg>
-                <span>分享链接</span>
+                <span data-i18n="shareBtn">分享链接</span>
               </button>
               <button type="button" class="btn btn-sm" id="schemesOpenBtn" title="管理自定义方案及 JSON 导入导出">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-                <span>方案管理</span>
+                <span data-i18n="schemesManageBtn">方案管理</span>
               </button>
             </div>
           </div>
@@ -187,30 +191,30 @@
           <summary>
             <span class="summary-title">
               <span class="chevron" aria-hidden="true">▾</span>
-              <span id="basicSectionTitle">基础筛选</span>
+              <span id="basicSectionTitle" data-i18n="basicSection">基础筛选</span>
             </span>
             <span class="active-count-badge" id="basicActiveBadge" hidden>0</span>
           </summary>
           <div class="section-body">
             <div class="field">
               <div class="field-head">
-                <label for="searchFilter">关键词搜索</label>
+                <label for="searchFilter" data-i18n="keywordLabel">关键词搜索</label>
                 <div class="mode-toggle" role="group" aria-label="匹配模式切换">
-                  <button type="button" id="modeLiteralBtn" aria-pressed="true" title="按字母片段字面匹配">普通</button>
-                  <button type="button" id="modeRegexBtn" aria-pressed="false" title="专业模式：使用正则表达式匹配，如 ^un.*tion$">正则</button>
+                  <button type="button" id="modeLiteralBtn" aria-pressed="true" data-i18n="modeLiteral" title="按字母片段字面匹配">普通</button>
+                  <button type="button" id="modeRegexBtn" aria-pressed="false" data-i18n="regexToggle" data-i18n-title="regexToggleTitle" title="专业模式：使用正则表达式匹配，如 ^un.*tion$">正则</button>
                 </div>
               </div>
-              <input type="text" id="searchFilter" placeholder="输入词条或字母片段（快捷键 /）" />
+              <input type="text" id="searchFilter" data-i18n-placeholder="keywordPlaceholder" placeholder="输入词条或字母片段（快捷键 /）" />
               <div class="field-error" id="keywordError" role="alert" hidden></div>
             </div>
 
             <div class="field" id="levelField">
-              <span class="field-label" id="levelFieldLabel">词表级别（可多选）</span>
+              <span class="field-label" id="levelFieldLabel" data-i18n="levelLabel">词表级别（可多选）</span>
               <div class="pill-group" id="levelFilterGroup" role="group" aria-label="级别多选"></div>
             </div>
 
             <div class="field" id="inDeckField" hidden>
-              <span class="field-label">所属词库范围（可多选）</span>
+              <span class="field-label" data-i18n="inDecksLabel">所属词库范围（可多选）</span>
               <div class="pill-group" id="inDeckFilterGroup" role="group" aria-label="所属词库范围多选">
                 <button type="button" class="pill-btn indeck-pill" data-indeck="compulsory2022" aria-pressed="false" title="仅显示 2022 义务教育新课标收录的不规则动词">2022 新课标 <span class="cnt">—</span></button>
                 <button type="button" class="pill-btn indeck-pill" data-indeck="cet46" aria-pressed="false" title="仅显示 CET-4/6 收录的不规则动词">CET-4/6 <span class="cnt">—</span></button>
@@ -220,25 +224,25 @@
             </div>
 
             <div class="field" id="posField">
-              <span class="field-label">词性（可多选）</span>
+              <span class="field-label" data-i18n="posLabel">词性（可多选）</span>
               <div class="pill-group" id="posFilterGroup" role="group" aria-label="词性多选"></div>
             </div>
 
             <div class="field" id="freqField">
-              <span class="field-label" title="基于英文语料 wordfreq 词元聚合频次（已合并复数/时态/分词）">日常使用频次</span>
+              <span class="field-label" data-i18n="freqLabel" title="基于英文语料 wordfreq 词元聚合频次（已合并复数/时态/分词）">日常使用频次</span>
               <div class="pill-group" id="freqFilterGroup" role="group" aria-label="日常使用频次">
-                <button type="button" class="pill-btn freq-pill" data-freq="PRACTICAL" aria-pressed="false" title="基于英文语料词元聚合频次：日常高频词（Zipf ≥ 4.0）">高频 <span class="cnt">—</span></button>
-                <button type="button" class="pill-btn freq-pill" data-freq="medium" aria-pressed="false" title="基于英文语料词元聚合频次：中频进阶词（Zipf 3.0–4.0）">中频 <span class="cnt">—</span></button>
-                <button type="button" class="pill-btn freq-pill" data-freq="rare" aria-pressed="false" title="基于英文语料词元聚合频次：相对低频词（Zipf < 3.0）">低频 <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn freq-pill" data-freq="PRACTICAL" aria-pressed="false" title="基于英文语料词元聚合频次：日常高频词（Zipf ≥ 4.0）"><span class="pill-lbl" data-i18n="freqPractical">高频</span> <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn freq-pill" data-freq="medium" aria-pressed="false" title="基于英文语料词元聚合频次：中频进阶词（Zipf 3.0–4.0）"><span class="pill-lbl" data-i18n="freqMedium">中频</span> <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn freq-pill" data-freq="rare" aria-pressed="false" title="基于英文语料词元聚合频次：相对低频词（Zipf < 3.0）"><span class="pill-lbl" data-i18n="freqRare">低频</span> <span class="cnt">—</span></button>
               </div>
             </div>
 
             <div class="field">
-              <span class="field-label">单词长度（字符数 Min – Max）</span>
+              <span class="field-label" data-i18n="lenLabel">单词长度（字符数 Min – Max）</span>
               <div class="range-row">
-                <input type="number" id="minLen" min="1" max="30" placeholder="最小" aria-label="最小词长" />
+                <input type="number" id="minLen" min="1" max="30" data-i18n-placeholder="minLenPlaceholder" placeholder="最小" aria-label="最小词长" />
                 <span class="range-tilde">~</span>
-                <input type="number" id="maxLen" min="1" max="30" placeholder="最大" aria-label="最大词长" />
+                <input type="number" id="maxLen" min="1" max="30" data-i18n-placeholder="maxLenPlaceholder" placeholder="最大" aria-label="最大词长" />
               </div>
               <div class="field-error" id="lengthError" role="alert" hidden></div>
             </div>
@@ -252,52 +256,52 @@
           <summary>
             <span class="summary-title">
               <span class="chevron" aria-hidden="true">▾</span>
-              <span>进阶筛选（首字母 / 主题 / 形态 / 英美）</span>
+              <span data-i18n="advancedSectionFull">进阶筛选（首字母 / 主题 / 形态 / 英美）</span>
             </span>
             <span class="active-count-badge" id="advancedActiveBadge" hidden>0</span>
           </summary>
           <div class="section-body">
             <div class="field" id="alphaField">
-              <span class="field-label">首字母索引（A–Z · 可多选）</span>
+              <span class="field-label" data-i18n="alphaLabel">首字母索引（A–Z · 可多选）</span>
               <div class="alpha-grid" id="alphaBar" role="group" aria-label="首字母多选"></div>
             </div>
 
             <div class="field" id="topicField">
-              <label for="topicFilter">场景主题</label>
+              <label for="topicFilter" data-i18n="topicLabel">场景主题</label>
               <select id="topicFilter">
-                <option value="ALL">全部主题</option>
+                <option value="ALL" data-i18n="topicAll">全部主题</option>
               </select>
             </div>
 
             <div class="field" id="headwordField">
-              <span class="field-label">词条类型</span>
+              <span class="field-label" data-i18n="headwordLabel">词条类型</span>
               <div class="pill-group" id="headwordFilterGroup" role="group" aria-label="词条类型">
-                <button type="button" class="pill-btn" data-headword="HEAD" aria-pressed="false">仅主词头（核心词）</button>
+                <button type="button" class="pill-btn" data-headword="HEAD" aria-pressed="false" data-i18n="headwordOnlyShort">仅主词头（核心词）</button>
               </div>
             </div>
 
             <div class="field" id="phraseField">
-              <span class="field-label">单词 / 短语形态</span>
+              <span class="field-label" data-i18n="phraseLabel">单词 / 短语形态</span>
               <div class="pill-group" id="phraseFilterGroup" role="group" aria-label="单词或短语">
-                <button type="button" class="pill-btn" data-phrase="WORD_ONLY" aria-pressed="false">仅单词</button>
-                <button type="button" class="pill-btn" data-phrase="PHRASE_ONLY" aria-pressed="false">仅短语</button>
+                <button type="button" class="pill-btn" data-phrase="WORD_ONLY" aria-pressed="false" data-i18n="phraseWord">仅单词</button>
+                <button type="button" class="pill-btn" data-phrase="PHRASE_ONLY" aria-pressed="false" data-i18n="phraseOnly">仅短语</button>
               </div>
             </div>
 
             <div class="field" id="symbolField">
-              <span class="field-label">特殊符号 (- / ' / é)</span>
+              <span class="field-label" data-i18n="symbolLabel">特殊符号 (- / ' / é)</span>
               <div class="pill-group" id="symbolFilterGroup" role="group" aria-label="特殊符号">
-                <button type="button" class="pill-btn" data-symbol="only" aria-pressed="false">仅含符号</button>
-                <button type="button" class="pill-btn" data-symbol="exclude" aria-pressed="false">仅纯字母</button>
+                <button type="button" class="pill-btn" data-symbol="only" aria-pressed="false" data-i18n="symbolOnly">仅含符号</button>
+                <button type="button" class="pill-btn" data-symbol="exclude" aria-pressed="false" data-i18n="symbolExcludeShort">仅纯字母</button>
               </div>
             </div>
 
             <div class="field" id="spellingField">
-              <span class="field-label">英美拼写与语法 (US / UK)</span>
+              <span class="field-label" data-i18n="spellingLabel">英美拼写与语法 (US / UK)</span>
               <div class="pill-group" id="spellingFilterGroup" role="group" aria-label="英美拼写">
-                <button type="button" class="pill-btn spelling-pill" data-spelling="ONLY_US" aria-pressed="false" title="过滤纯英式变体">偏好美式 <span class="cnt">—</span></button>
-                <button type="button" class="pill-btn spelling-pill" data-spelling="ONLY_UK" aria-pressed="false" title="过滤纯美式变体">偏好英式 <span class="cnt">—</span></button>
-                <button type="button" class="pill-btn spelling-pill" data-spelling="US_UK" aria-pressed="false" title="仅看全部英美拼写与语法差异词">仅看差异 <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn spelling-pill" data-spelling="ONLY_US" aria-pressed="false" title="过滤纯英式变体"><span class="pill-lbl" data-i18n="spellingPreferUs">偏好美式</span> <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn spelling-pill" data-spelling="ONLY_UK" aria-pressed="false" title="过滤纯美式变体"><span class="pill-lbl" data-i18n="spellingPreferUk">偏好英式</span> <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn spelling-pill" data-spelling="US_UK" aria-pressed="false" title="仅看全部英美拼写与语法差异词"><span class="pill-lbl" data-i18n="spellingDiffOnly">仅看差异</span> <span class="cnt">—</span></button>
               </div>
             </div>
           </div>
@@ -310,17 +314,17 @@
           <summary>
             <span class="summary-title">
               <span class="chevron" aria-hidden="true">▾</span>
-              <span>词缀筛选（前缀 / 后缀）</span>
+              <span data-i18n="proSectionFull">词缀筛选（前缀 / 后缀）</span>
             </span>
             <span class="active-count-badge" id="proActiveBadge" hidden>0</span>
           </summary>
           <div class="section-body">
             <div class="field">
               <div class="field-head">
-                <span class="field-label">词缀快捷标签（可多选）</span>
+                <span class="field-label" data-i18n="affixLabel">词缀快捷标签（可多选）</span>
                 <div class="inline-links">
                   <button type="button" class="affix-sort-toggle" id="affixSortToggleBtn" aria-pressed="false" title="切换按常用序或字母 A–Z 排列">A–Z</button>
-                  <button type="button" class="link-danger-dashed" id="clearAffixBtn">清空</button>
+                  <button type="button" class="link-danger-dashed" id="clearAffixBtn" data-i18n="clearBtn">清空</button>
                 </div>
               </div>
               <div class="affix-tabs" id="affixTabs" role="tablist" aria-label="词缀分类切换"></div>
@@ -336,25 +340,25 @@
           <summary>
             <span class="summary-title">
               <span class="chevron" aria-hidden="true">▾</span>
-              <span>打字练习专项</span>
+              <span data-i18n="typingSection">打字练习专项</span>
             </span>
             <span class="active-count-badge" id="typingActiveBadge" hidden>0</span>
           </summary>
           <div class="section-body">
             <div class="field">
               <div class="field-head">
-                <span class="field-label">键位与指法训练（可多选）</span>
-                <button type="button" class="link-danger-dashed" id="clearTypingBtn">清空</button>
+                <span class="field-label" data-i18n="typingDrillLabel">键位与指法训练（可多选）</span>
+                <button type="button" class="link-danger-dashed" id="clearTypingBtn" data-i18n="clearBtn">清空</button>
               </div>
               <div class="pill-group" id="typingDrillsContainer" role="group" aria-label="打字练习专项多选"></div>
             </div>
             <a class="ext-contextual-card" id="typingExtTip" hidden href="https://chromewebstore.google.com/detail/typing-voice-vocab/caeficghjmlajplnpcfabagpfdefheaj?utm_source=english_vocab_filter" target="_blank" rel="noopener noreferrer">
               <div class="ext-card-head">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
-                <span>配合 Monkeytype / keybr 练习</span>
+                <span data-i18n="extCardTitle">配合 Monkeytype / keybr 练习</span>
                 <span class="ext-card-arrow">↗</span>
               </div>
-              <p class="ext-card-desc">搭配免费扩展 <strong>Typing Voice &amp; Vocab</strong>，边盲打边听离线美/英发音，练后弹出中英释义并一键收生词。</p>
+              <p class="ext-card-desc" data-i18n-html="extCardDesc">搭配免费扩展 <strong>Typing Voice &amp; Vocab</strong>，边盲打边听离线美/英发音，练后弹出中英释义并一键收生词。</p>
             </a>
           </div>
         </details>
@@ -364,7 +368,7 @@
       <div class="sidebar-footer">
         <button type="button" class="btn btn-sm btn-danger-outline sidebar-reset-full" id="sidebarResetBtn" disabled>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-          <span>重置全部筛选条件</span>
+          <span data-i18n="resetAllBtn">重置全部筛选条件</span>
         </button>
       </div>
 
@@ -386,16 +390,20 @@
           <div class="font-control" role="group" aria-label="字号大小">
             <span class="font-control-label">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg>
-              <span>字号</span>
+              <span data-i18n="fontLabel">字号</span>
             </span>
-            <button type="button" class="font-btn" data-scale="1" title="标准 (100%)">标准</button>
-            <button type="button" class="font-btn" data-scale="1.125" title="偏大 (112.5%)">大</button>
-            <button type="button" class="font-btn" data-scale="1.25" title="大号 · 适合 2K 屏 (125%)">超大</button>
-            <button type="button" class="font-btn" data-scale="1.5" title="特大 (150%)">特大</button>
+            <button type="button" class="font-btn" data-scale="1" data-i18n="fontStd" title="标准 (100%)">标准</button>
+            <button type="button" class="font-btn" data-scale="1.125" data-i18n="fontLg" title="偏大 (112.5%)">大</button>
+            <button type="button" class="font-btn" data-scale="1.25" data-i18n="fontXl" title="大号 · 适合 2K 屏 (125%)">超大</button>
+            <button type="button" class="font-btn" data-scale="1.5" data-i18n="fontXxl" title="特大 (150%)">特大</button>
           </div>
+          <button type="button" class="btn-util" id="langToggleBtn" data-i18n-title="langToggleTitle" title="Switch to English UI">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            <span data-i18n="langToggleLabel">中文</span>
+          </button>
           <button type="button" class="btn-util" id="paletteOpenBtn" title="打开配色方案面板（12 套 VS Code 热门主题）">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-            <span>配色</span>
+            <span data-i18n="paletteBtn">配色</span>
           </button>
           <button type="button" class="btn-util" id="themeToggleBtn" title="切换浅色/深色模式">
             <svg class="icon" id="themeToggleIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -403,11 +411,11 @@
           </button>
           <button type="button" class="btn-util" id="helpOpenBtn" title="使用帮助与统计口径说明">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
-            <span>帮助</span>
+            <span data-i18n="helpBtn">帮助</span>
           </button>
           <button type="button" class="btn-util" id="feedbackOpenBtn" title="反馈词条错误或功能建议">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            <span>反馈</span>
+            <span data-i18n="feedbackBtn">反馈</span>
           </button>
         </div>
       </header>
@@ -416,16 +424,16 @@
       <main class="workspace-main">
         <!-- 页面标题区 -->
         <div class="doc-header">
-          <h1 id="siteTitleText">英语词库筛选工作台</h1>
-          <p class="doc-subtitle" id="siteSubtitle">按级别、词性、日常使用频次与语言学特征快速筛选词表，一键复制或导出 UTF-8 纯文本。</p>
+          <h1 id="siteTitleText" data-i18n="siteTitle">英语词库筛选工作台</h1>
+          <p class="doc-subtitle" id="siteSubtitle" data-i18n="siteSubtitle">按级别、词性、日常使用频次与语言学特征快速筛选词表，一键复制或导出 UTF-8 纯文本。</p>
         </div>
 
         <!-- 全局悬浮 Toast 提示（脱离文档流，0px 布局位移） -->
         <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
           <span id="statusText"></span>
           <div class="status-actions">
-            <button type="button" class="btn btn-sm" id="retryLoadBtn" hidden>重试加载</button>
-            <label for="fileInput" class="file-upload-btn" id="fallbackUploadBtn" hidden>手动选择词库 JSON</label>
+            <button type="button" class="btn btn-sm" id="retryLoadBtn" hidden data-i18n="retryLoadBtn">重试加载</button>
+            <label for="fileInput" class="file-upload-btn" id="fallbackUploadBtn" hidden data-i18n="fallbackUploadBtn">手动选择词库 JSON</label>
             <button type="button" class="toast-close-btn" id="statusCloseBtn" aria-label="关闭提示">×</button>
           </div>
         </div>
@@ -433,31 +441,31 @@
         <!-- 3 列 KPI 指标条 (RES-01) -->
         <div class="kpi-strip" aria-live="polite">
           <div class="kpi-card">
-            <span class="kpi-label">当前词库总数</span>
+            <span class="kpi-label" data-i18n="kpiTotalLabel">当前词库总数</span>
             <span class="kpi-value" id="kpiTotal">—</span>
-            <span class="kpi-sub" id="kpiDeckSub">等待加载</span>
+            <span class="kpi-sub" id="kpiDeckSub" data-i18n="kpiWaiting">等待加载</span>
           </div>
           <div class="kpi-card">
-            <span class="kpi-label">筛选命中词数</span>
+            <span class="kpi-label" data-i18n="kpiMatchedLabel">筛选命中词数</span>
             <span class="kpi-value" id="kpiMatched">—</span>
             <span class="kpi-sub" id="kpiCoverage">覆盖比例 —</span>
           </div>
           <div class="kpi-card kpi-focus">
-            <span class="kpi-label">即将导出词数</span>
+            <span class="kpi-label" data-i18n="kpiExportedLabel">即将导出词数</span>
             <span class="kpi-value" id="kpiExported">—</span>
-            <span class="kpi-sub" id="kpiExportSub">全部命中</span>
+            <span class="kpi-sub" id="kpiExportSub" data-i18n="exportAll">全部命中</span>
           </div>
         </div>
 
         <!-- 已启用筛选条（桌面端悬停该行时渐进显隐“清空全部”虚线链接，FLT-07） -->
         <div class="active-filters-bar" id="activeFiltersBar" aria-live="polite">
           <div class="active-filters-list" id="activeFiltersList">
-            <span class="active-filters-label">已启用筛选：</span>
-            <span class="kpi-sub">默认全量（未启用过滤条件）</span>
+            <span class="active-filters-label" data-i18n="activeFiltersLabel">已启用筛选：</span>
+            <span class="kpi-sub" data-i18n="activeFiltersNone">默认全量（未启用过滤条件）</span>
           </div>
           <button type="button" class="link-danger-dashed clear-all-hover" id="resetFiltersBtn" disabled>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-            <span>清空全部</span>
+            <span data-i18n="clearAllBtn">清空全部</span>
           </button>
         </div>
 
@@ -466,56 +474,56 @@
           <div class="export-row">
             <div class="export-group">
               <select id="exportMode" aria-label="导出范围">
-                <option value="all">全部命中</option>
-                <option value="batch">固定分组</option>
-                <option value="sample">随机抽样</option>
+                <option value="all" data-i18n="exportAll">全部命中</option>
+                <option value="batch" data-i18n="exportBatch">固定分组</option>
+                <option value="sample" data-i18n="exportSample">随机抽样</option>
               </select>
 
               <span class="inline-ctrl" id="batchSizeWrap" hidden>
                 <input type="number" id="batchSize" min="1" max="10000" value="100" aria-label="每组或抽样词数" />
-                <span class="unit-label">词</span>
+                <span class="unit-label" data-i18n="wordUnit">词</span>
               </span>
 
               <span class="inline-ctrl" id="batchPager" hidden>
-                <button type="button" class="btn btn-sm" id="prevBatchBtn">上一组</button>
+                <button type="button" class="btn btn-sm" id="prevBatchBtn" data-i18n="prevBatch">上一组</button>
                 <span class="kpi-sub" id="batchIndicator">第 1 / 1 组</span>
-                <button type="button" class="btn btn-sm" id="nextBatchBtn">下一组</button>
+                <button type="button" class="btn btn-sm" id="nextBatchBtn" data-i18n="nextBatch">下一组</button>
               </span>
 
               <select id="sortOrder" aria-label="排序方式">
-                <option value="default">排序 · 默认基准</option>
-                <option value="freq_desc">排序 · 高频优先 ↓</option>
-                <option value="freq_asc">排序 · 低频优先 ↑</option>
-                <option value="len_asc">排序 · 短词优先 ↑</option>
-                <option value="len_desc">排序 · 长词优先 ↓</option>
+                <option value="default" data-i18n="sortDefault">排序 · 默认基准</option>
+                <option value="freq_desc" data-i18n="sortFreqDesc">排序 · 高频优先 ↓</option>
+                <option value="freq_asc" data-i18n="sortFreqAsc">排序 · 低频优先 ↑</option>
+                <option value="len_asc" data-i18n="sortLenAsc">排序 · 短词优先 ↑</option>
+                <option value="len_desc" data-i18n="sortLenDesc">排序 · 长词优先 ↓</option>
               </select>
 
               <span class="inline-ctrl" id="resampleWrap" hidden>
                 <button type="button" class="link-accent-dashed" id="resampleBtn" title="使用新随机种子重新抽样">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-                  <span>换一批</span>
+                  <span data-i18n="resampleBtn">换一批</span>
                 </button>
                 <span class="kpi-sub" id="seedDisplay" title="固定种子用于分享链接复现同一批随机词"></span>
               </span>
 
               <button type="button" class="link-accent-dashed" id="shuffleBtn" title="仅打乱当前导出词表的排列顺序，不重选成员">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
-                <span>打乱顺序</span>
+                <span data-i18n="shuffleBtn">打乱顺序</span>
               </button>
             </div>
 
             <div class="export-ctas">
               <button type="button" class="btn" id="downloadBtn" disabled title="导出纯文本词表（UTF-8 .txt）">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-                <span>下载 .txt</span>
+                <span data-i18n="downloadTxtBtn">下载 .txt</span>
               </button>
               <button type="button" class="btn" id="downloadCsvBtn" disabled title="导出含词性、级别、词频与标注的结构化表格（Excel 兼容 UTF-8 CSV）">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
-                <span>导出 .csv</span>
+                <span data-i18n="downloadCsvBtn">导出 .csv</span>
               </button>
               <button type="button" class="btn btn-primary" id="copyBtn" disabled>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                <span id="copyBtnLabel">复制词表</span>
+                <span id="copyBtnLabel" data-i18n="copyBtn">复制词表</span>
               </button>
             </div>
           </div>
@@ -525,54 +533,54 @@
         <section class="database-section" aria-label="词表预览">
           <div class="preview-header">
             <div class="view-switcher" role="tablist" aria-label="预览视图切换">
-              <button type="button" class="view-btn" role="tab" data-preview="list" aria-selected="true">词汇详情</button>
-              <button type="button" class="view-btn" role="tab" data-preview="grid" aria-selected="false">词卡浏览</button>
+              <button type="button" class="view-btn" role="tab" data-preview="list" aria-selected="true" data-i18n="tabList">词汇详情</button>
+              <button type="button" class="view-btn" role="tab" data-preview="grid" aria-selected="false" data-i18n="tabGrid">词卡浏览</button>
             </div>
 
             <button type="button" class="view-btn view-btn-export" role="tab" data-preview="text" aria-selected="false">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/></svg>
-              <span>复制预览</span>
+              <span data-i18n="tabText">复制预览</span>
             </button>
           </div>
 
           <!-- 复制预览专属文本格式栏（方案 3：仅在「复制预览」视图显示，所见即所得） -->
           <div class="plain-format-bar" id="plainFormatBar" hidden>
             <div class="plain-format-controls">
-              <span class="field-label">分隔方式</span>
+              <span class="field-label" data-i18n="sepLabel">分隔方式</span>
               <div class="mode-toggle" role="group" aria-label="导出分隔方式">
-                <button type="button" id="sepSpaceBtn" aria-pressed="true">空格</button>
-                <button type="button" id="sepNewlineBtn" aria-pressed="false">换行</button>
+                <button type="button" id="sepSpaceBtn" aria-pressed="true" data-i18n="sepSpace">空格</button>
+                <button type="button" id="sepNewlineBtn" aria-pressed="false" data-i18n="sepNewline">换行</button>
               </div>
               <label class="checkbox-label" title="将大写词条转为纯小写">
                 <input type="checkbox" id="lowercaseToggle" />
-                <span>全部转小写</span>
+                <span data-i18n="lowercaseLabel">全部转小写</span>
               </label>
               <span class="inline-ctrl" id="irrFormControl" hidden>
-                <span class="field-label">导出形态</span>
+                <span class="field-label" data-i18n="irrFormLabel">导出形态</span>
                 <div class="mode-toggle" role="group" aria-label="不规则动词包含形态多选">
-                  <button type="button" data-irr-part="base" aria-pressed="true" title="包含动词原形">原形</button>
-                  <button type="button" data-irr-part="past" aria-pressed="false" title="包含过去式">过去式</button>
-                  <button type="button" data-irr-part="pp" aria-pressed="false" title="包含过去分词">过去分词</button>
+                  <button type="button" data-irr-part="base" aria-pressed="true" data-i18n="irrBase" title="包含动词原形">原形</button>
+                  <button type="button" data-irr-part="past" aria-pressed="false" data-i18n="irrPast" title="包含过去式">过去式</button>
+                  <button type="button" data-irr-part="pp" aria-pressed="false" data-i18n="irrPp" title="包含过去分词">过去分词</button>
                 </div>
                 <label class="checkbox-label" id="irrTableWrap" hidden title="每词按「原形 - 过去式 - 过去分词」对照排版，自动省略重复项（如 cut 仅输出 cut）">
                   <input type="checkbox" id="irrTableToggle" />
-                  <span>对照排版</span>
+                  <span data-i18n="irrTableLabel">对照排版</span>
                 </label>
                 <span class="inline-ctrl" id="irrVariantWrap" hidden>
-                  <span class="field-label">变体</span>
+                  <span class="field-label" data-i18n="irrVariantLabel">变体</span>
                   <div class="mode-toggle" role="group" aria-label="双形态英美偏好">
-                    <button type="button" data-irr-variant="us" aria-pressed="true" title="优先美式常用形（如 burned / learned / gotten / dove）">美式</button>
-                    <button type="button" data-irr-variant="uk" aria-pressed="false" title="优先英式常用形（如 burnt / learnt / got / dived）">英式</button>
-                    <button type="button" data-irr-variant="all" aria-pressed="false" title="保留全部双形态（如 burnt / burned）">全部</button>
+                    <button type="button" data-irr-variant="us" aria-pressed="true" data-i18n="irrUs" title="优先美式常用形（如 burned / learned / gotten / dove）">美式</button>
+                    <button type="button" data-irr-variant="uk" aria-pressed="false" data-i18n="irrUk" title="优先英式常用形（如 burnt / learnt / got / dived）">英式</button>
+                    <button type="button" data-irr-variant="all" aria-pressed="false" data-i18n="irrAll" title="保留全部双形态（如 burnt / burned）">全部</button>
                   </div>
                 </span>
               </span>
             </div>
             <div class="plain-format-meta">
-              <span class="plain-format-hint" id="plainFormatHint">与「复制词表」及「下载 .txt」内容完全一致</span>
+              <span class="plain-format-hint" id="plainFormatHint" data-i18n="plainHintDefault">与「复制词表」及「下载 .txt」内容完全一致</span>
               <a class="ext-inline-pill" href="https://chromewebstore.google.com/detail/typing-voice-vocab/caeficghjmlajplnpcfabagpfdefheaj?utm_source=english_vocab_filter" target="_blank" rel="noopener noreferrer" title="粘贴到 Monkeytype / keybr 练习？免费安装 Typing Voice &amp; Vocab 扩展，自动播报离线美/英发音并弹出中英释义">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
-                <span>配 Monkeytype 发音插件 ↗</span>
+                <span data-i18n="extInlinePill">配 Monkeytype 发音插件 ↗</span>
               </a>
             </div>
           </div>
@@ -581,12 +589,12 @@
 
           <div class="pager-bar preview-footer" id="previewPager" hidden>
             <span id="pageIndicator">第 1 / 1 页</span>
-            <button type="button" class="btn btn-sm" id="prevPageBtn" title="上一页（快捷键 ←）">上一页</button>
-            <button type="button" class="btn btn-sm" id="nextPageBtn" title="下一页（快捷键 →）">下一页</button>
+            <button type="button" class="btn btn-sm" id="prevPageBtn" data-i18n="prevPage" title="上一页（快捷键 ←）">上一页</button>
+            <button type="button" class="btn btn-sm" id="nextPageBtn" data-i18n="nextPage" title="下一页（快捷键 →）">下一页</button>
             <label class="page-jump-wrap" title="输入页码按回车跳转">
-              <span>跳至</span>
+              <span data-i18n="jumpTo">跳至</span>
               <input type="number" id="pageJumpInput" min="1" max="1" inputmode="numeric" aria-label="跳转到指定页码" />
-              <span>页</span>
+              <span data-i18n="pageUnit">页</span>
             </label>
           </div>
         </section>
@@ -596,24 +604,24 @@
           <summary>
             <span class="summary-title">
               <span class="chevron" aria-hidden="true">▾</span>
-              <span>当前词库统计概览与来源说明（4 页图表）</span>
+              <span data-i18n="overviewSummary">当前词库统计概览与来源说明（4 页图表）</span>
             </span>
           </summary>
           <div class="overview-body">
             <div class="overview-tabs" role="tablist" aria-label="词库概览分页">
-              <button type="button" class="overview-tab" role="tab" aria-selected="true" data-ov-page="0">1. 词量与分级</button>
-              <button type="button" class="overview-tab" role="tab" aria-selected="false" data-ov-page="1">2. 英美拼写</button>
-              <button type="button" class="overview-tab" role="tab" aria-selected="false" data-ov-page="2">3. 特殊符号</button>
-              <button type="button" class="overview-tab" role="tab" aria-selected="false" data-ov-page="3">4. 词性分布</button>
+              <button type="button" class="overview-tab" role="tab" aria-selected="true" data-ov-page="0" data-i18n="ovTab0">1. 词量与分级</button>
+              <button type="button" class="overview-tab" role="tab" aria-selected="false" data-ov-page="1" data-i18n="ovTab1">2. 英美拼写</button>
+              <button type="button" class="overview-tab" role="tab" aria-selected="false" data-ov-page="2" data-i18n="ovTab2">3. 特殊符号</button>
+              <button type="button" class="overview-tab" role="tab" aria-selected="false" data-ov-page="3" data-i18n="ovTab3">4. 词性分布</button>
             </div>
             <div data-ov-panel="0"><div class="viz-grid" id="overviewTab1"></div></div>
             <div data-ov-panel="1" hidden><div class="viz-card" id="overviewTab2"></div></div>
             <div data-ov-panel="2" hidden><div id="overviewTab3"></div></div>
             <div data-ov-panel="3" hidden>
               <div class="viz-card">
-                <div class="viz-title">词性标签分布 <span class="sub">一词可含多标签，比例合计可能超过 100%</span></div>
+                <div class="viz-title"><span data-i18n="posChartTitle">词性标签分布</span> <span class="sub" data-i18n="posChartSub">一词可含多标签，比例合计可能超过 100%</span></div>
                 <div id="posChartContainer"></div>
-                <div class="notice-takeaway" id="posSourceNote">
+                <div class="notice-takeaway" id="posSourceNote" data-i18n="posSourceNote">
                   注：Oxford 与 CEFR-J 保留原表官方词性；2022 义务教育新课标与 CET-4/6 原表未列词性，已优先采用 Oxford 5000 / CEFR-J 官方学习者词性收口（未覆盖词回退 WordNet）。部分虚词/数词归入 other，仅供参考。
                 </div>
               </div>
@@ -629,12 +637,12 @@
 
         <!-- 页面底部 -->
         <footer class="site-footer">
-          <div id="footerSourceText">English Vocab Filter v2.3.0 · 仅供学习与教学参考</div>
+          <div id="footerSourceText">English Vocab Filter v2.3.1 · 仅供学习与教学参考</div>
           <div class="footer-links">
-            <a href="https://chromewebstore.google.com/detail/typing-voice-vocab/caeficghjmlajplnpcfabagpfdefheaj?utm_source=english_vocab_filter" target="_blank" rel="noopener noreferrer">Typing Voice &amp; Vocab 扩展</a>
-            <a href="https://github.com/zengtai/english-vocab-filter" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-            <a href="https://github.com/zengtai/english-vocab-filter/blob/main/DATA_AUDIT_REPORT.md" target="_blank" rel="noopener noreferrer">数据审计报告</a>
-            <a href="https://github.com/zengtai/english-vocab-filter/issues" target="_blank" rel="noopener noreferrer">反馈与纠错 (Issues)</a>
+            <a href="https://chromewebstore.google.com/detail/typing-voice-vocab/caeficghjmlajplnpcfabagpfdefheaj?utm_source=english_vocab_filter" target="_blank" rel="noopener noreferrer" data-i18n="footerExt">Typing Voice &amp; Vocab 扩展</a>
+            <a href="https://github.com/zengtai/english-vocab-filter" target="_blank" rel="noopener noreferrer" data-i18n="footerRepo">GitHub 仓库</a>
+            <a href="https://github.com/zengtai/english-vocab-filter/blob/main/DATA_AUDIT_REPORT.md" target="_blank" rel="noopener noreferrer" data-i18n="footerAudit">数据审计报告</a>
+            <a href="https://github.com/zengtai/english-vocab-filter/issues" target="_blank" rel="noopener noreferrer" data-i18n="footerIssues">反馈与纠错 (Issues)</a>
           </div>
         </footer>
       </main>
@@ -645,20 +653,20 @@
   <div class="mobile-bottom-bar" id="mobileBottomBar">
     <div class="mobile-bar-filters">
       <div class="mobile-hit-summary">
-        <strong>命中 <span id="mobileHitNum">—</span> 词</strong>
+        <strong><span data-i18n="mobileHitPrefix">命中</span> <span id="mobileHitNum">—</span> <span data-i18n="wordUnit">词</span></strong>
       </div>
-      <button type="button" class="btn btn-primary" id="mobileGoResultsBtn">查看结果与导出 →</button>
+      <button type="button" class="btn btn-primary" id="mobileGoResultsBtn" data-i18n="mobileGoResults">查看结果与导出 →</button>
     </div>
     <div class="mobile-bar-results">
-      <button type="button" class="btn" id="mobileBackFiltersBtn">← 调条件</button>
+      <button type="button" class="btn" id="mobileBackFiltersBtn" data-i18n="mobileBackFilters">← 调条件</button>
       <div class="mobile-result-ctas">
         <button type="button" class="btn" id="mobileDownloadBtn" disabled>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-          <span>下载</span>
+          <span data-i18n="mobileDownload">下载</span>
         </button>
         <button type="button" class="btn btn-primary" id="mobileCopyBtn" disabled>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-          <span>复制词表</span>
+          <span data-i18n="copyBtn">复制词表</span>
         </button>
       </div>
     </div>
@@ -791,24 +799,24 @@
   <!-- 悬浮配色方案面板（可拖动 / 最小化，内置 12 套 VS Code 热门明暗主题） -->
   <aside class="theme-palette-panel" id="themePalettePanel" aria-label="配色方案面板" hidden>
     <div class="tp-head" title="按住此处拖动面板位置">
-      <span class="tp-title"><span class="tp-grip" aria-hidden="true">⋮⋮</span><span>配色方案</span></span>
+      <span class="tp-title"><span class="tp-grip" aria-hidden="true">⋮⋮</span><span data-i18n="tpTitle">配色方案</span></span>
       <div class="tp-head-actions">
         <button type="button" class="tp-icon-btn" id="tpMinBtn" title="最小化">−</button>
         <button type="button" class="tp-icon-btn" id="tpCloseBtn" title="关闭" aria-label="关闭配色面板">×</button>
       </div>
     </div>
     <div class="tp-tabs" role="tablist" aria-label="明暗主题分类">
-      <button type="button" class="tp-tab" role="tab" data-tp-tab="light">浅色 Light (6)</button>
-      <button type="button" class="tp-tab" role="tab" data-tp-tab="dark">深色 Dark (6)</button>
+      <button type="button" class="tp-tab" role="tab" data-tp-tab="light" data-i18n="tpLightGroup">浅色 Light (6)</button>
+      <button type="button" class="tp-tab" role="tab" data-tp-tab="dark" data-i18n="tpDarkGroup">深色 Dark (6)</button>
     </div>
     <div class="tp-list" id="tpList"></div>
     <div class="tp-foot">
-      <span class="tp-hint">分别记忆浅色与深色偏好</span>
-      <button type="button" class="btn btn-sm" id="tpResetBtn">恢复默认</button>
+      <span class="tp-hint" data-i18n="tpSub">分别记忆浅色与深色偏好</span>
+      <button type="button" class="btn btn-sm" id="tpResetBtn" data-i18n="tpReset">恢复默认</button>
     </div>
   </aside>
 
-  <script type="module" src="./js/app.js?v=2.3.13"></script>
+  <script type="module" src="./js/app.js?v=2.3.14"></script>
 </body>
 
 </html>

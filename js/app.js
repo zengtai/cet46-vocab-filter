@@ -24,11 +24,25 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.3.11";
-import { initThemeSwitcher } from "./themes.js?v=2.3.11";
+} from "./core.js?v=2.3.14";
+import { initThemeSwitcher } from "./themes.js?v=2.3.14";
+import {
+  applyStaticI18n,
+  getDefaultDeckId,
+  getLang,
+  getOrderedDecks,
+  isEn,
+  setLang,
+  t,
+  tAffixGroup,
+  tAffixHint,
+  tAffixLabel,
+  tDeckMeta,
+  tTopic,
+} from "./i18n.js?v=2.3.14";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
-const APP_VERSION = "v2.3.1";
+const APP_VERSION = "v2.3.2";
 const DATA_VERSION = "2.3.11";
 const STORAGE_KEY = "evf_state_v2";
 const SCHEMES_KEY = "evf_schemes_v2";
@@ -242,18 +256,18 @@ function applyTheme(theme) {
   const isDark = state.ui.theme === "dark";
   if (isDark) {
     document.documentElement.setAttribute("data-theme", "dark");
-    if (themeToggleText) themeToggleText.textContent = "浅色模式";
+    if (themeToggleText) themeToggleText.textContent = t("lightModeBtn");
     if (themeToggleIcon) themeToggleIcon.innerHTML = SUN_PATHS;
   } else {
     document.documentElement.removeAttribute("data-theme");
-    if (themeToggleText) themeToggleText.textContent = "深色模式";
+    if (themeToggleText) themeToggleText.textContent = t("darkModeBtn");
     if (themeToggleIcon) themeToggleIcon.innerHTML = MOON_PATHS;
   }
   if (mobileThemeToggleBtn) {
     const svg = mobileThemeToggleBtn.querySelector("svg");
     const sp = mobileThemeToggleBtn.querySelector("span");
     if (svg) svg.innerHTML = isDark ? SUN_PATHS : MOON_PATHS;
-    if (sp) sp.textContent = isDark ? "浅色" : "深色";
+    if (sp) sp.textContent = isDark ? t("mobileThemeLightShort") : t("mobileThemeShort");
   }
   safeSetLS("vocab_filter_theme", state.ui.theme);
   if (themeSwitcherCtrl) themeSwitcherCtrl.syncMode(state.ui.theme);
@@ -367,10 +381,10 @@ function createAffixChip(item) {
   const on = state.filter.affixes.includes(item.pattern);
   chip.classList.toggle("active", on);
   chip.setAttribute("aria-pressed", on ? "true" : "false");
-  chip.appendChild(document.createTextNode(item.label));
+  chip.appendChild(document.createTextNode(tAffixLabel(item.label)));
   const hint = document.createElement("span");
   hint.className = "hint";
-  hint.textContent = item.hint;
+  hint.textContent = tAffixHint(item.hint);
   chip.appendChild(hint);
   chip.onclick = () => {
     if (state.filter.affixes.includes(item.pattern)) {
@@ -410,21 +424,34 @@ function renderAffixTabPanels() {
   affixGroupsContainer.replaceChildren(frag);
 }
 
-affixTabGroups.forEach((group, idx) => {
-  const tabBtn = document.createElement("button");
-  tabBtn.type = "button";
-  tabBtn.className = "affix-tab-btn";
-  tabBtn.setAttribute("role", "tab");
-  tabBtn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
-  tabBtn.dataset.tabIdx = String(idx);
-  tabBtn.appendChild(document.createTextNode(group.title));
-  const cnt = document.createElement("span");
-  cnt.className = "affix-tab-cnt";
-  cnt.hidden = true;
-  tabBtn.appendChild(cnt);
-  tabBtn.onclick = () => setActiveAffixTab(idx);
-  affixTabsEl.appendChild(tabBtn);
-});
+function renderAffixTabs() {
+  const frag = document.createDocumentFragment();
+  affixTabGroups.forEach((group, idx) => {
+    const tabBtn = document.createElement("button");
+    tabBtn.type = "button";
+    tabBtn.className = "affix-tab-btn";
+    tabBtn.setAttribute("role", "tab");
+    tabBtn.setAttribute("aria-selected", idx === activeAffixTabIdx ? "true" : "false");
+    tabBtn.dataset.tabIdx = String(idx);
+    tabBtn.appendChild(document.createTextNode(tAffixGroup(group.title)));
+    const cnt = document.createElement("span");
+    cnt.className = "affix-tab-cnt";
+    cnt.hidden = true;
+    tabBtn.appendChild(cnt);
+    tabBtn.onclick = () => setActiveAffixTab(idx);
+    frag.appendChild(tabBtn);
+  });
+  affixTabsEl.replaceChildren(frag);
+}
+
+function renderTypingDrills() {
+  if (!typingGroup || !typingDrillsContainer) return;
+  const frag = document.createDocumentFragment();
+  typingGroup.items.forEach((item) => frag.appendChild(createAffixChip(item)));
+  typingDrillsContainer.replaceChildren(frag);
+}
+
+renderAffixTabs();
 renderAffixTabPanels();
 
 document.getElementById("affixSortToggleBtn").onclick = (e) => {
@@ -433,9 +460,7 @@ document.getElementById("affixSortToggleBtn").onclick = (e) => {
   renderAffixTabPanels();
 };
 
-if (typingGroup && typingDrillsContainer) {
-  typingGroup.items.forEach((item) => typingDrillsContainer.appendChild(createAffixChip(item)));
-}
+renderTypingDrills();
 
 document.getElementById("clearAffixBtn").onclick = () => {
   state.filter.affixes = state.filter.affixes.filter((p) => !affixOnlyPatterns.has(p));
@@ -450,7 +475,8 @@ document.getElementById("clearTypingBtn").onclick = () => {
 };
 
 // ===== Sync Controls From State =====
-function populateLevelsForDeck(deckMeta) {
+function populateLevelsForDeck(rawDeckMeta) {
+  const deckMeta = tDeckMeta(rawDeckMeta);
   const group = document.getElementById("levelFilterGroup");
   const levelField = document.getElementById("levelField");
   const headwordField = document.getElementById("headwordField");
@@ -489,7 +515,7 @@ function populateLevelsForDeck(deckMeta) {
   const showHw = deckMeta ? Boolean(deckMeta.hasHeadwordFlag) : state.library.records.some((w) => !w.is_headword);
   headwordField.hidden = !showHw;
   const hwOnlyBtn = document.querySelector('#headwordFilterGroup button[data-headword="HEAD"]');
-  if (hwOnlyBtn) hwOnlyBtn.title = deckMeta?.headwordOnlyLabel || "仅主词头（核心词）";
+  if (hwOnlyBtn) hwOnlyBtn.title = deckMeta?.headwordOnlyLabel || t("headwordOnlyShort");
 
   const hasFreq = state.library.records.some((r) => Boolean(r.freq_tier));
   document.getElementById("freqField").hidden = !hasFreq;
@@ -499,33 +525,36 @@ function populateLevelsForDeck(deckMeta) {
 
 function populateTopics(filterQuery = "") {
   const topicSet = new Set();
-  state.library.records.forEach((w) => w.topics.forEach((t) => topicSet.add(t)));
+  state.library.records.forEach((w) => w.topics.forEach((tp) => topicSet.add(tp)));
   const sel = document.getElementById("topicFilter");
   const q = filterQuery.trim().toLowerCase();
 
-  sel.innerHTML = '<option value="ALL">全部主题</option>';
+  sel.innerHTML = `<option value="ALL">${t("topicAll")}</option>`;
   const sceneKeys = TOPIC_ORDER.filter((k) => topicSet.has(k));
   const extraKeys = Array.from(topicSet).filter((k) => k !== "general" && !TOPIC_ORDER.includes(k)).sort();
-  const matchedScenes = [...sceneKeys, ...extraKeys].filter((k) => !q || getTopicLabel(k).toLowerCase().includes(q) || k.includes(q));
+  let matchedScenes = [...sceneKeys, ...extraKeys].filter((k) => !q || tTopic(k, getTopicLabel(k)).toLowerCase().includes(q) || k.includes(q));
+  if (isEn()) {
+    matchedScenes = [...matchedScenes].sort((a, b) => tTopic(a, getTopicLabel(a)).localeCompare(tTopic(b, getTopicLabel(b)), "en"));
+  }
 
   if (matchedScenes.length) {
     const grp = document.createElement("optgroup");
-    grp.label = "具体场景主题（高精度）";
-    matchedScenes.forEach((t) => {
+    grp.label = isEn() ? "Scene Topics (High Precision)" : "具体场景主题（高精度）";
+    matchedScenes.forEach((tp) => {
       const opt = document.createElement("option");
-      opt.value = t;
-      opt.textContent = getTopicLabel(t);
+      opt.value = tp;
+      opt.textContent = tTopic(tp, getTopicLabel(tp));
       grp.appendChild(opt);
     });
     sel.appendChild(grp);
   }
 
-  if (topicSet.has("general") && (!q || getTopicLabel("general").toLowerCase().includes(q) || "general".includes(q))) {
+  if (topicSet.has("general") && (!q || tTopic("general", getTopicLabel("general")).toLowerCase().includes(q) || "general".includes(q))) {
     const grp = document.createElement("optgroup");
-    grp.label = "通用词条";
+    grp.label = isEn() ? "General" : "通用词条";
     const opt = document.createElement("option");
     opt.value = "general";
-    opt.textContent = getTopicLabel("general");
+    opt.textContent = tTopic("general", getTopicLabel("general"));
     grp.appendChild(opt);
     sel.appendChild(grp);
   }
@@ -853,17 +882,18 @@ function renderKpis() {
   document.getElementById("kpiExported").textContent = isReady ? E.toLocaleString() : "—";
 
   const cov = isReady && N > 0 ? `${((M / N) * 100).toFixed(1)}%` : "—";
-  document.getElementById("kpiCoverage").textContent = `覆盖比例 ${cov}`;
-  document.getElementById("kpiDeckSub").textContent = isReady ? (state.library.meta?.shortName || "当前词库") : "加载中…";
+  document.getElementById("kpiCoverage").textContent = `${t("kpiCoveragePrefix")} ${cov}`;
+  const localizedMeta = tDeckMeta(state.library.meta);
+  document.getElementById("kpiDeckSub").textContent = isReady ? (localizedMeta?.shortName || t("deckLabel")) : t("kpiWaiting");
 
   const expSubMap = {
-    all: "全部命中词",
-    batch: `第 ${state.sample.groupIndex} / ${state.derived.totalGroups} 组`,
-    sample: `随机抽样 · 种子 #${state.sample.seed}`,
+    all: t("exportAll"),
+    batch: isEn() ? `Batch ${state.sample.groupIndex} / ${state.derived.totalGroups}` : `第 ${state.sample.groupIndex} / ${state.derived.totalGroups} 组`,
+    sample: isEn() ? `Random · Seed #${state.sample.seed}` : `随机抽样 · 种子 #${state.sample.seed}`,
   };
   const expSubEl = document.getElementById("kpiExportSub");
   if (isReady && state.derived.clampedNotice) {
-    expSubEl.textContent = `命中不足，按全部 ${E.toLocaleString()} 词导出`;
+    expSubEl.textContent = isEn() ? `Exporting all ${E.toLocaleString()} matched` : `命中不足，按全部 ${E.toLocaleString()} 词导出`;
     expSubEl.classList.add("is-warn");
   } else {
     expSubEl.textContent = isReady ? expSubMap[state.sample.mode] : "—";
@@ -880,19 +910,19 @@ function renderExportControls() {
   document.getElementById("resampleWrap").hidden = mode !== "sample";
 
   if (mode === "batch") {
-    document.getElementById("batchIndicator").textContent = `第 ${state.sample.groupIndex} / ${state.derived.totalGroups} 组`;
+    document.getElementById("batchIndicator").textContent = isEn() ? `Batch ${state.sample.groupIndex} / ${state.derived.totalGroups}` : `第 ${state.sample.groupIndex} / ${state.derived.totalGroups} 组`;
     document.getElementById("prevBatchBtn").disabled = state.sample.groupIndex <= 1;
     document.getElementById("nextBatchBtn").disabled = state.sample.groupIndex >= state.derived.totalGroups;
   }
   if (mode === "sample") {
-    document.getElementById("seedDisplay").textContent = `种子 #${state.sample.seed}`;
+    document.getElementById("seedDisplay").textContent = isEn() ? `Seed #${state.sample.seed}` : `种子 #${state.sample.seed}`;
   }
 
   const canExport = state.library.status === "ready" && state.derived.valid && state.derived.ordered.length > 0;
   document.getElementById("copyBtn").disabled = !canExport;
   const copyLbl = document.getElementById("copyBtnLabel");
   if (copyLbl) {
-    copyLbl.textContent = canExport ? `复制词表 (${state.derived.ordered.length.toLocaleString()})` : "复制词表";
+    copyLbl.textContent = canExport ? `${t("copyBtn")} (${state.derived.ordered.length.toLocaleString()})` : t("copyBtn");
   }
   document.getElementById("downloadBtn").disabled = !canExport;
   const csvBtn = document.getElementById("downloadCsvBtn");
@@ -943,7 +973,7 @@ function renderExportControls() {
       hintEl.replaceChildren(frag);
     } else {
       hintEl.classList.remove("is-warn");
-      hintEl.textContent = "与「复制词表」及「下载 .txt」内容完全一致";
+      hintEl.textContent = t("plainHintDefault");
     }
   }
 }
@@ -1006,56 +1036,59 @@ function renderActiveFilters() {
   const items = [];
   const f = state.filter;
 
-  if (f.levels.length) items.push({ label: `${state.library.meta?.isIrregularDeck ? "规律" : "级别"}: ${f.levels.join(" / ")}`, clear: () => { f.levels = []; onFilterChanged(); } });
+  const en = isEn();
+  if (f.levels.length) items.push({ label: `${state.library.meta?.isIrregularDeck ? (en ? "Pattern" : "规律") : (en ? "Level" : "级别")}: ${f.levels.join(" / ")}`, clear: () => { f.levels = []; onFilterChanged(); } });
   if (Array.isArray(f.inDecks) && f.inDecks.length) {
     const dkLbl = f.inDecks.map((id) => IN_DECK_LABELS[id] || id).join(" / ");
-    items.push({ label: `词库范围: ${dkLbl}`, clear: () => { f.inDecks = []; onFilterChanged(); } });
+    items.push({ label: `${en ? "Decks" : "词库范围"}: ${dkLbl}`, clear: () => { f.inDecks = []; onFilterChanged(); } });
   }
-  if (f.pos.length) items.push({ label: `词性: ${f.pos.join(" / ")}`, clear: () => { f.pos = []; onFilterChanged(); } });
-  if (f.freq !== "ALL") items.push({ label: `频次: ${FREQ_CHIP_LABELS[f.freq] || f.freq}`, clear: () => { f.freq = "ALL"; onFilterChanged(); } });
-  if (f.topic !== "ALL") items.push({ label: `主题: ${getTopicLabel(f.topic)}`, clear: () => { f.topic = "ALL"; onFilterChanged(); } });
-  if (f.minLen !== "" || f.maxLen !== "") items.push({ label: `词长: ${f.minLen || "不限"} ~ ${f.maxLen || "不限"}`, clear: () => { f.minLen = ""; f.maxLen = ""; onFilterChanged(); } });
-  if (f.letters.length) items.push({ label: `首字母: ${f.letters.join(", ")}`, clear: () => { f.letters = []; onFilterChanged(); } });
-  if (f.headword !== "ALL") items.push({ label: `词条: ${state.library.meta?.headwordOnlyLabel || "仅主词头"}`, clear: () => { f.headword = "ALL"; onFilterChanged(); } });
-  if (f.phrase !== "ALL") items.push({ label: `形态: ${f.phrase === "PHRASE_ONLY" ? "仅短语" : "仅单词"}`, clear: () => { f.phrase = "ALL"; onFilterChanged(); } });
-  if (f.symbol !== "keep") items.push({ label: `符号: ${SYMBOL_CHIP_LABELS[f.symbol] || f.symbol}`, clear: () => { f.symbol = "keep"; onFilterChanged(); } });
-  if (f.spelling !== "ALL") items.push({ label: `英美: ${SPELLING_CHIP_LABELS[f.spelling] || f.spelling}`, clear: () => { f.spelling = "ALL"; onFilterChanged(); } });
+  if (f.pos.length) items.push({ label: `${en ? "POS" : "词性"}: ${f.pos.join(" / ")}`, clear: () => { f.pos = []; onFilterChanged(); } });
+  if (f.freq !== "ALL") items.push({ label: `${en ? "Freq" : "频次"}: ${en ? ({ PRACTICAL: "High", medium: "Mid", rare: "Low" }[f.freq] || f.freq) : (FREQ_CHIP_LABELS[f.freq] || f.freq)}`, clear: () => { f.freq = "ALL"; onFilterChanged(); } });
+  if (f.topic !== "ALL") items.push({ label: `${en ? "Topic" : "主题"}: ${tTopic(f.topic, getTopicLabel(f.topic))}`, clear: () => { f.topic = "ALL"; onFilterChanged(); } });
+  if (f.minLen !== "" || f.maxLen !== "") items.push({ label: `${en ? "Len" : "词长"}: ${f.minLen || (en ? "Any" : "不限")} ~ ${f.maxLen || (en ? "Any" : "不限")}`, clear: () => { f.minLen = ""; f.maxLen = ""; onFilterChanged(); } });
+  if (f.letters.length) items.push({ label: `${en ? "A–Z" : "首字母"}: ${f.letters.join(", ")}`, clear: () => { f.letters = []; onFilterChanged(); } });
+  if (f.headword !== "ALL") items.push({ label: `${en ? "Scope" : "词条"}: ${tDeckMeta(state.library.meta)?.headwordOnlyLabel || t("headwordOnlyShort")}`, clear: () => { f.headword = "ALL"; onFilterChanged(); } });
+  if (f.phrase !== "ALL") items.push({ label: `${en ? "Form" : "形态"}: ${f.phrase === "PHRASE_ONLY" ? t("phraseOnly") : t("phraseWord")}`, clear: () => { f.phrase = "ALL"; onFilterChanged(); } });
+  if (f.symbol !== "keep") items.push({ label: `${en ? "Symbol" : "符号"}: ${en ? ({ only: "Symbols Only", exclude: "Letters Only", strip: "Strip Symbols" }[f.symbol] || f.symbol) : (SYMBOL_CHIP_LABELS[f.symbol] || f.symbol)}`, clear: () => { f.symbol = "keep"; onFilterChanged(); } });
+  if (f.spelling !== "ALL") items.push({ label: `${en ? "US/UK" : "英美"}: ${en ? ({ ONLY_US: "Prefer US", ONLY_UK: "Prefer UK", US_UK: "US/UK Diff" }[f.spelling] || f.spelling) : (SPELLING_CHIP_LABELS[f.spelling] || f.spelling)}`, clear: () => { f.spelling = "ALL"; onFilterChanged(); } });
   if (Array.isArray(f.irregular) && f.irregular.length) {
-    const irrLbl = f.irregular.length === 4 ? "全部不规则动词" : f.irregular.join(" / ");
-    items.push({ label: `不规则: ${irrLbl}`, clear: () => { f.irregular = []; onFilterChanged(); } });
+    const irrLbl = f.irregular.length === 4 ? (en ? "All Irregular" : "全部不规则动词") : f.irregular.join(" / ");
+    items.push({ label: `${en ? "Irregular" : "不规则"}: ${irrLbl}`, clear: () => { f.irregular = []; onFilterChanged(); } });
   }
-  if (f.keyword.trim()) items.push({ label: `${f.regexMode ? "正则" : "关键词"}: ${f.keyword.trim()}`, clear: () => { f.keyword = ""; onFilterChanged(); } });
+  if (f.keyword.trim()) items.push({ label: `${f.regexMode ? (en ? "Regex" : "正则") : (en ? "Query" : "关键词")}: ${f.keyword.trim()}`, clear: () => { f.keyword = ""; onFilterChanged(); } });
   if (f.affixes.length) {
     const affixSel = f.affixes.filter((p) => affixOnlyPatterns.has(p));
     const typingSel = f.affixes.filter((p) => typingOnlyPatterns.has(p));
     const otherSel = f.affixes.filter((p) => !affixOnlyPatterns.has(p) && !typingOnlyPatterns.has(p));
     if (affixSel.length || otherSel.length) {
       const merged = [...affixSel, ...otherSel];
-      const lbls = merged.map((p) => AFFIX_LABEL_MAP.get(p) || p);
-      items.push({ label: `词缀: ${lbls.join(" / ")}`, clear: () => { f.affixes = f.affixes.filter((p) => !merged.includes(p)); onFilterChanged(); } });
+      const lbls = merged.map((p) => tAffixLabel(AFFIX_LABEL_MAP.get(p) || p));
+      items.push({ label: `${en ? "Affix" : "词缀"}: ${lbls.join(" / ")}`, clear: () => { f.affixes = f.affixes.filter((p) => !merged.includes(p)); onFilterChanged(); } });
     }
     if (typingSel.length) {
-      const lbls = typingSel.map((p) => AFFIX_LABEL_MAP.get(p) || p);
-      items.push({ label: `指法: ${lbls.join(" / ")}`, clear: () => { f.affixes = f.affixes.filter((p) => !typingOnlyPatterns.has(p)); onFilterChanged(); } });
+      const lbls = typingSel.map((p) => tAffixLabel(AFFIX_LABEL_MAP.get(p) || p));
+      items.push({ label: `${en ? "Drill" : "指法"}: ${lbls.join(" / ")}`, clear: () => { f.affixes = f.affixes.filter((p) => !typingOnlyPatterns.has(p)); onFilterChanged(); } });
     }
   }
   if (state.sample.mode !== "all") {
     items.push({
-      label: state.sample.mode === "batch" ? `固定分组 (${state.sample.count}词)` : `随机抽样 (${state.sample.count}词)`,
+      label: state.sample.mode === "batch"
+        ? (en ? `Batch (${state.sample.count})` : `固定分组 (${state.sample.count}词)`)
+        : (en ? `Sample (${state.sample.count})` : `随机抽样 (${state.sample.count}词)`),
       clear: () => { state.sample.mode = "all"; recomputeSampleAndFormat(); },
     });
   }
-  if (state.format.sort !== "default") items.push({ label: `排序: ${SORT_CHIP_LABELS[state.format.sort] || state.format.sort}`, clear: () => { state.format.sort = "default"; recomputeFormatOnly(); } });
-  if (state.format.lowercase) items.push({ label: "全部转小写", clear: () => { state.format.lowercase = false; recomputeFormatOnly(); } });
+  if (state.format.sort !== "default") items.push({ label: `${en ? "Sort" : "排序"}: ${en ? ({ freq_desc: "High Freq", freq_asc: "Low Freq", len_asc: "Shortest", len_desc: "Longest" }[state.format.sort] || state.format.sort) : (SORT_CHIP_LABELS[state.format.sort] || state.format.sort)}`, clear: () => { state.format.sort = "default"; recomputeFormatOnly(); } });
+  if (state.format.lowercase) items.push({ label: t("lowercaseLabel"), clear: () => { state.format.lowercase = false; recomputeFormatOnly(); } });
   const ip = Array.isArray(state.format.irrParts) ? state.format.irrParts : ["base"];
   if (ip.length !== 1 || ip[0] !== "base") {
-    const partNames = { base: "原形", past: "过去式", pp: "过去分词" };
-    const varNames = { us: "美式", uk: "英式", all: "全部变体" };
+    const partNames = { base: t("irrBase"), past: t("irrPast"), pp: t("irrPp") };
+    const varNames = { us: t("irrUs"), uk: t("irrUk"), all: t("irrAll") };
     const desc = ip.map((k) => partNames[k] || k).join("+")
-      + (state.format.irrStyle === "table" && ip.length > 1 ? " · 对照" : "")
+      + (state.format.irrStyle === "table" && ip.length > 1 ? ` · ${t("irrTableLabel")}` : "")
       + ` (${varNames[state.format.irrVariant || "us"]})`;
     items.push({
-      label: `导出形态: ${desc}`,
+      label: `${t("irrFormLabel")}: ${desc}`,
       clear: () => {
         state.format.irrParts = ["base"];
         state.format.irrStyle = "expand";
@@ -1068,13 +1101,13 @@ function renderActiveFilters() {
   const frag = document.createDocumentFragment();
   const lbl = document.createElement("span");
   lbl.className = "active-filters-label";
-  lbl.textContent = items.length ? `已启用 ${items.length} 项：` : "当前筛选：";
+  lbl.textContent = items.length ? (en ? `Active (${items.length}):` : `已启用 ${items.length} 项：`) : (en ? "Filters:" : "当前筛选：");
   frag.appendChild(lbl);
 
   if (!items.length) {
     const empty = document.createElement("span");
     empty.className = "kpi-sub";
-    empty.textContent = "默认全量（未启用过滤条件）";
+    empty.textContent = t("activeFiltersNone");
     frag.appendChild(empty);
   } else {
     items.forEach((it) => {
@@ -1207,9 +1240,9 @@ function renderPreview() {
     const div = document.createElement("div");
     div.className = "empty-state";
     const strong = document.createElement("strong");
-    strong.textContent = "没有匹配的词汇";
+    strong.textContent = t("emptyTitle");
     const span = document.createElement("span");
-    span.textContent = "建议放宽筛选条件，或点击「重置全部筛选」恢复全量词表。";
+    span.textContent = t("emptyDesc");
     div.appendChild(strong);
     div.appendChild(span);
     container.replaceChildren(div);
@@ -1242,7 +1275,9 @@ function renderPreview() {
     const footerH = pager.hidden ? 0 : (pager.offsetHeight || 40);
     dbSection.style.setProperty("--preview-footer-h", `${footerH}px`);
   }
-  document.getElementById("pageIndicator").textContent = `第 ${state.ui.previewPage} / ${totalPages} 页（共 ${words.length.toLocaleString()} 词）`;
+  document.getElementById("pageIndicator").textContent = isEn()
+    ? `Page ${state.ui.previewPage} / ${totalPages} (${words.length.toLocaleString()} words)`
+    : `第 ${state.ui.previewPage} / ${totalPages} 页（共 ${words.length.toLocaleString()} 词）`;
   document.getElementById("prevPageBtn").disabled = state.ui.previewPage <= 1;
   document.getElementById("nextPageBtn").disabled = state.ui.previewPage >= totalPages;
   const jumpInput = document.getElementById("pageJumpInput");
@@ -1269,9 +1304,9 @@ function renderPreview() {
     const freqSort = state.format.sort === "freq_desc" ? "↓" : (state.format.sort === "freq_asc" ? "↑" : "↕");
     const freqActive = state.format.sort === "freq_desc" || state.format.sort === "freq_asc" ? " is-active" : "";
     if (isIrrDeck) {
-      thead.innerHTML = `<tr><th>#</th><th>原形</th><th>过去式</th><th>过去分词</th><th>规律</th><th><button type="button" class="th-sort-btn${freqActive}" data-sort-col="freq" title="点击按日常词频高频/低频切换">收录词库与标注 <span class="th-sort-arrow">${freqSort}</span></button></th></tr>`;
+      thead.innerHTML = `<tr><th>#</th><th>${t("irrBase")}</th><th>${t("colPast")}</th><th>${t("colPp")}</th><th>${t("colPattern")}</th><th><button type="button" class="th-sort-btn${freqActive}" data-sort-col="freq">${t("colInDecks")} <span class="th-sort-arrow">${freqSort}</span></button></th></tr>`;
     } else {
-      thead.innerHTML = `<tr><th>#</th><th>词条</th><th>词性</th><th><button type="button" class="th-sort-btn${lenActive}" data-sort-col="len" title="点击按词长升序/降序切换">长度 <span class="th-sort-arrow">${lenSort}</span></button></th><th>级别</th><th><button type="button" class="th-sort-btn${freqActive}" data-sort-col="freq" title="点击按日常词频高频/低频切换">标注 <span class="th-sort-arrow">${freqSort}</span></button></th></tr>`;
+      thead.innerHTML = `<tr><th>#</th><th>${t("colWord")}</th><th>${t("colPos")}</th><th><button type="button" class="th-sort-btn${lenActive}" data-sort-col="len">${t("colLen")} <span class="th-sort-arrow">${lenSort}</span></button></th><th>${t("colLevel")}</th><th><button type="button" class="th-sort-btn${freqActive}" data-sort-col="freq">${t("colMeta")} <span class="th-sort-arrow">${freqSort}</span></button></th></tr>`;
     }
     table.appendChild(thead);
 
@@ -1654,9 +1689,11 @@ function renderPresetCardsForDeck(isIrrDeck) {
   const grid = document.querySelector(".preset-grid");
   if (!grid) return;
   const list = isIrrDeck ? IRREGULAR_PRESET_LIST : STANDARD_PRESET_LIST;
-  grid.innerHTML = list.map((p) => (
-    `<button type="button" class="preset-btn" data-preset="${p.id}"><strong>${p.name}</strong><span>${p.sub}</span></button>`
-  )).join("");
+  grid.innerHTML = list.map((p) => {
+    const nm = t(`preset_${p.id}_name`) || p.name;
+    const sb = t(`preset_${p.id}_sub`) || p.sub;
+    return `<button type="button" class="preset-btn" data-preset="${p.id}"><strong>${nm}</strong><span>${sb}</span></button>`;
+  }).join("");
   bindPresetButtonHandlers();
   updatePresetStatusUI();
 }
@@ -1764,14 +1801,19 @@ document.getElementById("resetFiltersBtn").onclick = () => resetAllFilters(false
 document.getElementById("sidebarResetBtn").onclick = () => resetAllFilters(false);
 
 // ===== Deck Loading (Async Race Guard + Filter Migration, FLT-01 / QA-03) =====
-function updateHeaderMeta(deckMeta) {
-  const shortName = deckMeta?.shortName || "英语词库";
+function updateHeaderMeta(rawDeckMeta) {
+  const deckMeta = tDeckMeta(rawDeckMeta);
+  const shortName = deckMeta?.shortName || (isEn() ? "English Vocab" : "英语词库");
   const badgePrefix = deckMeta?.badge ? `${deckMeta.badge} · ` : "";
-  document.getElementById("siteTitleText").textContent = `${shortName} 词汇筛选工作台`;
-  document.getElementById("deckBadge").textContent = `${badgePrefix}${state.library.records.length.toLocaleString()} 词`;
+  document.getElementById("siteTitleText").textContent = isEn() ? `${shortName} · Vocab Filter` : `${shortName} 词汇筛选工作台`;
+  document.getElementById("deckBadge").textContent = isEn()
+    ? `${badgePrefix}${state.library.records.length.toLocaleString()} words`
+    : `${badgePrefix}${state.library.records.length.toLocaleString()} 词`;
   const mobTag = document.getElementById("mobileDeckTag");
   if (mobTag) mobTag.textContent = shortName;
-  document.getElementById("footerSourceText").textContent = `English Vocab Filter ${APP_VERSION} · 数据来源：${deckMeta?.source || deckMeta?.name || "自定义"} · 仅供学习与教学参考`;
+  document.getElementById("footerSourceText").textContent = isEn()
+    ? `English Vocab Filter ${APP_VERSION} · Source: ${deckMeta?.source || deckMeta?.name || "Custom"}`
+    : `English Vocab Filter ${APP_VERSION} · 数据来源：${deckMeta?.source || deckMeta?.name || "自定义"} · 仅供学习与教学参考`;
 }
 
 function mountDeckData(rawData, deckMeta, isInitial = false) {
@@ -2980,37 +3022,80 @@ async function initApp() {
     state.format = saved.format;
   }
 
-  showStatus("正在加载词库清单 ./vocab/manifest.json …", "info");
+function populateDeckSelector() {
+  const selector = document.getElementById("deckSelector");
+  if (!selector || !state.library.manifest) return;
+  const currentVal = state.library.id || selector.value;
+  selector.innerHTML = "";
+  const ordered = getOrderedDecks(state.library.manifest.decks || []).map((d) => tDeckMeta(d));
+  const grouped = new Map();
+  ordered.forEach((d) => {
+    const g = d.group || "";
+    if (!grouped.has(g)) grouped.set(g, []);
+    grouped.get(g).push(d);
+  });
+  grouped.forEach((list, groupName) => {
+    const host = groupName ? document.createElement("optgroup") : selector;
+    if (groupName) {
+      host.label = groupName;
+      selector.appendChild(host);
+    }
+    list.forEach((d) => {
+      const opt = document.createElement("option");
+      opt.value = d.id;
+      opt.textContent = d.name;
+      host.appendChild(opt);
+    });
+  });
+  if (currentVal && Array.from(selector.options).some((o) => o.value === currentVal)) {
+    selector.value = currentVal;
+  }
+}
+
+function applyLanguage(lang) {
+  setLang(lang);
+  applyStaticI18n();
+  applyTheme(state.ui.theme);
+  renderAffixTabs();
+  renderAffixTabPanels();
+  renderTypingDrills();
+  if (state.library.manifest) {
+    populateDeckSelector();
+  }
+  if (state.library.status === "ready") {
+    populateLevelsForDeck(state.library.meta);
+    populateTopics("");
+    renderPresetCardsForDeck(Boolean(state.library.meta?.isIrregularDeck));
+    updateHeaderMeta(state.library.meta);
+    syncControlsFromState();
+    renderKpis();
+    renderExportControls();
+    renderActiveFilters();
+    renderPreview();
+  }
+  syncAllNotionSelects();
+}
+
+const langToggleBtn = document.getElementById("langToggleBtn");
+const mobileLangToggleBtn = document.getElementById("mobileLangToggleBtn");
+const handleToggleLang = () => applyLanguage(getLang() === "en" ? "zh" : "en");
+if (langToggleBtn) langToggleBtn.onclick = handleToggleLang;
+if (mobileLangToggleBtn) mobileLangToggleBtn.onclick = handleToggleLang;
+
+  applyStaticI18n();
+  showStatus(t("loadingManifest"), "info");
   try {
     const res = await fetch(`./vocab/manifest.json?v=${DATA_VERSION}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.library.manifest = await res.json();
 
-    const selector = document.getElementById("deckSelector");
-    selector.innerHTML = "";
-    const decks = state.library.manifest.decks || [];
-    const grouped = new Map();
-    decks.forEach((d) => {
-      const g = d.group || "";
-      if (!grouped.has(g)) grouped.set(g, []);
-      grouped.get(g).push(d);
-    });
-    grouped.forEach((list, groupName) => {
-      const host = groupName ? document.createElement("optgroup") : selector;
-      if (groupName) {
-        host.label = groupName;
-        selector.appendChild(host);
-      }
-      list.forEach((d) => {
-        const opt = document.createElement("option");
-        opt.value = d.id;
-        opt.textContent = d.name;
-        host.appendChild(opt);
-      });
-    });
+    populateDeckSelector();
 
-    const targetDeck = urlCfg.deck || saved.deckId || state.library.manifest.defaultDeck || state.library.manifest.decks[0]?.id;
+    const targetDeck = urlCfg.deck || saved.deckId || getDefaultDeckId(state.library.manifest);
     await selectDeckById(targetDeck, true);
+    applyStaticI18n();
+    applyTheme(state.ui.theme);
+    syncAllNotionSelects();
 
     if (allWarnings.length) {
       showStatus(allWarnings.join(" · "), "warn", { autoHideMs: 6000 });
