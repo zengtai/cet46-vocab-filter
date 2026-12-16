@@ -951,8 +951,8 @@ function renderExportControls() {
     if (phraseCnt > 0) {
       const frag = document.createDocumentFragment();
       frag.appendChild(document.createTextNode(isEn()
-        ? `${phraseCnt} space phrases included — space splits them: switch to `
-        : `含 ${phraseCnt} 个短语，空格分隔会拆词：建议切 `));
+        ? `${phraseCnt} phrases split by space — use `
+        : `含 ${phraseCnt} 个短语 — 建议 `));
 
       const newlineBtn = document.createElement("button");
       newlineBtn.type = "button";
@@ -976,7 +976,6 @@ function renderExportControls() {
         onFilterChanged();
       };
       frag.appendChild(wordOnlyBtn);
-      frag.appendChild(document.createTextNode(isEn() ? " (exclude phrases)" : "（排除短语）"));
 
       hintEl.classList.add("is-warn");
       hintEl.replaceChildren(frag);
