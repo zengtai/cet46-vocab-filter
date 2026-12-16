@@ -241,9 +241,7 @@ if (statusCloseBtn) {
 
 // ===== Theme & Font Scale =====
 const fontBtns = Array.from(document.querySelectorAll(".font-btn"));
-const themeToggleBtn = document.getElementById("themeToggleBtn");
-const themeToggleText = document.getElementById("themeToggleText");
-const themeToggleIcon = document.getElementById("themeToggleIcon");
+const themeSegBtns = Array.from(document.querySelectorAll("#themeSegGroup .seg-btn"));
 const mobileThemeToggleBtn = document.getElementById("mobileThemeToggleBtn");
 
 const MOON_PATHS = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
@@ -256,18 +254,19 @@ function applyTheme(theme) {
   const isDark = state.ui.theme === "dark";
   if (isDark) {
     document.documentElement.setAttribute("data-theme", "dark");
-    if (themeToggleText) themeToggleText.textContent = t("lightModeBtn");
-    if (themeToggleIcon) themeToggleIcon.innerHTML = SUN_PATHS;
   } else {
     document.documentElement.removeAttribute("data-theme");
-    if (themeToggleText) themeToggleText.textContent = t("darkModeBtn");
-    if (themeToggleIcon) themeToggleIcon.innerHTML = MOON_PATHS;
   }
+  themeSegBtns.forEach((b) => {
+    const on = b.dataset.themeOpt === state.ui.theme;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
   if (mobileThemeToggleBtn) {
     const svg = mobileThemeToggleBtn.querySelector("svg");
     const sp = mobileThemeToggleBtn.querySelector("span");
-    if (svg) svg.innerHTML = isDark ? SUN_PATHS : MOON_PATHS;
-    if (sp) sp.textContent = isDark ? t("mobileThemeLightShort") : t("mobileThemeShort");
+    if (svg) svg.innerHTML = isDark ? MOON_PATHS : SUN_PATHS;
+    if (sp) sp.textContent = isDark ? t("mobileThemeShort") : t("mobileThemeLightShort");
   }
   safeSetLS("vocab_filter_theme", state.ui.theme);
   if (themeSwitcherCtrl) themeSwitcherCtrl.syncMode(state.ui.theme);
@@ -296,7 +295,15 @@ function toggleTheme() {
   persistState();
 }
 
-themeToggleBtn.onclick = toggleTheme;
+themeSegBtns.forEach((btn) => {
+  btn.onclick = () => {
+    const target = btn.dataset.themeOpt === "dark" ? "dark" : "light";
+    if (state.ui.theme !== target) {
+      applyTheme(target);
+      persistState();
+    }
+  };
+});
 if (mobileThemeToggleBtn) mobileThemeToggleBtn.onclick = toggleTheme;
 
 // ===== Mobile Dual-View Switcher (LAY-02) =====
@@ -3052,9 +3059,19 @@ function populateDeckSelector() {
   }
 }
 
+function syncLangSegUI() {
+  const cur = getLang();
+  document.querySelectorAll("#langSegGroup .seg-btn").forEach((b) => {
+    const on = b.dataset.lang === cur;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
 function applyLanguage(lang) {
   setLang(lang);
   applyStaticI18n();
+  syncLangSegUI();
   applyTheme(state.ui.theme);
   renderAffixTabs();
   renderAffixTabPanels();
@@ -3076,13 +3093,19 @@ function applyLanguage(lang) {
   syncAllNotionSelects();
 }
 
-const langToggleBtn = document.getElementById("langToggleBtn");
+document.querySelectorAll("#langSegGroup .seg-btn").forEach((btn) => {
+  btn.onclick = () => {
+    const target = btn.dataset.lang === "en" ? "en" : "zh";
+    if (getLang() !== target) applyLanguage(target);
+  };
+});
 const mobileLangToggleBtn = document.getElementById("mobileLangToggleBtn");
-const handleToggleLang = () => applyLanguage(getLang() === "en" ? "zh" : "en");
-if (langToggleBtn) langToggleBtn.onclick = handleToggleLang;
-if (mobileLangToggleBtn) mobileLangToggleBtn.onclick = handleToggleLang;
+if (mobileLangToggleBtn) {
+  mobileLangToggleBtn.onclick = () => applyLanguage(getLang() === "en" ? "zh" : "en");
+}
 
   applyStaticI18n();
+  syncLangSegUI();
   showStatus(t("loadingManifest"), "info");
   try {
     const res = await fetch(`./vocab/manifest.json?v=${DATA_VERSION}`);

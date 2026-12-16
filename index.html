@@ -80,7 +80,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.3.14" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.3.15" />
 </head>
 
 <body data-mobile-view="filters">
@@ -397,18 +397,22 @@
             <button type="button" class="font-btn" data-scale="1.25" data-i18n="fontXl" title="大号 · 适合 2K 屏 (125%)">超大</button>
             <button type="button" class="font-btn" data-scale="1.5" data-i18n="fontXxl" title="特大 (150%)">特大</button>
           </div>
-          <button type="button" class="btn-util" id="langToggleBtn" data-i18n-title="langToggleTitle" title="Switch to English UI">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-            <span data-i18n="langToggleLabel">中文</span>
-          </button>
+          <div class="seg-toggle" id="langSegGroup" role="group" aria-label="Language">
+            <button type="button" class="seg-btn active" data-lang="zh" aria-pressed="true" title="中文界面">中</button>
+            <button type="button" class="seg-btn" data-lang="en" aria-pressed="false" title="English UI">EN</button>
+          </div>
           <button type="button" class="btn-util" id="paletteOpenBtn" title="打开配色方案面板（12 套 VS Code 热门主题）">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
             <span data-i18n="paletteBtn">配色</span>
           </button>
-          <button type="button" class="btn-util" id="themeToggleBtn" title="切换浅色/深色模式">
-            <svg class="icon" id="themeToggleIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-            <span id="themeToggleText">深色模式</span>
-          </button>
+          <div class="seg-toggle" id="themeSegGroup" role="group" aria-label="Color Mode">
+            <button type="button" class="seg-btn seg-btn-icon active" data-theme-opt="light" aria-pressed="true" title="浅色模式 / Light Mode" aria-label="Light Mode">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </button>
+            <button type="button" class="seg-btn seg-btn-icon" data-theme-opt="dark" aria-pressed="false" title="深色模式 / Dark Mode" aria-label="Dark Mode">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+          </div>
           <button type="button" class="btn-util" id="helpOpenBtn" title="使用帮助与统计口径说明">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
             <span data-i18n="helpBtn">帮助</span>
@@ -816,7 +820,7 @@
     </div>
   </aside>
 
-  <script type="module" src="./js/app.js?v=2.3.14"></script>
+  <script type="module" src="./js/app.js?v=2.3.15"></script>
 </body>
 
 </html>
