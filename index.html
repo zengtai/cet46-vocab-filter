@@ -80,7 +80,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.3.12" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.3.13" />
 </head>
 
 <body data-mobile-view="filters">
@@ -348,6 +348,14 @@
               </div>
               <div class="pill-group" id="typingDrillsContainer" role="group" aria-label="打字练习专项多选"></div>
             </div>
+            <a class="ext-contextual-card" id="typingExtTip" hidden href="https://chromewebstore.google.com/detail/typing-voice-vocab/caeficghjmlajplnpcfabagpfdefheaj?utm_source=english_vocab_filter" target="_blank" rel="noopener noreferrer">
+              <div class="ext-card-head">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+                <span>配合 Monkeytype / keybr 练习</span>
+                <span class="ext-card-arrow">↗</span>
+              </div>
+              <p class="ext-card-desc">搭配免费扩展 <strong>Typing Voice &amp; Vocab</strong>，边盲打边听离线美/英发音，练后弹出中英释义并一键收生词。</p>
+            </a>
           </div>
         </details>
       </div>
@@ -560,7 +568,13 @@
                 </span>
               </span>
             </div>
-            <span class="plain-format-hint" id="plainFormatHint">与「复制词表」及「下载 .txt」内容完全一致</span>
+            <div class="plain-format-meta">
+              <span class="plain-format-hint" id="plainFormatHint">与「复制词表」及「下载 .txt」内容完全一致</span>
+              <a class="ext-inline-pill" href="https://chromewebstore.google.com/detail/typing-voice-vocab/caeficghjmlajplnpcfabagpfdefheaj?utm_source=english_vocab_filter" target="_blank" rel="noopener noreferrer" title="粘贴到 Monkeytype / keybr 练习？免费安装 Typing Voice &amp; Vocab 扩展，自动播报离线美/英发音并弹出中英释义">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+                <span>配 Monkeytype 发音插件 ↗</span>
+              </a>
+            </div>
           </div>
 
           <div id="previewContent"></div>
@@ -617,6 +631,7 @@
         <footer class="site-footer">
           <div id="footerSourceText">English Vocab Filter v2.3.0 · 仅供学习与教学参考</div>
           <div class="footer-links">
+            <a href="https://chromewebstore.google.com/detail/typing-voice-vocab/caeficghjmlajplnpcfabagpfdefheaj?utm_source=english_vocab_filter" target="_blank" rel="noopener noreferrer">Typing Voice &amp; Vocab 扩展</a>
             <a href="https://github.com/zengtai/english-vocab-filter" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
             <a href="https://github.com/zengtai/english-vocab-filter/blob/main/DATA_AUDIT_REPORT.md" target="_blank" rel="noopener noreferrer">数据审计报告</a>
             <a href="https://github.com/zengtai/english-vocab-filter/issues" target="_blank" rel="noopener noreferrer">反馈与纠错 (Issues)</a>
@@ -710,6 +725,9 @@
       <div class="dialog-hint">
         <strong>5. 快捷操作：</strong>非输入状态下按 <code>←</code> / <code>→</code> 翻页、按 <code>/</code> 快速聚焦关键词搜索；在「词汇详情」或「词卡浏览」中单击任意词条可直接复制该词；点击表格「长度 / 标注」列头可切换排序。
       </div>
+      <div class="dialog-hint">
+        <strong>6. 配套打字背词扩展：</strong>将复制的词表粘贴到 <strong>Monkeytype</strong> 或 <strong>keybr</strong> 练习时，可搭配免费开源理念的 Chrome 扩展 <a href="https://chromewebstore.google.com/detail/typing-voice-vocab/caeficghjmlajplnpcfabagpfdefheaj?utm_source=english_vocab_filter" target="_blank" rel="noopener noreferrer"><strong>Typing Voice &amp; Vocab ↗</strong></a>，享受本地缓存零延迟美/英发音、练后中英释义面板与一键生词本（无账号、无广告）。
+      </div>
     </div>
     <div class="dialog-foot">
       <button type="button" class="btn btn-primary" id="helpCloseFootBtn">知道了</button>
@@ -790,7 +808,7 @@
     </div>
   </aside>
 
-  <script type="module" src="./js/app.js?v=2.3.11"></script>
+  <script type="module" src="./js/app.js?v=2.3.13"></script>
 </body>
 
 </html>

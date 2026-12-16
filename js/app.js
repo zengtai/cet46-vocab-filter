@@ -686,6 +686,8 @@ function updateSectionBadges() {
   setBadge("advancedActiveBadge", adv);
   setBadge("proActiveBadge", pro);
   setBadge("typingActiveBadge", typing);
+  const typingExtTip = document.getElementById("typingExtTip");
+  if (typingExtTip) typingExtTip.hidden = typing === 0;
 }
 
 // ===== Core Recomputation Pipeline =====

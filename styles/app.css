@@ -1750,10 +1750,98 @@ details:not([open]) > summary .chevron {
   gap: 10px;
 }
 
+.plain-format-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
 .plain-format-hint {
   font-size: 0.75rem;
   color: var(--muted);
   line-height: 1.45;
+}
+
+.ext-inline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), transform 0.14s var(--ease-snappy);
+}
+
+.ext-inline-pill:hover {
+  background: var(--active-pill);
+  border-color: var(--accent);
+  text-decoration: none;
+  transform: translateY(-0.5px);
+}
+
+.ext-inline-pill .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.ext-contextual-card {
+  display: block;
+  margin-top: 10px;
+  padding: 9px 10px;
+  border-radius: var(--radius-card);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  text-decoration: none;
+  color: var(--text);
+  transition: background-color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), transform 0.14s var(--ease-snappy);
+}
+
+.ext-contextual-card:hover {
+  background: var(--active-pill);
+  border-color: var(--accent);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.ext-card-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.ext-card-head .icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.ext-card-arrow {
+  margin-left: auto;
+  opacity: 0.85;
+}
+
+.ext-card-desc {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.ext-card-desc strong {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .plain-format-hint.is-warn {

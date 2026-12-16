@@ -3,6 +3,7 @@
 纯静态、零后端的多词库英语词汇筛选与导出工作台，首屏秒开。目前已内置 **6 大分组词库**——**义务教育英语新课标（2022年版 · 1,806 词）**、**大学英语四、六级（CET-4/6 · 8,006 词）**、**牛津官方 Oxford 3000 & 5000（英式/美式各 4,952 词）**、**CEFR-J Wordlist Ver1.6（7,027 词）** 与 **英语不规则动词专项（201 词）**，采用插件化词库架构方便随时扩展。筛选结果支持一键复制、下载 `.txt` 或导出 Excel 兼容 `.csv`，适用于单词复习、制作打印词表、编写练习题、导入记忆卡片工具（如 Anki / Notion），或作为打字练习网站的自定义练习文本。
 
 - **在线使用（GitHub Pages）**：https://zengtai.github.io/english-vocab-filter/
+- **配套 Chrome 扩展（Typing Voice & Vocab）**：[在 Chrome 应用商店免费安装](https://chromewebstore.google.com/detail/typing-voice-vocab/caeficghjmlajplnpcfabagpfdefheaj?utm_source=english_vocab_filter)（在 Monkeytype / keybr 练习复制出的词表时自动播报离线美/英发音、练后弹出中英释义与生词本）
 - **项目仓库**：https://github.com/zengtai/english-vocab-filter
 - **词条纠错 / 问题反馈**：[提交 GitHub Issue](https://github.com/zengtai/english-vocab-filter/issues/new)
 
