@@ -1827,6 +1827,8 @@ function updateHeaderMeta(rawDeckMeta) {
   const shortName = deckMeta?.shortName || (isEn() ? "English Vocab" : "英语词库");
   const badgePrefix = deckMeta?.badge ? `${deckMeta.badge} · ` : "";
   document.getElementById("siteTitleText").textContent = isEn() ? `${shortName} · Vocab Filter` : `${shortName} 词汇筛选工作台`;
+  const groupCrumb = document.getElementById("deckGroupCrumb");
+  if (groupCrumb) groupCrumb.textContent = deckMeta?.group || (isEn() ? "Custom Deck" : "自定义词库");
   document.getElementById("deckBadge").textContent = isEn()
     ? `${badgePrefix}${state.library.records.length.toLocaleString()} words`
     : `${badgePrefix}${state.library.records.length.toLocaleString()} 词`;
