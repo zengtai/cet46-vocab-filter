@@ -753,6 +753,54 @@ export function t(key, vars = null) {
   return str;
 }
 
+const TITLE_EN = {
+  "切换配色主题": "Switch color theme",
+  "切换浅色/深色模式": "Toggle light / dark mode",
+  "使用帮助": "Help & guide",
+  "复制包含筛选与随机种子的可复现链接": "Copy shareable link with filters & random seed",
+  "管理自定义方案及 JSON 导入导出": "Manage saved schemes & JSON import/export",
+  "按字母片段字面匹配": "Literal substring match",
+  "仅显示 2022 义务教育新课标收录的不规则动词": "Show irregular verbs in China 2022 K–9 Curriculum",
+  "仅显示 CET-4/6 收录的不规则动词": "Show irregular verbs in CET-4/6",
+  "仅显示 Oxford 5000 收录的不规则动词": "Show irregular verbs in Oxford 5000",
+  "仅显示 CEFR-J 收录的不规则动词": "Show irregular verbs in CEFR-J",
+  "基于英文语料 wordfreq 词元聚合频次（已合并复数/时态/分词）": "Lemma-level wordfreq Zipf frequency (merges inflections)",
+  "基于英文语料词元聚合频次：日常高频词（Zipf ≥ 4.0）": "High-frequency words (lemma Zipf ≥ 4.0)",
+  "基于英文语料词元聚合频次：中频进阶词（Zipf 3.0–4.0）": "Mid-frequency words (lemma Zipf 3.0–4.0)",
+  "基于英文语料词元聚合频次：相对低频词（Zipf < 3.0）": "Low-frequency words (lemma Zipf < 3.0)",
+  "过滤纯英式变体": "Exclude UK-only spelling variants",
+  "过滤纯美式变体": "Exclude US-only spelling variants",
+  "仅看全部英美拼写与语法差异词": "Show all US/UK spelling & grammar variants",
+  "切换按常用序或字母 A–Z 排列": "Toggle frequency vs. alphabetical A–Z order",
+  "标准 (100%)": "Standard (100%)",
+  "偏大 (112.5%)": "Large (112.5%)",
+  "大号 · 适合 2K 屏 (125%)": "XL · great for 2K displays (125%)",
+  "特大 (150%)": "XXL (150%)",
+  "打开配色方案面板（12 套 VS Code 热门主题）": "Open theme switcher (12 popular VS Code themes)",
+  "使用帮助与统计口径说明": "Guide & matching rules",
+  "反馈词条错误或功能建议": "Report an issue or suggest a feature",
+  "使用新随机种子重新抽样": "Resample with a new random seed",
+  "固定种子用于分享链接复现同一批随机词": "Seed used by Share link to reproduce this sample",
+  "仅打乱当前导出词表的排列顺序，不重选成员": "Shuffle current export order without resampling",
+  "导出纯文本词表（UTF-8 .txt）": "Download plain-text list (UTF-8 .txt)",
+  "导出含词性、级别、词频与标注的结构化表格（Excel 兼容 UTF-8 CSV）": "Export structured table with POS, level & tags (Excel-ready UTF-8 .csv)",
+  "将大写词条转为纯小写": "Convert all words to lowercase",
+  "包含动词原形": "Include base form",
+  "包含过去式": "Include past simple",
+  "包含过去分词": "Include past participle",
+  "每词按「原形 - 过去式 - 过去分词」对照排版，自动省略重复项（如 cut 仅输出 cut）": "Format each verb as base - past - pp, omitting identical forms (e.g. cut)",
+  "优先美式常用形（如 burned / learned / gotten / dove）": "Prefer common US forms (e.g. burned / learned / gotten / dove)",
+  "优先英式常用形（如 burnt / learnt / got / dived）": "Prefer common UK forms (e.g. burnt / learnt / got / dived)",
+  "保留全部双形态（如 burnt / burned）": "Keep all dual forms (e.g. burnt / burned)",
+  "粘贴到 Monkeytype / keybr 练习？免费安装 Typing Voice & Vocab 扩展，自动播报离线美/英发音并弹出中英释义": "Pasting into Monkeytype / keybr? Pair with free Typing Voice & Vocab Chrome extension for instant offline US/UK audio & definitions",
+  "上一页（快捷键 ←）": "Previous page (shortcut ←)",
+  "下一页（快捷键 →）": "Next page (shortcut →)",
+  "输入页码按回车跳转": "Enter page number and press Enter",
+  "关闭": "Close",
+  "按住此处拖动面板位置": "Drag to move panel",
+  "最小化": "Minimize",
+};
+
 export function applyStaticI18n() {
   document.documentElement.lang = currentLang === "en" ? "en" : "zh-CN";
   document.title = t("pageTitle");
@@ -772,5 +820,15 @@ export function applyStaticI18n() {
   document.querySelectorAll("[data-i18n-title]").forEach((el) => {
     const key = el.dataset.i18nTitle;
     if (key) el.setAttribute("title", t(key));
+  });
+  document.querySelectorAll("[title]").forEach((el) => {
+    if (el.dataset.i18nTitle) return;
+    if (!el.dataset.zhTitle) el.dataset.zhTitle = el.getAttribute("title") || "";
+    const zh = el.dataset.zhTitle;
+    if (currentLang === "en" && TITLE_EN[zh]) {
+      el.setAttribute("title", TITLE_EN[zh]);
+    } else if (currentLang === "zh" && zh) {
+      el.setAttribute("title", zh);
+    }
   });
 }

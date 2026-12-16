@@ -39,7 +39,7 @@ import {
   tAffixLabel,
   tDeckMeta,
   tTopic,
-} from "./i18n.js?v=2.3.17";
+} from "./i18n.js?v=2.3.22";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.3.2";
@@ -1329,8 +1329,10 @@ function renderPreview() {
       tdWord.className = "word-cell";
       tdWord.dataset.copyWord = w.word;
       tdWord.title = w.is_irregular
-        ? `点击复制 · 不规则动词 (${w.irr_pattern} 型：${w.word} → ${w.irr_past} → ${w.irr_pp})`
-        : "点击复制该词条";
+        ? (isEn()
+          ? `Click to copy · Irregular (${w.irr_pattern}: ${w.word} → ${w.irr_past} → ${w.irr_pp})`
+          : `点击复制 · 不规则动词 (${w.irr_pattern} 型：${w.word} → ${w.irr_past} → ${w.irr_pp})`)
+        : (isEn() ? "Click to copy word" : "点击复制该词条");
       tdWord.textContent = w.word;
 
       const tdCol3 = document.createElement("td");
@@ -1339,13 +1341,13 @@ function renderPreview() {
         const spPast = document.createElement("span");
         spPast.className = "irr-forms-cell";
         spPast.textContent = w.irr_past || "—";
-        spPast.title = `过去式：${w.irr_past || "—"}`;
+        spPast.title = `${isEn() ? "Past Simple: " : "过去式："}${w.irr_past || "—"}`;
         tdCol3.appendChild(spPast);
 
         const spPp = document.createElement("span");
         spPp.className = "irr-forms-cell";
         spPp.textContent = w.irr_pp || "—";
-        spPp.title = `过去分词：${w.irr_pp || "—"}`;
+        spPp.title = `${isEn() ? "Past Participle: " : "过去分词："}${w.irr_pp || "—"}`;
         tdCol4.appendChild(spPp);
       } else {
         w.pos.forEach((p) => {
@@ -1407,8 +1409,8 @@ function renderPreview() {
     chip.className = "word-chip";
     chip.dataset.copyWord = w.word;
     chip.title = w.is_irregular
-      ? `${w.word} → ${w.irr_past} → ${w.irr_pp}（点击复制）`
-      : `${w.word}（点击复制）`;
+      ? (isEn() ? `${w.word} → ${w.irr_past} → ${w.irr_pp} (click to copy)` : `${w.word} → ${w.irr_past} → ${w.irr_pp}（点击复制）`)
+      : (isEn() ? `${w.word} (click to copy)` : `${w.word}（点击复制）`);
     const wt = document.createElement("span");
     wt.className = "word-text";
     wt.textContent = w.word;
