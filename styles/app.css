@@ -1798,11 +1798,13 @@ details:not([open]) > summary .chevron {
 }
 
 .plain-format-meta {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex: 1 1 auto;
   flex-wrap: wrap;
-  margin-left: auto;
+  min-width: 0;
 }
 
 .plain-format-hint {
