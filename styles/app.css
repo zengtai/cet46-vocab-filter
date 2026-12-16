@@ -1797,48 +1797,10 @@ details:not([open]) > summary .chevron {
   gap: 10px;
 }
 
-.plain-format-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-  flex: 1 1 auto;
-  flex-wrap: wrap;
-  min-width: 0;
-}
-
 .plain-format-hint {
   font-size: 0.75rem;
   color: var(--muted);
   line-height: 1.45;
-}
-
-.ext-inline-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--accent);
-  background: var(--accent-dim);
-  border: 1px solid var(--accent-border);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), transform 0.14s var(--ease-snappy);
-}
-
-.ext-inline-pill:hover {
-  background: var(--active-pill);
-  border-color: var(--accent);
-  text-decoration: none;
-  transform: translateY(-0.5px);
-}
-
-.ext-inline-pill .icon {
-  width: 13px;
-  height: 13px;
 }
 
 .ext-contextual-card {
