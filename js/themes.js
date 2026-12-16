@@ -11,6 +11,7 @@ export const LIGHT_THEMES = [
     id: "github-light",
     name: "GitHub Light",
     desc: "官方清爽冷灰 · 极高辨识",
+    descEn: "Crisp cool gray · high legibility",
     tokens: {
       "--bg": "#FFFFFF",
       "--panel": "#FFFFFF",
@@ -45,6 +46,7 @@ export const LIGHT_THEMES = [
     id: "one-light",
     name: "One Light Pro",
     desc: "Atom 经典柔白 · 温润均衡",
+    descEn: "Classic Atom soft white · balanced",
     tokens: {
       "--bg": "#FAFAFA",
       "--panel": "#FFFFFF",
@@ -79,6 +81,7 @@ export const LIGHT_THEMES = [
     id: "quiet-light",
     name: "Quiet Light",
     desc: "VS Code 内置 · 淡紫护眼",
+    descEn: "VS Code built-in · soft lavender",
     tokens: {
       "--bg": "#F5F5F5",
       "--panel": "#FFFFFF",
@@ -113,6 +116,7 @@ export const LIGHT_THEMES = [
     id: "catppuccin-latte",
     name: "Catppuccin Latte",
     desc: "社区高分口碑 · 柔和奶油",
+    descEn: "Community favorite · warm cream",
     tokens: {
       "--bg": "#EFF1F5",
       "--panel": "#F7F8FB",
@@ -147,6 +151,7 @@ export const LIGHT_THEMES = [
     id: "solarized-light",
     name: "Solarized Light",
     desc: "经典低蓝光 · 护眼米黄",
+    descEn: "Classic low-blue · warm parchment",
     tokens: {
       "--bg": "#FDF6E3",
       "--panel": "#FFFBF0",
@@ -181,6 +186,7 @@ export const LIGHT_THEMES = [
     id: "tokyo-night-light",
     name: "Tokyo Night Light",
     desc: "雾灰靛蓝 · 清透克制",
+    descEn: "Misty indigo · clean & restrained",
     tokens: {
       "--bg": "#E6E7ED",
       "--panel": "#F2F3F7",
@@ -218,6 +224,7 @@ export const DARK_THEMES = [
     id: "github-dimmed",
     name: "GitHub Dark Dimmed",
     desc: "低对比柔暗灰蓝 · 久看不累",
+    descEn: "Soft slate dark · easy on the eyes",
     tokens: {
       "--bg": "#22272E",
       "--panel": "#2D333B",
@@ -252,6 +259,7 @@ export const DARK_THEMES = [
     id: "one-dark-pro",
     name: "One Dark Pro",
     desc: "VS Code 下载第一 · 炭蓝经典",
+    descEn: "#1 VS Code theme · charcoal blue",
     tokens: {
       "--bg": "#282C34",
       "--panel": "#313640",
@@ -286,6 +294,7 @@ export const DARK_THEMES = [
     id: "dracula",
     name: "Dracula Official",
     desc: "全球传奇暗色 · 暮紫高对比",
+    descEn: "Iconic dark · crisp twilight purple",
     tokens: {
       "--bg": "#282A36",
       "--panel": "#323546",
@@ -320,6 +329,7 @@ export const DARK_THEMES = [
     id: "catppuccin-mocha",
     name: "Catppuccin Mocha",
     desc: "社区口碑榜首 · 温和莫兰迪",
+    descEn: "Top community pick · gentle pastels",
     tokens: {
       "--bg": "#1E1E2E",
       "--panel": "#2A2B3D",
@@ -354,6 +364,7 @@ export const DARK_THEMES = [
     id: "tokyo-night",
     name: "Tokyo Night",
     desc: "深靛夜色 · 清澈电蓝",
+    descEn: "Deep indigo night · electric blue",
     tokens: {
       "--bg": "#1A1B26",
       "--panel": "#24283B",
@@ -387,7 +398,9 @@ export const DARK_THEMES = [
   {
     id: "nord",
     name: "Nord 北欧冰蓝",
+    nameEn: "Nord",
     desc: "极地冷灰蓝 · 冷静专注",
+    descEn: "Arctic frost blue · calm focus",
     tokens: {
       "--bg": "#2E3440",
       "--panel": "#3B4252",
@@ -484,14 +497,17 @@ export function initThemeSwitcher({ onSelectMode }) {
     tabBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.tpTab === currentTab));
     const list = currentTab === "dark" ? DARK_THEMES : LIGHT_THEMES;
     listEl.innerHTML = "";
+    const isEnLang = document.documentElement.lang === "en";
     list.forEach((s) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tp-item" + (prefs[currentTab] === s.id ? " is-selected" : "");
+      const displayName = isEnLang ? (s.nameEn || s.name) : s.name;
+      const displayDesc = isEnLang ? (s.descEn || s.desc) : s.desc;
       btn.innerHTML = `
         <div class="tp-item-meta">
-          <div class="tp-item-name">${s.name}</div>
-          <div class="tp-item-desc">${s.desc}</div>
+          <div class="tp-item-name">${displayName}</div>
+          <div class="tp-item-desc">${displayDesc}</div>
         </div>
         <span class="tp-dots" aria-hidden="true">
           <span class="tp-dot" style="background:${s.tokens["--bg"]}"></span>
@@ -603,6 +619,9 @@ export function initThemeSwitcher({ onSelectMode }) {
       currentTab = mode === "dark" ? "dark" : "light";
       applyColorPaletteForMode(currentTab, prefs);
       if (!panel.hidden) renderList();
+    },
+    refresh() {
+      renderList();
     },
   };
 }

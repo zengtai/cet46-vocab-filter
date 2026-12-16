@@ -25,7 +25,7 @@ import {
   serializeWords,
   validateInputs,
 } from "./core.js?v=2.3.17";
-import { initThemeSwitcher } from "./themes.js?v=2.3.17";
+import { initThemeSwitcher } from "./themes.js?v=2.3.19";
 import {
   applyStaticI18n,
   getDefaultDeckId,
@@ -3120,6 +3120,7 @@ function applyLanguage(lang) {
   applyStaticI18n();
   syncLangSegUI();
   applyTheme(state.ui.theme);
+  if (themeSwitcherCtrl && themeSwitcherCtrl.refresh) themeSwitcherCtrl.refresh();
   renderAffixTabs();
   renderAffixTabPanels();
   renderTypingDrills();
