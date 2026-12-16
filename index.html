@@ -80,7 +80,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.3.15" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.3.16" />
 </head>
 
 <body data-mobile-view="filters">
@@ -216,7 +216,7 @@
             <div class="field" id="inDeckField" hidden>
               <span class="field-label" data-i18n="inDecksLabel">所属词库范围（可多选）</span>
               <div class="pill-group" id="inDeckFilterGroup" role="group" aria-label="所属词库范围多选">
-                <button type="button" class="pill-btn indeck-pill" data-indeck="compulsory2022" aria-pressed="false" title="仅显示 2022 义务教育新课标收录的不规则动词">2022 新课标 <span class="cnt">—</span></button>
+                <button type="button" class="pill-btn indeck-pill" data-indeck="compulsory2022" aria-pressed="false" title="仅显示 2022 义务教育新课标收录的不规则动词"><span class="pill-lbl" data-i18n="inDeckC22">2022 新课标</span> <span class="cnt">—</span></button>
                 <button type="button" class="pill-btn indeck-pill" data-indeck="cet46" aria-pressed="false" title="仅显示 CET-4/6 收录的不规则动词">CET-4/6 <span class="cnt">—</span></button>
                 <button type="button" class="pill-btn indeck-pill" data-indeck="oxford5000_uk" aria-pressed="false" title="仅显示 Oxford 5000 收录的不规则动词">Oxford 5000 <span class="cnt">—</span></button>
                 <button type="button" class="pill-btn indeck-pill" data-indeck="cefr_j" aria-pressed="false" title="仅显示 CEFR-J 收录的不规则动词">CEFR-J <span class="cnt">—</span></button>
@@ -679,7 +679,7 @@
   <!-- 方案管理弹窗 (P2 SAV-02 · 含行内二次确认删除) -->
   <dialog class="app-dialog" id="schemesDialog" aria-labelledby="schemesTitle">
     <div class="dialog-head">
-      <h2 id="schemesTitle">自定义筛选方案管理</h2>
+      <h2 id="schemesTitle" data-i18n="schemesTitle">自定义筛选方案管理</h2>
       <button type="button" class="dialog-close-btn" id="schemesCloseBtn" aria-label="关闭" title="关闭">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -716,7 +716,7 @@
   <!-- 帮助与口径说明弹窗 -->
   <dialog class="app-dialog" id="helpDialog" aria-labelledby="helpTitle">
     <div class="dialog-head">
-      <h2 id="helpTitle">使用说明与匹配规则</h2>
+      <h2 id="helpTitle" data-i18n="helpTitle">使用说明与匹配规则</h2>
       <button type="button" class="dialog-close-btn" id="helpCloseBtn" aria-label="关闭" title="关闭">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -742,14 +742,14 @@
       </div>
     </div>
     <div class="dialog-foot">
-      <button type="button" class="btn btn-primary" id="helpCloseFootBtn">知道了</button>
+      <button type="button" class="btn btn-primary" id="helpCloseFootBtn" data-i18n="helpCloseBtn">知道了</button>
     </div>
   </dialog>
 
   <!-- GitHub 反馈 / 报错弹窗 -->
   <dialog class="app-dialog" id="feedbackDialog" aria-labelledby="feedbackTitle">
     <div class="dialog-head">
-      <h2 id="feedbackTitle">反馈 / 报错</h2>
+      <h2 id="feedbackTitle" data-i18n="feedbackTitle">反馈 / 报错</h2>
       <button type="button" class="dialog-close-btn" id="feedbackCloseBtn" aria-label="关闭" title="关闭">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -820,7 +820,7 @@
     </div>
   </aside>
 
-  <script type="module" src="./js/app.js?v=2.3.15"></script>
+  <script type="module" src="./js/app.js?v=2.3.16"></script>
 </body>
 
 </html>

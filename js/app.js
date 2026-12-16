@@ -650,8 +650,8 @@ function syncControlsFromState() {
   document.getElementById("maxLen").value = state.filter.maxLen;
   document.getElementById("searchFilter").value = state.filter.keyword;
   document.getElementById("searchFilter").placeholder = state.filter.regexMode
-    ? "正则模式（最多 200 字符），如 ^re.*tion$"
-    : "输入词条或字母片段（快捷键 /）";
+    ? t("keywordRegexPlaceholder")
+    : t("keywordPlaceholder");
 
   document.getElementById("modeLiteralBtn").setAttribute("aria-pressed", state.filter.regexMode ? "false" : "true");
   document.getElementById("modeRegexBtn").setAttribute("aria-pressed", state.filter.regexMode ? "true" : "false");
@@ -872,7 +872,7 @@ function updateOptionCounts(pool, compiledCache) {
   const tCounts = {};
   topicBase.forEach((w) => w.topics.forEach((t) => { tCounts[t] = (tCounts[t] || 0) + 1; }));
   Array.from(document.getElementById("topicFilter").options).forEach((opt) => {
-    if (opt.value === "ALL") opt.textContent = `全部主题 (${topicBase.length.toLocaleString()})`;
+    if (opt.value === "ALL") opt.textContent = `${t("topicAll")} (${topicBase.length.toLocaleString()})`;
     else opt.textContent = `${getTopicLabel(opt.value)} (${(tCounts[opt.value] || 0).toLocaleString()})`;
   });
 }
@@ -950,31 +950,33 @@ function renderExportControls() {
       : 0;
     if (phraseCnt > 0) {
       const frag = document.createDocumentFragment();
-      frag.appendChild(document.createTextNode(`含 ${phraseCnt} 个短语，空格分隔会拆词：建议切 `));
+      frag.appendChild(document.createTextNode(isEn()
+        ? `${phraseCnt} space phrases included — space splits them: switch to `
+        : `含 ${phraseCnt} 个短语，空格分隔会拆词：建议切 `));
 
       const newlineBtn = document.createElement("button");
       newlineBtn.type = "button";
       newlineBtn.className = "notice-action-link";
-      newlineBtn.textContent = "换行";
+      newlineBtn.textContent = t("sepNewline");
       newlineBtn.onclick = () => {
         state.format.separator = "newline";
         recomputeFormatOnly();
       };
       frag.appendChild(newlineBtn);
 
-      frag.appendChild(document.createTextNode(" 或 "));
+      frag.appendChild(document.createTextNode(isEn() ? " or " : " 或 "));
 
       const wordOnlyBtn = document.createElement("button");
       wordOnlyBtn.type = "button";
       wordOnlyBtn.className = "notice-action-link";
-      wordOnlyBtn.textContent = "仅单词";
+      wordOnlyBtn.textContent = t("phraseWord");
       wordOnlyBtn.onclick = () => {
         state.filter.phrase = "WORD_ONLY";
         markPresetCustomized();
         onFilterChanged();
       };
       frag.appendChild(wordOnlyBtn);
-      frag.appendChild(document.createTextNode("（排除短语）"));
+      frag.appendChild(document.createTextNode(isEn() ? " (exclude phrases)" : "（排除短语）"));
 
       hintEl.classList.add("is-warn");
       hintEl.replaceChildren(frag);
@@ -1370,8 +1372,11 @@ function renderPreview() {
         w.in_decks.forEach((dk) => {
           const dt = document.createElement("span");
           dt.className = "tag tag-deck";
-          dt.textContent = dk.label;
-          dt.title = `已收录于「${dk.label}」词库${dk.level ? "（" + dk.level + "）" : ""}`;
+          const dkLabel = isEn() && dk.id === "compulsory2022" ? "2022 K–9" : dk.label;
+          dt.textContent = dkLabel;
+          dt.title = isEn()
+            ? `Included in ${dkLabel}${dk.level ? " (" + dk.level + ")" : ""}`
+            : `已收录于「${dk.label}」词库${dk.level ? "（" + dk.level + "）" : ""}`;
           metaWrap.appendChild(dt);
         });
       }
@@ -1439,25 +1444,28 @@ function renderPreview() {
 }
 
 function appendMetaTags(parent, w) {
+  const en = isEn();
   if (w.freq_tier === "core" || w.freq_tier === "rare") {
     const f = document.createElement("span");
     f.className = `tag tag-${w.freq_tier}`;
-    f.title = `日常词频 Zipf: ${w.zipf !== null ? w.zipf.toFixed(2) : "—"}`;
-    f.textContent = w.freq_tier === "core" ? "高频" : "低频";
+    f.title = `${en ? "Lemma Zipf Freq" : "日常词频 Zipf"}: ${w.zipf !== null ? w.zipf.toFixed(2) : "—"}`;
+    f.textContent = w.freq_tier === "core" ? (en ? "High" : "高频") : (en ? "Low" : "低频");
     parent.appendChild(f);
   }
   if (w.is_us_uk) {
-    const t = document.createElement("span");
-    t.className = w.us_uk_type === "grammar" ? "tag tag-grammar" : "tag tag-variant";
+    const tag = document.createElement("span");
+    tag.className = w.us_uk_type === "grammar" ? "tag tag-grammar" : "tag tag-variant";
     const isInspect = state.filter.spelling.startsWith("US_UK");
-    t.title = [w.us_uk_pair, w.us_uk_note].filter(Boolean).join(" · ");
-    t.textContent = isInspect && w.us_uk_pair ? `${w.us_uk_pair}${w.us_uk_note ? " · " + w.us_uk_note : ""}` : (w.us_uk_type === "grammar" ? "语法" : "英美");
-    parent.appendChild(t);
+    tag.title = [w.us_uk_pair, w.us_uk_note].filter(Boolean).join(" · ");
+    tag.textContent = isInspect && w.us_uk_pair
+      ? `${w.us_uk_pair}${w.us_uk_note ? " · " + w.us_uk_note : ""}`
+      : (w.us_uk_type === "grammar" ? (en ? "Grammar" : "语法") : (en ? "US/UK" : "英美"));
+    parent.appendChild(tag);
   }
   if (w.has_symbol) {
     const s = document.createElement("span");
     s.className = "tag tag-sym";
-    s.textContent = w.is_phrase ? "短语" : "符号";
+    s.textContent = w.is_phrase ? (en ? "Phrase" : "短语") : (en ? "Symbol" : "符号");
     parent.appendChild(s);
   }
 }
@@ -1487,28 +1495,29 @@ function makeBarRow(label, numText, widthPct, cls = "") {
 function renderOverviewCharts() {
   const recs = state.library.records;
   if (!recs.length) return;
-  const deck = state.library.meta || { name: "自定义词库", source: "本地导入", levels: [] };
+  const en = isEn();
+  const deck = tDeckMeta(state.library.meta) || { name: en ? "Custom Deck" : "自定义词库", source: en ? "Local Import" : "本地导入", levels: [] };
 
   // Tab 1: Volume & Levels
   const tab1 = document.getElementById("overviewTab1");
   const frag1 = document.createDocumentFragment();
   const cLeft = document.createElement("div");
   cLeft.className = "viz-card";
-  cLeft.innerHTML = `<div class="viz-title">词库构成 <span class="sub">${deck.shortName || deck.name}</span></div>`;
+  cLeft.innerHTML = `<div class="viz-title">${en ? "Deck Composition" : "词库构成"} <span class="sub">${deck.shortName || deck.name}</span></div>`;
   if (deck.meta?.rawHeadwords) {
-    cLeft.appendChild(makeBarRow(`原始主词头（纸面标称 ${deck.meta.paperHeadwords || ""}）`, deck.meta.rawHeadwords.toLocaleString(), (deck.meta.rawHeadwords / recs.length) * 100, "muted"));
-    if (deck.meta.rawCells) cLeft.appendChild(makeBarRow("含同行派生词（原始单元格）", deck.meta.rawCells.toLocaleString(), (deck.meta.rawCells / recs.length) * 100));
+    cLeft.appendChild(makeBarRow(en ? `Raw Headwords (Print ${deck.meta.paperHeadwords || ""})` : `原始主词头（纸面标称 ${deck.meta.paperHeadwords || ""}）`, deck.meta.rawHeadwords.toLocaleString(), (deck.meta.rawHeadwords / recs.length) * 100, "muted"));
+    if (deck.meta.rawCells) cLeft.appendChild(makeBarRow(en ? "Raw Cells (incl. derivatives)" : "含同行派生词（原始单元格）", deck.meta.rawCells.toLocaleString(), (deck.meta.rawCells / recs.length) * 100));
   }
-  cLeft.appendChild(makeBarRow("当前可筛选词数", recs.length.toLocaleString(), 100));
+  cLeft.appendChild(makeBarRow(en ? "Filterable Words" : "当前可筛选词数", recs.length.toLocaleString(), 100));
   const srcNote = document.createElement("div");
   srcNote.className = "notice-takeaway";
-  srcNote.textContent = `来源：${deck.source || deck.name}${deck.description ? " · " + deck.description : ""}`;
+  srcNote.textContent = `${en ? "Source: " : "来源："}${deck.source || deck.name}${deck.description ? " · " + deck.description : ""}`;
   cLeft.appendChild(srcNote);
   frag1.appendChild(cLeft);
 
   const cRight = document.createElement("div");
   cRight.className = "viz-card";
-  cRight.innerHTML = `<div class="viz-title">分级分布 <span class="sub">共 ${recs.length.toLocaleString()} 词</span></div>`;
+  cRight.innerHTML = `<div class="viz-title">${en ? "Level Distribution" : "分级分布"} <span class="sub">${en ? `${recs.length.toLocaleString()} words` : `共 ${recs.length.toLocaleString()} 词`}</span></div>`;
   const lvlCnt = {};
   recs.forEach((r) => { lvlCnt[r.level] = (lvlCnt[r.level] || 0) + 1; });
   const lvls = deck.levels?.length ? deck.levels : Object.keys(lvlCnt).sort().map((v) => ({ value: v, label: v }));
@@ -1529,12 +1538,13 @@ function renderOverviewCharts() {
   const frag2 = document.createDocumentFragment();
   const t2 = document.createElement("div");
   t2.className = "viz-title";
-  t2.innerHTML = `英美拼写与语法分层 <span class="sub">共 ${usUk.length} 词</span>`;
+  t2.innerHTML = `${en ? "US / UK Spelling & Grammar Layers" : "英美拼写与语法分层"} <span class="sub">${en ? `${usUk.length} words` : `共 ${usUk.length} 词`}</span>`;
   frag2.appendChild(t2);
-  frag2.appendChild(makeBarRow("纯拼写变体（同义同词性）", `${tc.spelling} 词`, (tc.spelling / base) * 100));
-  frag2.appendChild(makeBarRow("风格 / 习惯变体", `${tc.style} 词`, (tc.style / base) * 100));
-  frag2.appendChild(makeBarRow("语义语境分化", `${tc.semantic} 词`, (tc.semantic / base) * 100));
-  frag2.appendChild(makeBarRow("词性语法区分（n. / v.）", `${tc.grammar} 词`, (tc.grammar / base) * 100, "muted"));
+  const wUnit = en ? "" : " 词";
+  frag2.appendChild(makeBarRow(en ? "Pure Spelling (color / colour)" : "纯拼写变体（同义同词性）", `${tc.spelling}${wUnit}`, (tc.spelling / base) * 100));
+  frag2.appendChild(makeBarRow(en ? "Style / Usage (toward / towards)" : "风格 / 习惯变体", `${tc.style}${wUnit}`, (tc.style / base) * 100));
+  frag2.appendChild(makeBarRow(en ? "Semantic Split (check / cheque)" : "语义语境分化", `${tc.semantic}${wUnit}`, (tc.semantic / base) * 100));
+  frag2.appendChild(makeBarRow(en ? "Grammar Split (practice / practise)" : "词性语法区分（n. / v.）", `${tc.grammar}${wUnit}`, (tc.grammar / base) * 100, "muted"));
   tab2.replaceChildren(frag2);
 
   // Tab 3: Symbols
@@ -1546,11 +1556,13 @@ function renderOverviewCharts() {
   const spaces = syms.filter((w) => w.includes(" "));
   const grid3 = document.createElement("div");
   grid3.className = "mini-kpi-grid";
+  const sep = en ? ", " : "、";
+  const noneTxt = en ? "None" : "无";
   [
-    { n: `${hyphens.length} 词`, t: "连字符 (-)", e: hyphens.slice(0, 5).join("、") || "无" },
-    { n: `${accents.length} 词`, t: "重音字母", e: accents.slice(0, 5).join("、") || "无" },
-    { n: `${apos.length} 词`, t: "撇号 (')", e: apos.slice(0, 5).join("、") || "无" },
-    { n: `${spaces.length} 词`, t: "空格短语", e: spaces.slice(0, 6).join("、") || "无" },
+    { n: `${hyphens.length}${wUnit}`, t: en ? "Hyphenated (-)" : "连字符 (-)", e: hyphens.slice(0, 5).join(sep) || noneTxt },
+    { n: `${accents.length}${wUnit}`, t: en ? "Accented Letters" : "重音字母", e: accents.slice(0, 5).join(sep) || noneTxt },
+    { n: `${apos.length}${wUnit}`, t: en ? "Apostrophe (')" : "撇号 (')", e: apos.slice(0, 5).join(sep) || noneTxt },
+    { n: `${spaces.length}${wUnit}`, t: en ? "Space Phrases" : "空格短语", e: spaces.slice(0, 6).join(sep) || noneTxt },
   ].forEach((k) => {
     const b = document.createElement("div");
     b.className = "mini-kpi";
@@ -1765,26 +1777,28 @@ function bindPresetButtonHandlers() {
       // Clicking the already-active unmodified preset toggles it OFF cleanly (no dialog!)
       if (state.ui.activePreset === id) {
         resetAllFilters(true);
-        showStatus(`已取消方案「${preset.name}」，恢复默认全量`, "info", { autoHideMs: 1800 });
+        const pName = t(`preset_${id}_name`) || preset.name;
+        showStatus(isEn() ? `Cleared preset "${pName}"` : `已取消方案「${pName}」，恢复默认全量`, "info", { autoHideMs: 1800 });
         return;
       }
 
       // Only prompt confirmation when the user has manually configured/tweaked filters (not switching between pure presets)
+      const pName = t(`preset_${id}_name`) || preset.name;
       if (hasNonDefaultFilters() && !state.ui.activePreset) {
         const ok = await showConfirmDialog({
-          title: `应用快捷方案「${preset.name}」`,
-          message: "应用该方案将覆盖你手动调整的筛选条件与导出设置，是否继续？",
-          confirmText: "确认应用",
+          title: isEn() ? `Apply "${pName}"?` : `应用快捷方案「${pName}」`,
+          message: t("presetOverwriteMsg", { name: pName }),
+          confirmText: t("confirmOk"),
         });
         if (!ok) return;
       }
 
       preset.apply();
       state.ui.activePreset = id;
-      state.ui.activePresetName = preset.name;
+      state.ui.activePresetName = pName;
       updatePresetStatusUI();
       recomputeFilter();
-      showStatus(`已应用预设「${preset.name}」`, "success", { autoHideMs: 2200 });
+      showStatus(t("presetAppliedMsg", { name: pName }), "success", { autoHideMs: 2200 });
     };
   });
 }
@@ -1801,7 +1815,7 @@ function resetAllFilters(silent = false) {
   populateTopics("");
   updatePresetStatusUI();
   recomputeFilter();
-  if (!silent) showStatus("已重置全部筛选条件（已保留当前词库、主题与字号）", "success", { autoHideMs: 2500 });
+  if (!silent) showStatus(t("resetDoneMsg"), "success", { autoHideMs: 2500 });
 }
 
 document.getElementById("resetFiltersBtn").onclick = () => resetAllFilters(false);
@@ -1853,9 +1867,9 @@ function mountDeckData(rawData, deckMeta, isInitial = false) {
   state.filter.irregular = [];
 
   const basicTitle = document.getElementById("basicSectionTitle");
-  if (basicTitle) basicTitle.textContent = isIrrDeck ? "筛选条件" : "基础筛选";
+  if (basicTitle) basicTitle.textContent = isIrrDeck ? t("filtersMergedTitle") : t("basicSection");
   const levelLbl = document.getElementById("levelFieldLabel");
-  if (levelLbl) levelLbl.textContent = isIrrDeck ? "变形规律（可多选）" : "词表级别（可多选）";
+  if (levelLbl) levelLbl.textContent = isIrrDeck ? t("irrPatternLabel") : t("levelLabel");
   const inDeckField = document.getElementById("inDeckField");
   if (inDeckField) inDeckField.hidden = !isIrrDeck;
   [
@@ -1891,10 +1905,23 @@ function mountDeckData(rawData, deckMeta, isInitial = false) {
   renderOverviewCharts();
   recomputeFilter();
 
+  const localizedDeck = tDeckMeta(deckMeta);
   if (!isInitial && migrated.removed.length) {
-    showStatus(`已切换至「${deckMeta.name}」，自动移除不兼容条件：${migrated.removed.join("、")}`, "warn", { autoHideMs: 4500 });
+    showStatus(
+      isEn()
+        ? `Switched to "${localizedDeck.name}" (cleared incompatible filters)`
+        : `已切换至「${localizedDeck.name}」，自动移除不兼容条件：${migrated.removed.join("、")}`,
+      "warn",
+      { autoHideMs: 4500 }
+    );
   } else if (!isInitial) {
-    showStatus(`已切换至「${deckMeta.name}」（共 ${state.library.records.length.toLocaleString()} 词）`, "success", { autoHideMs: 2200 });
+    showStatus(
+      isEn()
+        ? `Switched to "${localizedDeck.name}" (${state.library.records.length.toLocaleString()} words)`
+        : `已切换至「${localizedDeck.name}」（共 ${state.library.records.length.toLocaleString()} 词）`,
+      "success",
+      { autoHideMs: 2200 }
+    );
   }
 }
 
@@ -2225,7 +2252,7 @@ document.getElementById("previewContent").addEventListener("click", async (e) =>
       await navigator.clipboard.writeText(word);
       copyTarget.classList.add("is-copied");
       setTimeout(() => copyTarget.classList.remove("is-copied"), 1100);
-      showStatus(`已复制「${word}」`, "success", { autoHideMs: 1400 });
+      showStatus(t("copiedSingleMsg", { word }), "success", { autoHideMs: 1400 });
     } catch {
       showStatus("复制失败（浏览器限制剪贴板权限）", "error", { autoHideMs: 2400 });
     }
@@ -2270,7 +2297,7 @@ document.addEventListener("keydown", (e) => {
 const COPIED_CHECK_PATHS = '<polyline points="20 6 9 17 4 12"/>';
 const buttonFlashTimers = new WeakMap();
 
-function flashButtonCopied(btn, copiedText = "已复制", durationMs = 1800) {
+function flashButtonCopied(btn, copiedText = t("copiedBtn"), durationMs = 1800) {
   if (!btn) return;
   const prevTimer = buttonFlashTimers.get(btn);
   if (prevTimer) clearTimeout(prevTimer);
@@ -2293,7 +2320,7 @@ function flashButtonCopied(btn, copiedText = "已复制", durationMs = 1800) {
     if (span) {
       if (btn.id === "copyBtn") {
         const cnt = state.derived.ordered.length;
-        span.textContent = cnt > 0 ? `复制词表 (${cnt.toLocaleString()})` : "复制词表";
+        span.textContent = cnt > 0 ? `${t("copyBtn")} (${cnt.toLocaleString()})` : t("copyBtn");
       } else if (btn.dataset.origLabel) {
         span.textContent = btn.dataset.origLabel;
       }
@@ -2352,7 +2379,7 @@ function handleDownload() {
   a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showStatus(`已开始下载 ${filename}（${state.derived.ordered.length.toLocaleString()} 词）`, "success", { autoHideMs: 2500 });
+  showStatus(t("downloadedTxtMsg", { name: filename, n: state.derived.ordered.length.toLocaleString() }), "success", { autoHideMs: 2500 });
 }
 
 function csvCell(val) {
@@ -2396,7 +2423,7 @@ function handleDownloadCsv() {
   a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showStatus(`已导出表格 ${filename}（${words.length.toLocaleString()} 词）`, "success", { autoHideMs: 2600 });
+  showStatus(t("downloadedCsvMsg", { name: filename, n: words.length.toLocaleString() }), "success", { autoHideMs: 2600 });
 }
 
 document.getElementById("copyBtn").onclick = handleCopy;
@@ -3080,14 +3107,20 @@ function applyLanguage(lang) {
     populateDeckSelector();
   }
   if (state.library.status === "ready") {
+    const isIrr = Boolean(state.library.meta?.isIrregularDeck);
+    const basicTitle = document.getElementById("basicSectionTitle");
+    if (basicTitle) basicTitle.textContent = isIrr ? t("filtersMergedTitle") : t("basicSection");
+    const levelLbl = document.getElementById("levelFieldLabel");
+    if (levelLbl) levelLbl.textContent = isIrr ? t("irrPatternLabel") : t("levelLabel");
     populateLevelsForDeck(state.library.meta);
     populateTopics("");
-    renderPresetCardsForDeck(Boolean(state.library.meta?.isIrregularDeck));
+    renderPresetCardsForDeck(isIrr);
     updateHeaderMeta(state.library.meta);
     syncControlsFromState();
     renderKpis();
     renderExportControls();
     renderActiveFilters();
+    renderOverviewCharts();
     renderPreview();
   }
   syncAllNotionSelects();
