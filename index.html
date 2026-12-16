@@ -80,7 +80,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles/app.css?v=2.3.16" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.3.17" />
 </head>
 
 <body data-mobile-view="filters">
@@ -686,29 +686,29 @@
     </div>
     <div class="dialog-body">
       <div class="field">
-        <label for="newSchemeName">保存当前筛选与导出配置为方案</label>
+        <label for="newSchemeName" data-i18n="schemesSaveLabel">保存当前筛选与导出配置为方案</label>
         <div class="inline-form-row">
-          <input type="text" id="newSchemeName" placeholder="输入新方案名称，如：六级考前冲刺…" maxlength="40" />
+          <input type="text" id="newSchemeName" data-i18n-placeholder="schemesNamePlaceholder" placeholder="输入新方案名称，如：六级考前冲刺…" maxlength="40" />
           <button type="button" class="btn btn-primary" id="saveSchemeBtn">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>
-            <span>保存当前</span>
+            <span data-i18n="schemesSaveBtn">保存当前</span>
           </button>
         </div>
       </div>
       <div class="field">
-        <span class="field-label">已保存方案</span>
+        <span class="field-label" data-i18n="schemesSavedListLabel">已保存方案</span>
         <div id="savedSchemesList" class="saved-schemes-list"></div>
       </div>
-      <div class="dialog-hint">支持导出配置为 JSON 文件备份，或从 JSON 导入（导入时严格校验类型与范围，绝不执行输入内容）。</div>
+      <div class="dialog-hint" data-i18n="schemesJsonHint">支持导出配置为 JSON 文件备份，或从 JSON 导入（导入时严格校验类型与范围，绝不执行输入内容）。</div>
     </div>
     <div class="dialog-foot">
       <label for="schemeImportInput" class="btn btn-sm">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
-        <span>导入 JSON</span>
+        <span data-i18n="schemesImportBtn">导入 JSON</span>
       </label>
       <button type="button" class="btn btn-sm" id="exportSchemeJsonBtn">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-        <span>导出配置 JSON</span>
+        <span data-i18n="schemesExportBtn">导出配置 JSON</span>
       </button>
     </div>
   </dialog>
@@ -722,22 +722,22 @@
       </button>
     </div>
     <div class="dialog-body">
-      <div class="dialog-hint">
+      <div class="dialog-hint" data-i18n-html="helpItem1">
         <strong>1. 筛选逻辑：</strong>同一多选类别内部为 <strong>或 (OR)</strong>（如同时选 <code>n.</code> 和 <code>v.</code>）；不同筛选维度之间为 <strong>且 (AND)</strong>；未选中任何胶囊表示不限，再次点击已选中项即可取消。
       </div>
-      <div class="dialog-hint">
+      <div class="dialog-hint" data-i18n-html="helpItem2">
         <strong>2. 计数口径：</strong><code>N</code> = 当前词库经符号规则归一化后的可筛选总量；<code>M</code> = 满足全部有效筛选条件的命中数；<code>E</code> = 当前分组/抽样实际导出的词数（恒满足 <code>0 ≤ E ≤ M ≤ N</code>）。
       </div>
-      <div class="dialog-hint">
+      <div class="dialog-hint" data-i18n-html="helpItem3">
         <strong>3. 导出与格式：</strong>随机抽样后修改排序、全小写或分隔符<strong>不会重新抽样</strong>；「复制预览」、剪贴板复制与 <code>.txt</code> 下载共用同一纯文本输出，另支持 <code>.csv</code> 结构化表格导出（Excel 兼容）。
       </div>
-      <div class="dialog-hint">
+      <div class="dialog-hint" data-i18n-html="helpItem4">
         <strong>4. 分享复现：</strong>点击「分享链接」会附带词库版本与随机种子，他人打开可精确复现同一批筛选和抽样结果。
       </div>
-      <div class="dialog-hint">
+      <div class="dialog-hint" data-i18n-html="helpItem5">
         <strong>5. 快捷操作：</strong>非输入状态下按 <code>←</code> / <code>→</code> 翻页、按 <code>/</code> 快速聚焦关键词搜索；在「词汇详情」或「词卡浏览」中单击任意词条可直接复制该词；点击表格「长度 / 标注」列头可切换排序。
       </div>
-      <div class="dialog-hint">
+      <div class="dialog-hint" data-i18n-html="helpItem6">
         <strong>6. 配套打字背词扩展：</strong>将复制的词表粘贴到 <strong>Monkeytype</strong> 或 <strong>keybr</strong> 练习时，可搭配免费开源理念的 Chrome 扩展 <a href="https://chromewebstore.google.com/detail/typing-voice-vocab/caeficghjmlajplnpcfabagpfdefheaj?utm_source=english_vocab_filter" target="_blank" rel="noopener noreferrer"><strong>Typing Voice &amp; Vocab ↗</strong></a>，享受本地缓存零延迟美/英发音、练后中英释义面板与一键生词本（无账号、无广告）。
       </div>
     </div>
@@ -756,37 +756,37 @@
     </div>
     <div class="dialog-body">
       <div class="field">
-        <label for="fbCategory">反馈类型</label>
+        <label for="fbCategory" data-i18n="fbCatLabel">反馈类型</label>
         <select id="fbCategory">
-          <option value="词条错拼/漏词">词条错拼 / 漏词</option>
-          <option value="英美拼写或语法标注">英美拼写 / 语法标注纠偏</option>
-          <option value="筛选或导出 Bug">筛选 / 导出功能 Bug</option>
-          <option value="功能建议">功能建议</option>
+          <option value="词条错拼/漏词" data-i18n="fbCatTypo">词条错拼 / 漏词</option>
+          <option value="英美拼写或语法标注" data-i18n="fbCatUsUk">英美拼写 / 语法标注纠偏</option>
+          <option value="筛选或导出 Bug" data-i18n="fbCatBug">筛选 / 导出功能 Bug</option>
+          <option value="功能建议" data-i18n="fbCatFeat">功能建议</option>
         </select>
       </div>
       <div class="field">
-        <label for="fbWord">相关单词（可选）</label>
-        <input type="text" id="fbWord" placeholder="例如：practice / jewelry / sing" />
+        <label for="fbWord" data-i18n="fbWordLabel">相关单词（可选）</label>
+        <input type="text" id="fbWord" data-i18n-placeholder="fbWordPlaceholder" placeholder="例如：practice / jewelry / sing" />
       </div>
       <div class="field">
-        <label for="fbDetail">问题描述或建议</label>
-        <textarea id="fbDetail" placeholder="请简述遇到的问题、期望结果或改进建议…"></textarea>
+        <label for="fbDetail" data-i18n="fbDetailLabel">问题描述或建议</label>
+        <textarea id="fbDetail" data-i18n-placeholder="fbDetailPlaceholder" placeholder="请简述遇到的问题、期望结果或改进建议…"></textarea>
       </div>
       <div class="dialog-hint" id="fbContextPreview"></div>
     </div>
     <div class="dialog-foot">
       <button type="button" class="btn" id="fbCopyBtn">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-        <span>复制反馈内容</span>
+        <span data-i18n="fbCopyBtn">复制反馈内容</span>
       </button>
-      <button type="button" class="btn btn-primary" id="fbSubmitGithubBtn">前往 GitHub 提交 Issue ↗</button>
+      <button type="button" class="btn btn-primary" id="fbSubmitGithubBtn" data-i18n="fbSubmitBtn">前往 GitHub 提交 Issue ↗</button>
     </div>
   </dialog>
 
   <!-- 通用 Notion 风格确认弹窗 -->
   <dialog class="app-dialog app-dialog-sm" id="confirmDialog" aria-labelledby="confirmTitle">
     <div class="dialog-head">
-      <h2 id="confirmTitle">确认操作</h2>
+      <h2 id="confirmTitle" data-i18n="confirmTitle">确认操作</h2>
       <button type="button" class="dialog-close-btn" id="confirmCloseBtn" aria-label="关闭" title="关闭">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -795,7 +795,7 @@
       <p class="confirm-message" id="confirmMessage"></p>
     </div>
     <div class="dialog-foot">
-      <button type="button" class="btn" id="confirmCancelBtn">取消</button>
+      <button type="button" class="btn" id="confirmCancelBtn" data-i18n="confirmCancel">取消</button>
       <button type="button" class="btn btn-primary" id="confirmOkBtn">确认应用</button>
     </div>
   </dialog>
@@ -820,7 +820,7 @@
     </div>
   </aside>
 
-  <script type="module" src="./js/app.js?v=2.3.16"></script>
+  <script type="module" src="./js/app.js?v=2.3.17"></script>
 </body>
 
 </html>

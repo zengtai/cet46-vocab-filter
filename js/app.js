@@ -24,8 +24,8 @@ import {
   selectExportSlice,
   serializeWords,
   validateInputs,
-} from "./core.js?v=2.3.14";
-import { initThemeSwitcher } from "./themes.js?v=2.3.14";
+} from "./core.js?v=2.3.17";
+import { initThemeSwitcher } from "./themes.js?v=2.3.17";
 import {
   applyStaticI18n,
   getDefaultDeckId,
@@ -39,7 +39,7 @@ import {
   tAffixLabel,
   tDeckMeta,
   tTopic,
-} from "./i18n.js?v=2.3.14";
+} from "./i18n.js?v=2.3.17";
 
 const GITHUB_REPO_URL = "https://github.com/zengtai/english-vocab-filter";
 const APP_VERSION = "v2.3.2";
@@ -873,7 +873,7 @@ function updateOptionCounts(pool, compiledCache) {
   topicBase.forEach((w) => w.topics.forEach((t) => { tCounts[t] = (tCounts[t] || 0) + 1; }));
   Array.from(document.getElementById("topicFilter").options).forEach((opt) => {
     if (opt.value === "ALL") opt.textContent = `${t("topicAll")} (${topicBase.length.toLocaleString()})`;
-    else opt.textContent = `${getTopicLabel(opt.value)} (${(tCounts[opt.value] || 0).toLocaleString()})`;
+    else opt.textContent = `${tTopic(opt.value, getTopicLabel(opt.value))} (${(tCounts[opt.value] || 0).toLocaleString()})`;
   });
 }
 
@@ -2670,7 +2670,9 @@ function buildFeedbackPayload() {
 
 document.getElementById("feedbackOpenBtn").onclick = () => {
   const { ctx } = buildFeedbackPayload();
-  document.getElementById("fbContextPreview").textContent = `提交时将附带以下上下文：\n${ctx}`;
+  document.getElementById("fbContextPreview").textContent = isEn()
+    ? `Context included automatically:\n${ctx}`
+    : `提交时将附带以下上下文：\n${ctx}`;
   feedbackDialog.showModal();
 };
 document.getElementById("feedbackCloseBtn").onclick = () => feedbackDialog.close();
@@ -3116,12 +3118,8 @@ function applyLanguage(lang) {
     populateTopics("");
     renderPresetCardsForDeck(isIrr);
     updateHeaderMeta(state.library.meta);
-    syncControlsFromState();
-    renderKpis();
-    renderExportControls();
-    renderActiveFilters();
+    recomputeFilter();
     renderOverviewCharts();
-    renderPreview();
   }
   syncAllNotionSelects();
 }
